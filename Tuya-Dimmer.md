@@ -14,6 +14,8 @@ Oittm - https://www.amazon.com/gp/product/B07D127YL5
 
 Moes - https://www.amazon.com/gp/product/B07DRG19S6
 
+Konesky - https://www.amazon.fr/gp/product/B07L3LNVG1/
+
 ### Pics
 
 ![](https://github.com/digiblur/TuyaDimmer-Tasmota/raw/master/IMG_0788.JPG)
@@ -68,3 +70,8 @@ https://www.costco.ca/CE-Smart-Home-Wi-Fi-Smart-Dimmer-Light-Switch%2c-2-pack.pr
 
 #### Additional configuration
 ![Settings](https://user-images.githubusercontent.com/34905120/47967431-4a537880-e02b-11e8-955b-ee9843bd222d.jpg)
+
+### Konesky
+
+The CE dimmer uses standard Tuya gpio
+

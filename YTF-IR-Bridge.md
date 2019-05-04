@@ -35,3 +35,6 @@ Like most devices, GPIO0 has to be held low during power up to get into flash mo
      0, 0, 0
   }
 ```
+
+## List IR Codes
+[IR Code List](https://github.com/arendst/Sonoff-Tasmota/wiki/Codes-for-IR-Remotes-(for-YTF-IR-Bridge))

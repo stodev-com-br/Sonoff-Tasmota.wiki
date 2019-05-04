@@ -1,4 +1,4 @@
-Starting with version **5.12.0l** Sonoff-Tasmota optionally provides Rules heavily inspired by the ESP Easy implementation. If you're compiling your own firmware `define USE_RULES` has to be enabled in `user_config_override.h`.
+Sonoff-Tasmota optionally provides Rules heavily inspired by the ESP Easy implementation. If you're compiling your own firmware `define USE_RULES` has to be enabled in `user_config_override.h`.
 
 ***Currently no "IF" directive or nested rules are supported***
 
@@ -9,7 +9,6 @@ Starting with version **5.12.0l** Sonoff-Tasmota optionally provides Rules heavi
    - [Trigger](Rules#trigger)
    - [Command](Rules#command)
 - [Examples](Rules#examples)
-- [Changelog of Rules](Rules#changelog-of-rules)
 
 ## Introduction
 
@@ -37,22 +36,19 @@ See the [commands description](Commands#Rule) for the correct syntax and options
 
 A rule is using the following syntax:
 
-``on [trigger] do [command] endon``
+``on <trigger> do <command> {endon | break}``
 
 Rules can be concatenated and have to be on one line:
 
-``on [trigger1] do [command] endon on [trigger2] do [command] endon ...``
+``on <trigger1> do <command> {endon | break} on <trigger2> do <command> {endon | break} ...``
 
-Spaces after **on**, around **do** and before **endon** are mandatory. A rule is **not** case sensitive.
+Spaces after **on**, around **do** and before **{endon | break}** are mandatory. A rule is **not** case sensitive.
 
-Starting with 6.1.0, there are three buffers for rule commands. Each of those buffers can be switched on and off individually. Instead of ``Rule`` use  ``Rule[123]``:
+There are three buffers for rule commands. Each of those buffers can be switched on and off individually. Instead of ``Rule`` use  ``Rule[123]``:
 
-``Rule1 on [trigger1] do [command] endon on [trigger2] do [command] endon ...``
+``Rule1 on <trigger1> do <command> {endon | break} on <trigger2> do <command> {endon | break} ...``
 
-***6.3.0.15 - Added ``BREAK`` as an alternative ``ENDON``***
-``BREAK`` will stop the execution for the triggers that follow.
-
-If a trigger that ends with ``BREAK`` fires, then the following triggers of that rule will not be executed. This allows to simulate ``IF..ELSEIF..ELSE..ENDIF``
+``BREAK`` is an alternative to ``ENDON``. ``BREAK`` will stop the execution for the triggers that follow. If a trigger that ends with ``BREAK`` fires, then the following triggers of that rule will not be executed. This allows to simulate ``IF..ELSEIF..ELSE..ENDIF``
 
 **Example:**
 ```
@@ -134,7 +130,7 @@ Which will result in the following output:
 Comparison operators:
 ```
 "=", ">", "<", "|"
-"==", ">=", "<=", "!=" (added in 6.4.1.14)
+"==", ">=", "<=", "!="
 
 "=" operator is used for string comparison
 "==" operator is used for numerical comparison
@@ -150,23 +146,23 @@ Tele-[SensorName]#[ValueName]
 
 Available triggers:
 
-Trigger           | Description                                                               | Version Introduced
-------------------|---------------------------------------------------------------------------|-------------
+Trigger           | Description |
+------------------|-------------|
 System#Boot       | once after MQTT is initialized. Due to command execution it cannot be made available earlier
 Mqtt#Connected    | when MQTT is connected
 Mqtt#Disconnected | when MQTT is disconnected
-Wifi#Connected    | when Wifi is connected                                                    | 6.1.1c
-Wifi#Disconnected | when Wifi is disconnected                                                 | 6.1.1c
+Wifi#Connected    | when Wifi is connected
+Wifi#Disconnected | when Wifi is disconnected
 Time#Initialized  | once when NTP is initialized and time is in sync
-Time#Initialized>120 | once when NTP is initialized and time is in sync after 02:00           | 6.1.0
+Time#Initialized>120 | once when NTP is initialized and time is in sync after 02:00
 Time#Set          | every hour when NTP makes time in sync
 Time#Minute       | every minute
-Time#Minute==241  | every day once at 04:01 (241 minutes after midnight)                      | 6.1.0
-Time#Minute\|5    | every five minutes                                                        | 6.1.1.6
+Time#Minute==241  | every day once at 04:01 (241 minutes after midnight)
+Time#Minute\|5    | every five minutes
 Clock#Timer=3     | when global ``Timer3`` is activated
 Rules#Timer=1     | when countdown ``RuleTimer1`` expires
 Event#Anyname     | when command Event ``Anyname`` is executed
-Power1#State      | when a power output is changed
+Power1#State      | when a power output is changed (note: use Power1#state=0 and =1 for comparison, not =on or =off)
 Power1#Boot       | occurs after Tasmota starts.
 Button2#State     | when a button input is changed
 Switch1#State     | when a switch input is changed (note SwitchTopic=0 must be set for this to trigger)
@@ -174,26 +170,25 @@ Switch1#Boot      | occurs after Tasmota starts.
 Dimmer#State      | when a the value for Dimmer is changed.
 Dimmer#Boot       | occurs after Tasmota starts.
 <a id="ADC0">	</a> Analog#A0div10    | when the ``A0`` input changes by more than 1% it provides a value between 0 and 100
-VARx#State        | when a the value for a Variable is changed                                | 6.4.1.14
-MEMx#State        | when a the value for a Persistent Variable is changed                     | 6.4.1.14
+VARx#State        | when a the value for a Variable is changed
+MEMx#State        | when a the value for a Persistent Variable is changed
 
 ### Sensors
-All connected sensors can be a trigger in the form as they are represented in the TelePeriod or Status 8 JSON message. The format is:
-```
-[SensorName]#[ValueName]
-```
+All connected sensors can be a trigger in the form as they are represented in the `TelePeriod` or `Status 8` JSON message. The format is:
+`[SensorName]#[ValueName]`
+
 Example triggers are:
 
 - ``Tele-AM2301#Temperature``triggers on the TelePeriod time for the sensor AM2301.
 - ``Dsb18b20#Temperature<20`` whenever the temperature of sensor DSB18B20 is below 20 degrees
-- ``AM2301-12#Humidity==55.5`` whenever the humidity of sensor AM2301-12 equals 55.5 %
+- ``AM2301-12#Humidity==55.5`` whenever the humidity of sensor AM2301-12 equals 55.5%
 - ``INA219#Current>0.100`` whenever the current drawn is more than 0.1A
 - ``Energy#Power>100`` whenever the power used is more than 100W
 
 Devices using RfReceived ([Sonoff RF Bridge](Sonoff-RF-Bridge-433)) or IrReceived are also supported based on their JSON message like:
 
-- ``IrReceived#Data=801`` whenever an IR signal for a RC5 remote control button 1 is received (6.1.0)
-- ``RfReceived#RfKey=4`` whenever the [Sonoff RF Bridge](Sonoff-RF-Bridge-433) receives a recognized Rf signal (6.1.0)
+- ``IrReceived#Data=801`` whenever an IR signal for a RC5 remote control button 1 is received
+- ``RfReceived#RfKey=4`` whenever the [Sonoff RF Bridge](Sonoff-RF-Bridge-433) receives a recognized Rf signal
 
 To trigger on a sensor at TelePeriod time only you may prefix the sensor with the word ``tele-`` to distinguish it from the above shown trigger. See example 5 below. 
 
@@ -228,7 +223,7 @@ The ``[value]`` can also be the value of a trigger. You can do this with ``%valu
 
 Examples:
 
-- `on AM2301#Temperature do var2 %value% endon` sets var2 to the temperature of the sensor AM230
+- `on AM2301#Temperature do var2 %value% endon` sets var2 to the temperature of the sensor AM2301
 - `on Event#temp do var4 %var2% endon` sets var4 to var2's value
 - `on Rules#Timer=1 do Mem2 %time% endon` sets Mem2 to the current time (minutes elapsed since midnight)
 - `on wifi#disconnected do var1 %timestamp% endon on wifi#connected do var2 %timestamp% endon on mqtt#connected do publish stat/[topic]/BLACKOUT {"From":"%var1%","To":"%var2%"} endon` 
@@ -309,7 +304,7 @@ Hardware
 - WS2812 LEDring with 24 LEDs powered by the Wemos D1 mini 5V thru the INA219 sensor
 
 Software
-- Sonoff-Tasmota v5.12.0l or up with define USE_RULES enabled
+- Sonoff-Tasmota with define USE_RULES enabled
 
 Rule
 - ``on INA219#Current>0.100 do Backlog Dimmer 10;Color 10,0,0 endon``
@@ -333,7 +328,7 @@ Hardware
 - Sonoff 4CH
 
 Software
-- Sonoff-Tasmota v5.12.0l or up with define USE_RULES enabled
+- Sonoff-Tasmota with define USE_RULES enabled
 - Disable ButtonTopic as it overrides rules for buttons: ``ButtonTopic 0``
 
 Rule
@@ -357,7 +352,7 @@ Hardware
 - Sonoff 4CH
 
 Software
-- Sonoff-Tasmota v5.12.0l or up with define USE_RULES enabled
+- Sonoff-Tasmota with define USE_RULES enabled
 - Configure timer5 for rule execution when activated: ``timer5 {"Arm":1,"Mode":0,"Time":"16:00","Days":"1111111","Repeat":1,"Action":3}``
 
 Rule
@@ -400,7 +395,7 @@ Hardware
 - AM2301 Temperature and Humidity sensor
 
 Software
-- Sonoff-Tasmota v5.12.0m or up with define USE_RULES enabled
+- Sonoff-Tasmota with define USE_RULES enabled
 - Home Automation tool Domoticz configured with a virtual sensor Temp+Hum using Idx 134
 
 Rule
@@ -425,7 +420,7 @@ Hardware
 - WS2812 LED
 
 Software
-- Sonoff-Tasmota v5.12.0n or up with define USE_RULES enabled
+- Sonoff-Tasmota with define USE_RULES enabled
 
 Rule
 - ``on analog#a0div10 do dimmer %value% endon``
@@ -622,7 +617,7 @@ Check temp sensor connection. If fails, set to off and turn off thermostat. Also
 `on Rules#Timer=1 do backlog var1 0; RuleTimer1 70; power1 0 endon`
 
 Resets checking timer if temperature is connected
-`on tele-SI7021#temperature do backlog var1 1; RuleTimer1 30; event ctrl_ready=1; event temp_demand=%value%; endon`
+`on tele-SI7021#temperature do backlog var1 1; RuleTimer1 30; event ctrl_ready=1; event temp_demand=%value% endon`
 
 Thermostat control - upper limit and lower limit and enabled
 `on on event#ctrl_ready>%mem1% do var1 0 endon on event#temp_demand>%mem2% do power1 0 endon on event#temp_demand<%mem3% do power1 %var1% endon`
@@ -658,13 +653,13 @@ INITIAL CONFIG: (To note RuleTimer1 must be greater that TelePeriod for expected
 RULES:
 
 ```
-Rule1 on system#boot do RuleTimer1 70 endon on Switch1#State do event toggling1=%mem1% endon on event#toggling1=0 do mem 1 endon on event#toggling1=1 do mem 0 endon on Rules#Timer=1 do backlog var1 0; RuleTimer1 70; power1 0; endon on tele-SI7021#temperature do backlog var1 1; RuleTimer1 70; event ctrl_ready=1; event temp_demand=%value%; endon on event#ctrl_ready>%mem1% do var1 0 endon on event#temp_demand>%mem2% do power1 0 endon on event#temp_demand<%mem3% do power1 %var1% endon
+Rule1 on system#boot do RuleTimer1 70 endon on Switch1#State do event toggling1=%mem1% endon on event#toggling1=0 do mem 1 endon on event#toggling1=1 do mem 0 endon on Rules#Timer=1 do backlog var1 0; RuleTimer1 70; power1 0 endon on tele-SI7021#temperature do backlog var1 1; RuleTimer1 70; event ctrl_ready=1; event temp_demand=%value% endon on event#ctrl_ready>%mem1% do var1 0 endon on event#temp_demand>%mem2% do power1 0 endon on event#temp_demand<%mem3% do power1 %var1% endon
 ```
 
 EXAMPLE RULES WITHOUT TEMP SENSOR TO TEST THE THERMOSTAT RULES
 
 ```
-Rule on system#boot do RuleTimer1 70 endon on Switch1#State do event toggling1=%mem1% endon on event#toggling1=0 do mem 1 endon on event#toggling1=1 do mem 0 endon on Rules#Timer=1 do backlog var1 0; RuleTimer1 70; power1 0; endon on event#temp do backlog var1 1; RuleTimer1 70; event ctrl_ready=1; event temp_demand=%value%; endon on event#ctrl_ready>%mem1% do var1 0 endon on event#temp_demand>%mem2% do power1 0 endon on event#temp_demand<%mem3% do power1 %var1% endon
+Rule on system#boot do RuleTimer1 70 endon on Switch1#State do event toggling1=%mem1% endon on event#toggling1=0 do mem 1 endon on event#toggling1=1 do mem 0 endon on Rules#Timer=1 do backlog var1 0; RuleTimer1 70; power1 0 endon on event#temp do backlog var1 1; RuleTimer1 70; event ctrl_ready=1; event temp_demand=%value% endon on event#ctrl_ready>%mem1% do var1 0 endon on event#temp_demand>%mem2% do power1 0 endon on event#temp_demand<%mem3% do power1 %var1% endon
 ```
 
 TESTS:
@@ -710,7 +705,7 @@ TIMERS:
 
 ------------------------------------------------------------------------------
 #### 10.a. Advanced PIR rules for Staircase
-Example works fine on a Wemos D1 Mini with Tasmota 6.2.1. Used as night light with motion sensor or as ambient light on floor or kitchen.
+Example works fine on a Wemos D1 Mini. Used as night light with motion sensor or as ambient light on floor or kitchen.
 I connect an LED Strip WS2812 on D1 and the PIR on D2 and a LDR on A0 (voltage divider with 10k ohm resistor)
 
 PIR example: HR-SC501
@@ -1218,13 +1213,5 @@ Rule2 1
 ```
 
 ------------------------------------------------------------------------------
-
-[BackToTop](Rules#summary)
-
-##### Changelog of Rules
-- 6.4.1.2
-   - %timestamp% added
-- 6.1.1.11:
-   - %sunset%, %sunrise% added
 
 [BackToTop](Rules#summary)

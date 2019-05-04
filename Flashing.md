@@ -21,7 +21,7 @@ Unplug your adapter or device and plug it back in or connect to another power so
 ### Common mistakes
 Message `COM# failed to connect: Failed to connect to Espressif device: Timed out waiting for packet header` means your device is not connected (recheck COM port number and USB cable) or not in flash mode (retry flash mode procedure for your device).
 
-# Esptool.py
+# <a id="esptool"></a>Esptool.py
 
 Esptool is the official tool for flashing ESP8266 chips and is the most reliable. 
 
@@ -108,7 +108,15 @@ Tutorials for setting up development environments if you want to modify the code
 - [**Arduino IDE**](Arduino-IDE) - setup and configure Arduino IDE for Tasmota compilation and upload
 - [**Visual Studio Code**](Visual-Studio-Code) -  setup and configure [Visual Studio Code](https://code.visualstudio.com) with PlatformIO for Tasmota
 
+# OTA Flashing Tools
+**Tasmota is NOT a developer of these tools. For help and troubleshooting you will need to _get support from those projects_.**
+- [**Node-RED OTA server and firmware manager**](https://flows.nodered.org/flow/888b4cd95250197eb429b2f40d188185) - [Node-RED](https://nodered.org/) flow for managing OTA updates 
+- [**OTA over SCP**](OTA-over-SCP) - setup and configure "OTA over SCP" upload for PlatformIO
+- [**Python HTTP OTA server**](Python-HTTP-OTA-Server) - setting up a small Python server to serve OTA upgrade binaries
+- [**Tuya OTA**](Tuya-OTA) - easy OTA flash for devices with Tuya chips, no disassembly required
+- [**SonOTA**](SonOTA---Espressif2Arduino---Tasmota-without-compiling) - OTA flash eWeLink based devices *(mostly outdated - may work with newer Itead firmware)*
+
 ## Need more help?
 If you have encountered problems during flash see [Troubleshooting](https://github.com/arendst/Sonoff-Tasmota/wiki/Troubleshooting#flashing-issues). Ask for help in [Discord](https://discord.gg/Ks2Kzd4) or [Community Forum](https://groups.google.com/d/forum/sonoffusers)
 
-Tasmota is flashed and your device and ready for Initial Configuration.
+Tasmota is flashed and your device and ready for [Initial Configuration](Initial-Configuration).

@@ -785,7 +785,7 @@ this custom component [counter](https://github.com/hhaim/hass/blob/master/custom
     value_template: "{{ (4885 + (value))|int }}"
 ``` 
 
-
+<!-- broken links and deprecated custom components in HA
 ### MCP230xx binary sensor 
 
 It has a few async mqtt indications (interrupt and status) and it is tedious to define many of them 
@@ -831,6 +831,6 @@ switch:
     stopic: TOPIC
 ..
 ```
-
+-->
 
 

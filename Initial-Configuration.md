@@ -45,7 +45,7 @@ Now is the time to set up [MQTT](MQTT) and the last remaining, but equally impor
 
 ## Configure module or template
 
-Configure your device using [Templates](Templates) in **Configuration - Configure Template** or [Modules](Supported-Modules) in **Configuration - Configure Module**.
+Configure your device using [Templates](Templates) in **Configuration - Configure Template** or [Modules](Supported-Devices) in **Configuration - Configure Module**.
 
 Your device running Tasmota is now ready to be [controlled](Commands), [automated](Rules) or [integrated](Integrations) in your smart home solution.
 

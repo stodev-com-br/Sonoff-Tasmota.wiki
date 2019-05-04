@@ -21,12 +21,9 @@ This short [10 minute video by TheHookUp](https://www.youtube.com/watch?v=31IyfM
  
 ## What is the CFG_HOLDER or Why is my changed config not loaded?
 The CFG_HOLDER is explained [here](Troubleshooting#cfg_holder-explained)
-
-## Alexa says "Device does not respond" after Update to FW > 5.12.0
-Use this [Workaround](https://github.com/arendst/Sonoff-Tasmota/issues/1639#issuecomment-360218536) or go back to [ExpressIf library 2.3.0](Troubleshooting#wifi-issues-fw--512x-expressif-versions)
    
 ## How do I invert the output of the green LED on the Sonoff basic so the LED is on when the relay is off?
-[`LedState`](Commands#ledtate) default value is `1` (on) - Show power state on LED. The LED can be disabled completely with `LedState 0` (off).  However, there is no option to invert the output of the green LED on the Sonoff basic according to the Sonoff-Tasmota [wiki](./).
+[`LedState`](Commands#ledstate) default value is `1` (on) - Show power state on LED. The LED can be disabled completely with `LedState 0` (off).  However, there is no option to invert the output of the green LED on the Sonoff basic.
 
 ## I modified the Web Admin password (`Configure Other`) and now I cannot access the web interface.
 You set up a password for the web interface, you can login with the username `admin` and the password you entered.
@@ -44,7 +41,7 @@ If you don't remember that password, There are a few options you can try to gain
 
    ```http://[device-ip]/co?t1={"NAME":"Generic"'"GPIO":[23'22'24'17'134'132'0'0'131'52'21'0'0]'"FLAG":0'"BASE":67}&p1=SecretPassword&b1=on&a1=Sonoff&a2=Sonoff2&a3=Sonoff3&a4=Sonoff4&b2=0&save=```
 
-   the `p1` parameter contains the password for web interface (`SecretPassword` in this case).
+   the `p1` parameter contains the password for the web interface (`SecretPassword` in this case).
 
    _Note: special characters may be appear as the characters' corresponding ASCII hexadecimal codes (e.g., "\{" = '\%7B', etc.)_
 
@@ -52,7 +49,7 @@ If you don't remember that password, There are a few options you can try to gain
 
 4. If your device has a physical pushbutton, reset the firmware to the default settings as detailed [here](Button-usage#pressing-the-button-for-over-40-seconds).
 
-5. If nothing helps, then you have to [upload the firmware](Flashin) again with a utility such as [ESPtool](flashing#esptool.py) using the serial interface. Be sure to erase the flash memory before uploading the binary.
+5. If nothing helps, then you have to [upload the firmware](Flashing) again with a utility such as [ESPtool](Flashing#esptool) using the serial interface. Be sure to erase the flash memory before uploading the binary.
 
 ## I need help
 Check the [Troubleshooting](Troubleshooting) Section.

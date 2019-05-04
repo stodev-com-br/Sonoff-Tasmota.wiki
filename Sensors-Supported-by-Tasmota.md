@@ -58,7 +58,7 @@ on Tasmota and report it, please. Then we will look into it and add it.
 
 | Name      | Type                         | Filename         | IF Type         | IF Address | Version | Maintainer               |
 |-----------|------------------------------|------------------|-----------------|------------|---------|--------------------------|
-| Wemo, Hue | Support                      | xplg_wemohue.ino | Wifi            |            | 2019    | Heiko Krupp, Theo Arends |
+| Wemo, Hue | Support                      | xplg_wemohue.ino | Wifi            |            | 2019    | Heiko Krupp, Stephan Hadinger, Theo Arends |
 | WS2812    | LED String and Strip support | xplg_ws2812.ino  | Serial NeoPixel |            | 2019    | Heiko Krupp, Theo Arends |
 
 ### Sensors (sns)

@@ -1,6 +1,6 @@
 To install Tasmota on your device you have to prepare some tools and software.
 
-If your device works with Tuya Smart or Smart Life app it may be possible to flash it with [Tuya Convert](https://github.com/ct-Open-Source/tuya-convert) without disassembly or soldering and skip directly to [initial configuration](initial-configuration).
+If your device works with Tuya Smart or Smart Life app it may be possible to flash it with [Tuya-Convert](https://github.com/ct-Open-Source/tuya-convert) without disassembly or soldering and skip directly to [initial configuration](initial-configuration).
 
 ## Needed Hardware
 
@@ -9,7 +9,7 @@ If your device works with Tuya Smart or Smart Life app it may be possible to fla
 Any [variation](https://en.wikipedia.org/wiki/ESP8266#Espressif_modules) of the [ESP8266 chip](https://www.espressif.com/en/products/hardware/esp8266ex/overview) can be flashed with Tasmota.
 
 ### Serial-to-USB adapter with 3.3V power
-* [CH340G](https://cdn.sparkfun.com/datasheets/Dev/Arduino/Other/CH340DS1.PDF) is a reliable and very cheap adapter (example [1](https://www.sparkfun.com/products/14050), [2](https://www.aliexpress.com/item/Smart-Electronics-CH340-Module-Instead-of-PL2303-CH340G-RS232-to-TTL-Module-Upgrade-USB-to-Serial/32827321415.html), [3](https://www.aliexpress.com/item/USB-to-TTL-Converter-UART-Module-CH340G-CH340-Converter-Module-3-3V-5V-Switch-Replace-Pl2303/32866657682.html)).
+* [CH340G](https://cdn.sparkfun.com/datasheets/Dev/Arduino/Other/CH340DS1.PDF) is a reliable and very cheap adapter (example [1](https://www.sparkfun.com/products/14050), [2](https://www.aliexpress.com/item/Smart-Electronics-CH340-Module-Instead-of-PL2303-CH340G-RS232-to-TTL-Module-Upgrade-USB-to-Serial/32827321415.html)).
 * [FTDI FT232](https://www.ftdichip.com/Products/ICs/FT232R.htm) - these adapters have a lot of fakes in the market so buy only from reliable sources ([example](https://www.sparkfun.com/products/13746)). 
 * [CP2102](https://www.silabs.com/documents/public/data-sheets/cp2102-9.pdf) or [PL2303](http://www.prolific.com.tw/UserFiles/files/ds_pl2303HXD_v1_4_4.pdf) - can also work but using an external 3.3V supply might be necessary and thus not recommended for beginners.
 * [RaspberryPi](https://github.com/arendst/Sonoff-Tasmota/wiki/Flash-Sonoff-using-Raspberry-Pi) - only for advanced users.
@@ -36,21 +36,21 @@ Tasmota installed from a precompiled binary needs to be configured to work with 
 
 ## Needed Software
 ### Tasmota firmware
-Download a Tasmota binary (.bin) file from [GitHub](https://github.com/arendst/Sonoff-Tasmota/releases) releases or the [OTA server](http://thehackbox.org/tasmota/release/). 
+Download a Tasmota binary (.bin) file from [GitHub](https://github.com/arendst/Sonoff-Tasmota/releases) or from the [OTA server](http://thehackbox.org/tasmota/release/). 
 
-- **sonoff.bin** supports most features. **THIS IS THE RECOMMENDED RELEASE BINARY** 
-- **sonoff-BG.bin** to **sonoff-TW.bin** is sonoff.bin in different languages. *sonoff-UK.bin is Ukrainian language*
-- **sonoff-sensors.bin** is sonoff.bin with additional sensors support
+- **sonoff.bin** supports most features. **THIS IS THE RECOMMENDED BINARY** 
+- **sonoff-BG.bin** to **sonoff-TW.bin** the same features as _sonoff.bin_ with localized language support. *(Note: sonoff-UK.bin is for the Ukrainian language)*
+- **sonoff-sensors.bin** enables the same features as _sonoff.bin_ and includes support for additional sensors
 - **sonoff-basic.bin** is a stripped down version of the firmware. Built for smaller size.
->This version comes packaged with Tuya Convert. If you used it to flash it is strongly recommended to update to sonoff.bin otherwise some crucial features (energy monitoring, autodiscovery, etc) will not work
+  >This is the pre-compiled Tasmota binary that comes bundled within the Tuya-Convert package when you install their OTA flashing tool. If you used Tuya-Convert to flash your device, it is strongly recommended to update to sonoff.bin. Otherwise some crucial features (energy monitoring, autodiscovery, etc.) will not work.
 - **sonoff-classic.bin** stripped down version but it allows initial installation using either [Wi-Fi Manager](Initial-Configuration#configure-wi-fi), [WPS](https://en.wikipedia.org/wiki/Wi-Fi_Protected_Setup) or [ESP8266 SmartConfig](http://techiesms.com/iot-projects/now-no-need-enter-ssid-name-password-inside-code-esp8266-smart-config/).
 - **sonoff-display.bin** built for connecting displays but omits energy monitoring features
-- **sonoff-knx.bin** adds [KNX](KNX) support but missing some additional features
-- **sonoff-minimal.bin** is a specialised build to allow OTA uploads. ***This version should NOT be used for initial installation!***
+- **sonoff-knx.bin** includes [KNX](KNX-Features) support but missing some additional features
+- **sonoff-minimal.bin** is a specialised build to subsequently allow OTA uploads. ***This version should NOT be used for initial installation!***
 
-If you're not sure which release is the right one for you consult the [builds table](Builds) or just start with [sonoff.bin](http://thehackbox.org/tasmota/release/sonoff.bin).
+If you're not sure which binary is the right one for you consult the [builds table](Builds) or just start with [sonoff.bin](http://thehackbox.org/tasmota/release/sonoff.bin).
 
-If you're experienced or adventurous you can download latest development binary compiled hourly in various flavours at http://thehackbox.org/tasmota.
+If you're experienced or adventurous, you can download the latest development binary files in the same variants as listed above (available at http://thehackbox.org/tasmota). The latest merged development code is compiled hourly.
 
 ### Flashing tool
 - [**NodeMCU PyFlasher**](https://github.com/marcelstoer/nodemcu-pyflasher) - easy to use GUI flasher based on esptool.py. (Windows or Mac)
@@ -58,7 +58,7 @@ If you're experienced or adventurous you can download latest development binary 
 - [**Esptool executable**](https://github.com/igrr/esptool-ck) - Esptool in executable form, no Python required. (Windows, Linux or Mac)
 
 Only for Tuya devices:
-- [**Tuya Convert**](https://github.com/ct-Open-Source/tuya-convert) - flash devices that work with Tuya Smart or Smart Life mobile app without disassembly or soldering.
+- [**Tuya-Convert**](https://github.com/ct-Open-Source/tuya-convert) - flash devices that work with Tuya Smart or Smart Life mobile app without disassembly or soldering.
 
 If you want to modify the code or default settings you can use:
 - [**Arduino IDE**](Arduino-IDE) - guide to setup and configure Arduino IDE for Tasmota compilation and upload

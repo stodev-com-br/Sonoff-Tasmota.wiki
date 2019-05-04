@@ -33,7 +33,7 @@ To connect Hass to an external MQTT server, use Hass web UI:\
 Configuration -> Integrations -> Set up a new Integration -> MQTT\
 Note: Make sure to tick the "Enable discovery" option to enable MQTT device discovery.
 
-### Configure the embedded broker
+### Configure the embedded broker (deprecated since 0.92 but still working)
 
 ```yaml
 # Example configuration.yaml entry
@@ -43,6 +43,8 @@ mqtt:
 ```
 
 Default username for the embedded broker is `homeassistant` while port defaults to `1883`.
+#### :warning: Warning:
+As of release 0.92, the embedded broker has been marked as deprecated. This means bugs may not be fixed, and the functionality may be removed in a future release.
 
 ## Add Tasmota devices to Home Assistant
 To ease Home Assistant configuration a feature called [MQTT discovery](https://www.home-assistant.io/docs/mqtt/discovery/) is available. _(warning: this feature is not included in `sonoff-basic.bin` and `sonoff-classic.bin`)_\

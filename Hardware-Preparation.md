@@ -50,7 +50,7 @@ If everything went well, you are now in Flash Mode and ready to continue with [f
 ## Common Mistakes
 - Double check the wire connections and soldering job for overflow
 - Releasing GPIO0 button/wire before booting is finished
-- Insufficient power delivered over the serial-to-USB adapter can prevent flashing. Supply more power with an additional 3.3V power supply or get an adapter with abetter power supply.
+- Insufficient power delivered over the serial-to-USB adapter can prevent flashing. Supply more power with an additional 3.3V power supply or get an adapter with a better power supply.
 - Not switching RX and TX pins
 - Recheck your serial-to-USB adapter so it supplies 3.3V power instead of 5V
 

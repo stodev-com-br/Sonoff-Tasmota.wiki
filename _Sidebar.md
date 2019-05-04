@@ -36,6 +36,7 @@
 [**Syslog Setup**](https://www.sigmdel.ca/michel/ha/rpi/syslog_en.html)<br>
 [**Theo's Tips**](Theo's-Tasmota-Tips)<br>
 [**Various Tips**](Tips)<br>
+[**LEGO Nightstand Switch**](https://jeff.noxon.cc/2018/11/21/lego-nightstand-light-switch/)<br>
 <br>
 **For Developers**<br>
 [**JSON Status Responses**](JSON-Status-Responses)<br>

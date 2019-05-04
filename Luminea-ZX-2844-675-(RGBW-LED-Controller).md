@@ -32,6 +32,16 @@ And set the GPIO as follow:
 | W | GPIO 0 | PWM4 |
 | PushButton |GPIO 13 | Button1 |
 
+There is an second version with a green PCB and different pinout:
+
+| Function | ESP8266 Pin | Channel |
+| -------- | ----------- | ------- |
+| R | GPIO 4 | PWM1 |
+| G | GPIO 12 | PWM2 |
+| B | GPIO 14 | PWM3 |
+| W | GPIO 5 | PWM4 |
+| PushButton |GPIO 0 | Button1 |
+
 ## Serial Connection
 
 See the [Hardware Preparation](https://github.com/arendst/Sonoff-Tasmota/wiki/Hardware-Preparation) page for general instructions.

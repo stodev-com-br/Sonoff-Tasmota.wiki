@@ -41,6 +41,7 @@
 - [**SK03 Outdoor Smart Plug**](SK03-Outdoor-Smart-Plug)
 - [**Teckin SP10 Smart Socket**](Teckin-sp10)
 - [**YTF IR Bridge**](YTF-IR-Bridge)
+     - [**IR Codes Remotes**](https://github.com/arendst/Sonoff-Tasmota/wiki/Codes-for-IR-Remotes-(for-YTF-IR-Bridge))
 - [**WT003-EU 4 AC + 4 USB Outlet Tuya Power Strip EU**](https://github.com/arendst/Sonoff-Tasmota/pull/4590)
 - [**Wemos D1 R1 & R2**](Wemos-D1-R1-&-R2)
 - [**Wemos D1 Mini**](Wemos%20D1%20Mini)

@@ -24,8 +24,7 @@ Time to create your template.
 ### Creating your template <img src="https://i.postimg.cc/3xwMStdc/templat-step2.png" align="right">
 1. Change the template name (also defines the name for `Module 0`).
 2. Select a module to [**BASE** your template on](Templates#base). If you're not sure, `Module 18` is the best choice. In this example the device is based on Blitzwolf SHP (45) module.
-3. Configure the [**GPIOs**](Templates#gpio) to match your device. 
->[Guide](Configuration-Procedure-for-New-Devices) to determine your device's GPIO configuration.
+3. Configure the [**GPIOs**](Templates#gpio) to match your device. If you do not know what pins your device uses, employ the [new device configuration procedure](Configuration-Procedure-for-New-Devices) to determine the correct pin assignments.
 
 ![GPIO configuration](https://i.postimg.cc/44r41GDJ/templat-step3.png)
 
@@ -195,7 +194,7 @@ FLAG | Mask     | Feature description
 -----|----------|------------------------------
    0 | xxxxxxxx | No features
 <a id="ADC0">	</a>    1 | xxxxxxx1 | Use Analog0 (ADC0) as an input if USE_ADC_VCC, defined in ``my_user_config.h``, is disabled<BR><BR>Selecting ADC0 allows input of an analog signal through the ADC0 (A.K.A. A0) ESP8266 input (pin 6). ADC0 will be reported in telemetry messages as well as in the web UI. It can also be used as a [trigger](Rules#adc0) in [rules](Rules).<BR><BR>**Check your Wi-Fi module**. The [ESP8266 A0 pin](https://arduino-esp8266.readthedocs.io/en/latest/reference.html#analog-input) supports a maximum voltage of 1.0V. Many newer Wi-Fi modules have an on-board voltage divider to support a higher A0 input voltage range (typically in the range between 0 and 3.3 volts). You may need to use a an external voltage divider to ensure your input voltage is in the right range.
-   2 | xxxxxx1x | Not used
+   2 | xxxxxx1x | Allow ADC0 as Temperature sensor when define USE_ADC_VCC is disabled. *Introduced in 6.5.0.9*
    4 | xxxxx1xx | Not used
    8 | xxxx1xxx | Not used
   16 | xxx1xxxx | Not used

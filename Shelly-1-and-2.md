@@ -71,9 +71,12 @@ An ESP8266 with 2MB flash dual relay device with Energy Monitoring. Slightly sma
 
 ## Template
 Tasmota 6.5.0.8 and up supports Shelly 2.5 using the following template:<br>
-``{"NAME":"Shelly 2.5","GPIO":[56,255,17,255,21,83,0,0,6,82,5,22,0],"FLAG":2,"BASE":18}``
+``{"NAME":"Shelly 2.5","GPIO":[56,255,17,255,21,83,0,0,6,82,5,22,156],"FLAG":2,"BASE":18}``
 
 As the Temperature sensor uses the Analog input the firmware needs to be compiled with ``//#define USE_ADC_VCC``.
+
+If you connect momentary switches and want press/double press/hold functionality, use the following template:
+``{"NAME":"Shelly 2.5 (buttons)","GPIO":[56,255,17,255,21,127,0,0,6,128,5,22,156],"FLAG":2,"BASE":18}``. Run ``backlog SetOption1 1; SetOption11 1; SetOption32 1`` to enable all three states. Button1 is the button on the back of the device, Button2 and Button3 are the externally connected buttons.
 
 ## Flash mode
 To be able to flash the Tasmota firmware you need to get into flash mode. Therefore connect a wire from GPIO0 to ground. For further information have a look at [bringing-the-module-in-flash-mode](https://github.com/arendst/Sonoff-Tasmota/wiki/Hardware-Preparation#bringing-the-module-in-flash-mode).
