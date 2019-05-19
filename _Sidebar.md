@@ -9,30 +9,31 @@
 [**Initial Configuration**](Initial-Configuration)<br>
 [**MQTT**](MQTT)<br>
 [**Upgrading**](Upgrading)<br>
-[**FAQ**](FAQ)<br>
 [**Troubleshooting**](Troubleshooting)<br>
 [**Tutorials**](Tutorials)<br>
+[**FAQ**](FAQ)<br>
 <br>
-**Device Configuration**<br>
-[**Device Templates**](https://blakadder.github.io/templates/)<br>
-[**Supported Modules**](Supported-Devices)<br>
-[**Adding Sensors**](Supported-Sensors)<br>
-[**Displays**](Displays)<br>
-<br>
-**Usage**<br>
+**Features**<br>
 [**Commands**](Commands)<br>
 [**Rules**](Rules)<br>
 [**Templates**](Templates)<br>
-[**Smart Home Integrations**](Integrations) <br>
+[**Modules**](Modules)<br>
+[**Lights**](Lights)<BR>
 [**Buttons and Switches**](Buttons-and-Switches)<br>
-[**Button Functionality**](Button-usage)<br>
-[**Power Monitoring Calibration**](Power-Monitoring-Calibration)<br>
+[**Sensors**](Supported-Sensors)<br>
+[**Displays**](Displays)<br>
+[**Smart Home Integrations**](Integrations) <br>
 <br>
-**Featured Topics**<br>
-[**Securing Your Setup**](Securing-your-IoT-from-hacking)<br>
+**Devices**<br>
+[**Device Templates Repository**](https://blakadder.github.io/templates/)<br>
+[**Flashing Guides**](supported-devices)<br>
+<br>
+**Useful Topics**<br>
+[**Power Monitoring Calibration**](Power-Monitoring-Calibration)<br>
 [**MQTT Overview**](MQTT-Overview)<br>
 [**MQTT Retained Messages**](PowerOnState-Configuration)<br>
 [**Energy Saving**](Energy-Saving)<br>
+[**Securing Your Setup**](Securing-your-IoT-from-hacking)<br>
 [**Syslog Setup**](https://www.sigmdel.ca/michel/ha/rpi/syslog_en.html)<br>
 [**Theo's Tips**](Theo's-Tasmota-Tips)<br>
 [**Various Tips**](Tips)<br>

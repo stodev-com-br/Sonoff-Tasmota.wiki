@@ -1,6 +1,6 @@
 Starting with Tasmota version **6.5**, devices can be configured by users using a **Template**.
 
-These are intended to be an easy way for users to create and share configurations for devices that are unsupported in Tasmota but have common characteristics with existing modules. We encourage everyone who creates a template for a new unknown device to [add it to the database](https://blakadder.github.io/templates/) with an image of the device, links to the manufacturer or where it can be found and, of course, the template for it.
+These are intended to be an easy way for users to create and share configurations for devices that are unsupported in Tasmota but have common characteristics with existing modules. We encourage everyone who creates a template for a [new unknown device](Configuration-Procedure-for-New-Devices) to [add it to the database](https://blakadder.github.io/templates/) with an image of the device, links to the manufacturer or where it can be found and, of course, the template for it.
 
 To provide easy processing by Tasmota, a user template is written as a JSON text and could look like this:
 ```
@@ -203,13 +203,13 @@ FLAG | Mask     | Feature description
  128 | 1xxxxxxx | Not used
 
 ## BASE
-BASE is the starting module for the custom template. If your device is similar to the existing module it is best to use that as a starting point. When you're not sure which BASE template is suitable for your device use Generic module (18).
+BASE is the starting module setup for the custom template. Some modules, not all, include special programming. If your device is similar to an existing built-in module it is best to use that as a starting point. When you're not sure which BASE module is suitable for your device use the `Generic (18)` module.
 
 ***example***
->In the [RGB Smart Light](https://github.com/arendst/Sonoff-Tasmota/wiki/User-created-templates)
-template we used the BlitzWolf SHP (45) module as BASE since the power monitoring peripherals are identical but GPIO00, GPIO02 were changed and an unused GPIO04 was added to enable the RGB LED function. Using that specific module we took advantage of special programming for that module that has power monitoring calibrated better than Generic module (18)
+>In the [RGB Smart Plug](https://blakadder.github.io/templates/rgbpow.html)
+template we used the `BlitzWolf SHP (45)` module as BASE since the power monitoring circuitry is identical but GPIO00, GPIO02 were changed and an unused GPIO04 was added to enable the RGB LED function. Using that specific module we took advantage of that module's calibrated power monitoring special programming which the `Generic (18)` module does not use.
 
-The following table lists hard-coded device specific functionality. Notice that not all device modules need special programming.
+The following table lists hard-coded device specific functionality.
 
 BASE	|	Module	|	Description
 ---	|	---	|	---

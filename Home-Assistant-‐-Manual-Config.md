@@ -831,6 +831,24 @@ switch:
     stopic: TOPIC
 ..
 ```
+
+## Relay connected to an MCP230XX
+
+This example controls a relay connected to D6 pin of the MCP23017 expander.
+```
+- platform: mqtt
+    name: "AC RED LED"
+    state_topic: "stat/FishtankAC/RESULT"
+    value_template: "{{ value_json.S29cmnd_D6.STATE }}"
+    state_on: "ON"
+    state_off: "OFF"
+    command_topic: "cmnd/FishtankAC/sensor29"
+    payload_on: "6,ON"
+    payload_off: "6,OFF"
+    qos: 1
+```
+
 -->
+
 
 

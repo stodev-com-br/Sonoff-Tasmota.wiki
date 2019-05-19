@@ -1,7 +1,10 @@
-# Flashing Wemos with Tasmota
 <img src="https://github.com/arendst/arendst.github.io/blob/master/media/wemos/wemos-d1-mini-pro-v1.0.0.jpg" width=225>
 <img src="https://github.com/arendst/arendst.github.io/blob/master/media/wemos/wemos-d1-mini-v2.2.0.jpg" width=200>
 <img src="https://github.com/arendst/arendst.github.io/blob/master/media/wemos/wemos-d1-mini-v3.0.0.jpg" width= 225>
+
+# Flashing Wemos with Tasmota
+
+## Using PlatformIO
 
 Follow [these](PlatformIO) steps to flash a Wemos D1 Mini with Tasmota firmware and add the following lines at the end of platformio.ini:
 
@@ -35,6 +38,14 @@ upload_speed = 115200
 From the Menu -> PlatformIO -> Run Other Target... (F7) and choose PIO Upload (wemos-d1-mini), this compiles tasmota and uploads the firmware to the Wemos device connected to usb.
 
 <img src="https://github.com/arendst/arendst.github.io/blob/master/media/wemos/platformio_run_other_target.jpg" width=625>
+
+## Using esptool.py
+
+1. Install [esptool.py](https://github.com/espressif/esptool) (instructions for 2.6+)
+1. Hold the button for 10s while connecting the D1's USB port to the PC (or RaspberryPi). This will power the D1 and make the serial connection
+2. Verify the connection by running `./esptool.py --port /dev/ttyUSB0 read_mac`
+3. Download [sonoff.bin](https://github.com/arendst/Sonoff-Tasmota/releases)
+3. Erase + Write the new flash by running: `./esptool.py --port /dev/ttyUSB0 write_flash --erase-all -fm dout 0x0 /path/to/downloaded/sonoff.bin`
 
 # Configure Tasmota for Wemos
 ## Generic Module

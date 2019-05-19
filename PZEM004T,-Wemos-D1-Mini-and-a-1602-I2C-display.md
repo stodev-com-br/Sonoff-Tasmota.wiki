@@ -11,21 +11,21 @@
 - Mammuth Clamps
 
 ## Preparation
-Install Tasmota on the Wemos D1 Mini and confirm it is functional before connecting the PZEM-004T to its serial interface. You need to compile your own firmware, as none of the actual pre-made binaries have support for both display and PZEM sensor module.
-
-To compile (I used Core 2.3.0), edit these files:
-- sonoff_post.h: look for line (about 230 or so) starting with "**#ifdef USE_DISPLAYS**" and comment out the "**#undef USE_ENERGY_SENSOR**" that follows near there, so it should be like:
+**You need to compile your own Tasmota firmware, as none of the pre-compiled binaries have support for _both displays and the PZEM sensor_ module.** To compile, edit these files:
+- _**sonoff_post.h**_: look for the line starting with **`#ifdef USE_DISPLAYS`** and comment out the **`#undef USE_ENERGY_SENSOR`** that follows near there, so it should be like:
 ```
 //#undef USE_ENERGY_SENSOR
 ```
-- user_config_override.h: before last **#endif**, add this line
+- _**user_config_override.h**_: before last **`#endif`**, add this line
 ```
 #define USE_DISPLAYS
 ```
-- my_user_config.h: uncomment line with "**//#define USE_CONFIG_OVERRIDE**" so it's like:
+- _**my_user_config.h**_: uncomment line with "**`//#define USE_CONFIG_OVERRIDE`**" so it's like:
 ```
 #define USE_CONFIG_OVERRIDE
 ```
+
+[Flash](Flashing) the binary on the Wemos D1 Mini and confirm it is functional before connecting the PZEM-004T to its serial interface.
 
 ## Tasmota Parameter Configuration
 

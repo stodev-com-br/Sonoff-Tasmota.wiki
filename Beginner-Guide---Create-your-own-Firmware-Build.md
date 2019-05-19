@@ -1,8 +1,6 @@
-In this guide i´ll show you how to build your own firmware .bin file
 
 ## Preparation
-You can use Atom or Arduino IDE to build your own firmware. 
-In this guide i´ll use Atom on Windows 10 x64
+You can use Atom to build your own firmware. In this guide Atom on Windows 10 x64 is described.
 
 * Download Atom from [atom.io](https://atom.io/) ([Direct Download](https://atom.io/download/windows_x64))
 * Run the setup

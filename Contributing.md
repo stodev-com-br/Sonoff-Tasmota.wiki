@@ -1,10 +1,13 @@
 ***Any contribution helps our team and makes Tasmota better for the entire community!***
 
 We need:
-- tutorials on flashing and configuring (especially for devices that don't have one yet)
+- tutorials on using Tasmota features that aren't covered yet
+- guides on wiring and using sensors supported by Tasmota
 - your DIY projects featuring Tasmota
 - new device templates 
-- spelling mistake, broken links and other fixes
+- fixing spelling mistakes, broken links and other errors in the Wiki
+
+***Please do not edit the sidebar links unless its a broken link*** 
 
 # Removing information
 
@@ -14,13 +17,7 @@ The information available is still needed for devices in the field (like Shelly 
 
 # Adding devices to the wiki
 
-***Please do not edit the sidebar with new devices.*** 
-
-If adding a device with a flashing and configuration tutorila create a link to your new device page in [Other Devices](Other-devices) under the appropriate section or if it is a supported module add in [Supported Devices](Supported-devices).
-
-When creating a device page you may use the [New device page](New-device-page) as a template. If you do not supply the basic required information the page will be deleted. 
-
-If its a new(ish) and unique device on the market you can add a link to it on the [Home](wiki) page.
+All new devices should be submitted through the [Templates Repository](http://blakadder.github.io/templates). If you're adding a device with a comprehensive flashing or configuration tutorial you can create a new page in the Wiki and link to it in your template submission.
 
 # Editing the wiki
 If you spot an error in an article use the *Edit* function to correct it. Make sure you write a short description on what you've changed in *Edit message* input box before clicking *Save page*.

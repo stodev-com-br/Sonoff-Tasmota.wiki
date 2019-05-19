@@ -1,6 +1,9 @@
-### Product
-[WiFi-Socket-Smart-Power-Strip at aliexpress](https://www.aliexpress.com/item/WiFi-Socket-Smart-Power-Strip-Voice-Control-Timer-Switch-Power-Strip-Outlet-with-4-AC-Outlets/32914473349.html)
-AKA: SA-P402A BY-V1.1. 180823
+### Products
+* [WiFi-Socket-Smart-Power-Strip at aliexpress](https://www.aliexpress.com/item/WiFi-Socket-Smart-Power-Strip-Voice-Control-Timer-Switch-Power-Strip-Outlet-with-4-AC-Outlets/32914473349.html)
+* AKA: SA-P402A BY-V1.1. 180823
+* [Wifi Smart Power Strip 4 EU Outlets Plug with 4 USBCharging Port at aliexpress](https://www.aliexpress.com/item/Wifi-Smart-Power-Strip-4-EU-Outlets-Plug-with-4-USBCharging-Port-Timing-App-Voice-Control/32939654903.html)
+* [Koogeek Wifi Smart USB Power Strip Socket at aliexpress](https://nl.aliexpress.com/item/Koogeek-Smart-Power-Strip-4-Port-USB-4-AC-Outlets-Plug-Socket-Voor-Alexa-Google-Thuis/32932078575.html)
+* AKA: 0710033644644 / KLOE4
 
 ![vierfachdose](https://user-images.githubusercontent.com/3671232/51432807-25d86700-1c3e-11e9-871e-bffdbd35eefc.jpg)
 
@@ -20,5 +23,11 @@ This is the configuration:
 
 ![configure module](https://user-images.githubusercontent.com/3671232/51432806-25d86700-1c3e-11e9-90a1-0ad73de47a14.png)
 
-
-
+* For the other model (Koogeek and AOFO) the GPIO connections are a bit different:
+* LED: 		GPIO1
+* Switch: 	GPIO3
+* Socket 1: 	GPIO5
+* Socket 2: 	GPIO4
+* Socket 3: 	GPIO12
+* Socket 4: 	GPIO13
+* USB: 		GPIO14

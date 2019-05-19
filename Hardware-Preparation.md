@@ -18,7 +18,7 @@ Shorting your serial interface with AC will fry your module and programmer and w
 It is important to always have all mains power cables disconnected from the device while being connected via serial or even while the case of the module is opened.
 
 ## Serial Connection
-Each device has its pins labelled differently. If the labelling isn't visible on the PCB please refer to the devices wiki entry or search the internet for correct pin locations. Device specific instructions and restrictions are documented in [Supported Modules](Supported-devices)
+Each device has its pins labelled differently. If the labelling isn't visible on the PCB please refer to the devices wiki entry or search the internet for correct pin locations. Device specific instructions and restrictions are documented in [Device Templates Repository](https://blakadder.github.io/templates/)
 
 When you have identified pins on your device, connect wires according to the table:
 
@@ -30,13 +30,13 @@ When you have identified pins on your device, connect wires according to the tab
 |        GND | GND                |
 
 **Note that TX from your adapter goes to RX on the ESP8266 device and RX from adapter goes to TX on the device!**
-![Adapter from superhouse.tv image](https://user-images.githubusercontent.com/5904370/55689801-6d42d980-5989-11e9-910d-83116a63760d.png)
+![Image courtesy of https://www.domo-blog.fr/](https://user-images.githubusercontent.com/5904370/57880182-69bf2f80-781e-11e9-8953-88599cb89155.png)
 
 ## Bringing the Module in Flash Mode
 <img alt="Example without button" src="https://user-images.githubusercontent.com/5904370/55689595-8dbd6480-5986-11e9-81c6-a13c6b7e5971.png" height=200 align=right></img>
 ESP8266 needs to be put into **Flash Mode** before the firmware can be uploaded. This is done by pulling the GPIO0 pin to GND while the chip is booting. 
 
-On most devices the installed control button is connected to GPIO0 and GND, making entering Flash Mode very easy. On others you will need to short the pins on the PCB or directly on the chip with a jumper wire. See device specific articles for additional details.
+On most devices the installed control button is connected to GPIO0 and GND, making entering Flash Mode very easy. On others you will need to short the pins on the PCB or directly on the chip with a jumper wire. Device specific instructions are documented in [Device Templates Repository](https://blakadder.github.io/templates/).
 
 To bring ESP8266 into Flash Mode:
 

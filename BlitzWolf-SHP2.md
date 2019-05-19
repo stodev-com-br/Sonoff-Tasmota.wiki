@@ -1,9 +1,19 @@
 * Product Page: [https://www.blitzwolf.com/Wifi-Smart-Socket-EU-p-244.html](https://www.blitzwolf.com/Wifi-Smart-Socket-EU-p-244.html)
 or sold under this brand [gosund-sp1](https://www.gosund.store/)
 
+## OTA install 
+Since SHP2 is one of those Tuya based devices this OTA Tasmota installation method works just fine:
+https://github.com/ct-Open-Source/tuya-convert
+
+The Tuya-convert has a built in Tasmota v6.5.0 basic(but you can define any firmware during the install), remember, that basic version doesn't come with homeassistant auto discovery support, but Tasmota OTA works as expected. 
+
+This method does't need any wiring. 
+
+
 ## Serial Connection
 
 Please see the [Hardware Preparation](https://github.com/arendst/Sonoff-Tasmota/wiki/Hardware-Preparation) page for general instructions.
+
 
 ### Step 1.
 

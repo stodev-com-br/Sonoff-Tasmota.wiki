@@ -161,7 +161,7 @@ Let's turn the lights on, wait a few seconds, turn them off, check the status an
 import paho.mqtt.client as mqtt, time, sys
 
 last_topic = ""
-lasy_payload = ""
+last_payload = ""
 
 # main
 def on_connect(client, userdata, flags, rc):
@@ -176,18 +176,21 @@ def on_message(client, userdata, message):
     print("Got a message with topic: [" + last_topic + "] and payload [" + last_payload + "]")
 
 client = mqtt.Client()
+# if you need a username and/or password for mqtt uncomment next line
+# client.username_pw_set("myusr", password="mypwd") 
 client.on_connect = on_connect
 client.on_message = on_message
 
 client.is_connected = False
 client.loop_start()
-client.connect("control_central")
+client.connect("control_central") # replace "control_central" with ip address or name of server
 
 time.sleep(6)
 if not client.is_connected:
     print("problem connecting to the MQTT server; please check your settings")
     sys.exit(1)
 
+# edit subscribe and publish lines and use yours like "stat/sonoff/POWER"
 client.subscribe("stat/my_house_living_room/POWER")
 client.publish("cmnd/my_house_living_room/power","1")
 
@@ -203,11 +206,12 @@ client.publish("cmnd/my_house_living_room/status",None)
 # now wait for a time stamp from the sonoff; this could take an hour
 client.subscribe("tele/my_house_living_room/+")
 
+# if using sonoff-sensors.bin next section will not work unless you replace "STATE" with "SENSOR"
 while 1:
     if last_topic.startswith("tele/") and last_topic.endswith("STATE"):
-        locate_time = last_payload.find('"Time":')
+        locate_time = last_payload.find(b'"Time":')
         the_time = last_payload[locate_time+8:locate_time+8+19]
-        print("the sonoff thinks the time is: "+the_time)
+        print("the sonoff thinks the time is: "+the_time.decode("utf-8"))
         break
     time.sleep(5)
 

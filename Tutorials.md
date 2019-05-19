@@ -11,6 +11,7 @@
 * [Flashing Tasmota on Sonoff TH16](https://www.youtube.com/watch?v=exEmeyAwbmI) using Arduino IDE
 * [Flashing Shelly 1](https://www.youtube.com/watch?v=O5MT5t1DT6A) using EspEasy
 * [True 3-Way Smart Switch](https://www.youtube.com/watch?v=9LIaDN7Nx2E&t=1s)
+* [Make a motion activated switch with temperature and humidity sensor](https://www.youtube.com/watch?v=mWQnHResSCM)
 * [Sonoff Basic as UK Light Switch](https://www.youtube.com/watch?v=XM03KvdP-uA)
 
 ### YouTube Channels covering Tasmota and home automation
@@ -28,5 +29,6 @@
 ### Non-English Tutorials
 * DE - [Tuya Geräte Flashen](https://www.youtube.com/watch?v=0MAPHmvPGFM)
 * DE - [ESP8266 flashen von A - Z](https://www.youtube.com/watch?v=Xfb8Y1R-y1U)
+* FR - [Ajouter un bouton physique au Sonoff basic](https://www.domo-blog.fr/ajouter-un-bouton-physique-au-sonoff-basic/)
 * IT - [Installazione firmware Tasmota su Sonoff Basic](https://www.youtube.com/watch?v=kFkPk2TDNg8)
 

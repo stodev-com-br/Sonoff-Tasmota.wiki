@@ -105,14 +105,16 @@ Use this automation to get all your (auto discovered) devices in sync, including
     - service: mqtt.publish
       data:
         topic: "sonoffs/cmnd/state"
-        payload: "" 
+        payload: ""
 ```
 ### Tip: Make all Tasmota devices be automatically discovered
 
 If you want all your devices to be found by Home Assistant, add an automation which will enable `SetOption19` for all devices.\
 The automation will be triggered each time Home Assistant is (re)started although it is necessary to run it only if you have a device that doesn't have `SetOption19` enabled. After all your devices are setup with autodiscovery its advisable to turn off or delete this automation.
 
-This can also be done manually in Home Assistant UI through Developer tools - ![](https://cdn.pbrd.co/images/HY47i1b.jpg) (MQTT) by posting to topic `sonoffs/cmnd/SetOption19` with payload `1`
+Note: This must use the default Tasmota topic format `%prefix%/%topic%/COMMAND`. After enabling SetOption19, the format will change to `%topic%/%prefix%/COMMAND` and those devices won't see this message.
+
+This can also be done manually in Home Assistant UI through Developer tools - ![](https://cdn.pbrd.co/images/HY47i1b.jpg) (MQTT) by posting to topic `cmnd/sonoffs/SetOption19` with payload `1`
 
 ```yaml
 # Example automations.yaml entry
@@ -123,12 +125,12 @@ This can also be done manually in Home Assistant UI through Developer tools - ![
   action:
     - service: mqtt.publish
       data:
-        topic: "sonoffs/cmnd/SetOption19"
+        topic: "cmnd/sonoffs/SetOption19"
         payload: "1"
 ```
 ### Tip: Make all Tasmota devices report their firmware version
 
-```
+```yaml
 # Example automations.yaml entry
 - id: 'sonoff_firmware_installed'
   alias: Sonoff Firmware Installed
@@ -144,7 +146,7 @@ This can also be done manually in Home Assistant UI through Developer tools - ![
 ```
 Then you can make a sensor that detects the latest version of Tasmota and alerts you if there is an update.
 From my configuration.yaml
-```
+```yaml
 # Tasmota Firmware
 # Getting Firmware from JSON for Tasmota
   - platform: rest
@@ -177,7 +179,7 @@ binary_sensor:
 Note the above is for 2 switches.
 
 In customize.yaml
-```
+```yaml
 binary_sensor.sonoff_update_available:
   friendly_name: Update Available Sonoff
   device_class: problem

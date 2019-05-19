@@ -46,7 +46,7 @@ Please note following overlays setting port to `/dev/ttyAMA0`
 # Wire RaspberryPi:
 Connect GND, RX->TX and TX->RX as shown below. 
 
-If you power the Sonoff with the 3.3v power from the RPi it will cause it to reboot when connecting. You can still enter flash mode if you power up the RPi with the 3.3v connected and pressing the button on Sonoff simultaneously. It's recommended to use either an external power supply for this or use the 5V GPIO and a 3.3V Voltage Regulator.  
+**If you power the Sonoff with the 3.3v power from the RPi it will cause it to reboot when connecting.** You can still enter flash mode if you power up the RPi with the 3.3v connected and pressing the button on Sonoff simultaneously. It's recommended to use either an external power supply for this or use the 5V GPIO and a 3.3V Voltage Regulator.  
 ([issue #4807](https://github.com/arendst/Sonoff-Tasmota/issues/4807))
 
 **Do not connect 3,3V yet!**

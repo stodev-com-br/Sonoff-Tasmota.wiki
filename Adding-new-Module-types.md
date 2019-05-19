@@ -1,3 +1,5 @@
+# This has been obsoleted with the use of [Templates](Templates)
+
 Before you add a new module type, you can try using the module type "Generic" over the web interface and set up the GPIO Config and export the module configuration using the [Template](Templates) function.
 
 Generic Module was added in v5.12.0, before that version its called "Wemos D1 Mini".
