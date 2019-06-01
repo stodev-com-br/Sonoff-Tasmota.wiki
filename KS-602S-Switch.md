@@ -7,6 +7,13 @@ GPIO 12 - Relay1 - Red LED and Relay
 
 GPIO 13 - Led1 (not Led1i like the Sonoff Basic) Green LED 
 
+**As of May 2019 there may be a modified version.  This is the pinout. **
+* GPIO 0 - Button1 - Button 
+* GPIO 14 - Relay1 - Relay
+* GPIO 16 - Led1/Led1i - Red LED
+* I couldn't find the green LED but it exists.
+
+
 ## Product Links
 [Amazon Link of KULED Branded Switches](https://www.amazon.com/Required-Wireless-Requires-Schedule-Compatible/dp/B079FDTG7T)
 

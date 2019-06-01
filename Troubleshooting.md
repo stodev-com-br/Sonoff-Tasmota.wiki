@@ -43,8 +43,9 @@ Using the latest esptool makes this process "rather" easy.
     - Connect your device to a known serial port (say COM5)
     - Hold the push button and apply 3.3v power to the device from the USB/serial connecting device
     - Erase the complete flash with command<br/> ``esptool.py --port COM5 erase_flash``
+    - Note: after erasing flash, you must hold push button and apply 3.3v again, before loading new flash
 3. Load Tasmota into a device with command<br/> ``esptool.py --port COM5 write_flash -fs 1MB -fm dout 0x0 sonoff.bin``
-
+ 
 ### NodeMCU PyFlasher
 If you don't want to install Python you can download [NodeMCU PyFlasher](https://github.com/marcelstoer/nodemcu-pyflasher). It offers a checkbox option in the GUI to erase flash before uploading a new binary.
 

@@ -22,3 +22,4 @@ Tasmota integrates with many home automation systems by allowing control and rep
 Independently developed programs to manage Tasmota devices.
 - [**Tasmota Device Manager**](https://github.com/arendst/Sonoff-Tasmota/wiki/Tasmota-Device-Manager)
 - [**TasmoAdmin**](https://github.com/arendst/Sonoff-Tasmota/wiki/TasmoAdmin)
+- [**Tasmota Device Locator**](https://github.com/arendst/Sonoff-Tasmota/wiki/Tasmota-Device-Locator)

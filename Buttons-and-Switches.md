@@ -7,10 +7,11 @@ Additional buttons and switches can be [wired](Expanding-Sonoffs#connect-switch)
 > Tasmota does not publish the state of the switch in any way.
 It only sends commands directly to the corresponding relay or to an MQTT topic.
 
-## [Button vs. Switch](https://www.youtube.com/watch?v=jNvCQVrEpDQ)
-A button (also called a push-button) is a momentary or non-latching switch which causes a temporary change in the state of an electrical circuit only while the switch is pressed. An automatic mechanism (i.e. a spring) returns the switch to its default position immediately afterwards, restoring the initial circuit condition.
+## Button vs. Switch
+A button (also called a push-button) is a momentary or non-latching switch which causes a temporary change in the state of an electrical circuit only while the switch is pressed. An automatic mechanism (i.e. a spring) returns the switch to its default position immediately afterwards, restoring the initial circuit condition. 
 
 A switch (more precisely a latching switch), when activated by the user, remains in that state until activated again. 
+Learn more about buttons and switches in [this video](https://www.youtube.com/watch?v=jNvCQVrEpDQ).
 
 Both have a similar function but Tasmota distinguishes between a "Button" and a "Switch" in other ways. 
 # Button
@@ -109,6 +110,8 @@ The switch will send a toggle command when pressed and another toggle command wh
 
 >Not sure why you would use this one, but hey, its here when you need it.
 
+## [SwitchTopic](Commands#switchtopic)
+SwitchTopic and ButtonTopic are almost identical in use. You can use this guide interchangeably for both or read [ButtonTopic](Button-usage#ButtonTopic).
 ### Note about SwitchTopic (or ButtonTopic) and MQTT
 
 When using `SwitchTopic 1` or `2` (or `ButtonTopic 1` or `2`)  and your MQTT broker becomes unavailable, Tasmota falls back to default `SwitchTopic 0` (or `ButtonTopic 0`), which is not optimal.
@@ -122,8 +125,6 @@ Rule1 1
 ```
 
 If you still need to use SwitchTopic or ButtonTopic, read on!
-## [SwitchTopic](Commands#switchtopic)
-SwitchTopic and ButtonTopic are almost identical in use. You can use this guide interchangeably for both or read [ButtonTopic](Button-usage#ButtonTopic).
 
 **`SwitchTopic 0`**
 

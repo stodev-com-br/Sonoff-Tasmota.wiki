@@ -14,7 +14,8 @@
 12. [Controlling Timers Enable from a switch](#12-controlling-timers-enable-from-a-switch)
 13. [Toggle a Relay only when holding the button for 2 seconds](#13-toggle-a-relay-only-when-holding-the-button-for-2-seconds)
 14. [Make sure light is on at night](#14-rule-to-make-sure-light-is-on-at-night)
-15. [Enable a PIR Sensor only at night](#15-rule-to-enable-a-pir-sensor-only-at-night)
+15. [Enable a PIR Switch only at night](#15-rule-to-enable-a-pir-switch-only-at-night)
+    - [Simple PIR Config](Wemos-D1-Mini-and-HC-SR501-PIR-Motion-Sensor#alternative-tasmota-configuration-with-rules-recommended-method)
 16. [Using an external button with single press - double press and hold](#16-using-an-external-button-with-single-press---double-press-and-hold)
 17. [Enable or disable doorbell relay with HTTP call](#17-rule-to-enable-or-disable-doorbell-relay-with-http-call)
 18. [Force automatic reconnection to MQTT server via SD DNS](#18-rule-to-force-automatic-reconnection-to-mqtt-server-via-sd-dns)
@@ -28,10 +29,14 @@
     - [Sending the value of a sensor to MQTT only when a delta is reached](#sending-the-value-of-a-sensor-to-mqtt-only-when-a-delta-is-reached)
     - [Adjust the value of a sensor and send it by MQTT](#adjust-the-value-of-a-sensor-and-send-it-by-mqtt)
 26. [Timer-triggered Low frequency blink (intermittent timer)](#26-Timer-triggered-low-frequency-blink)
-27. [Switch relais via serial interface](#27-Switch-relais-via-serial-interface) 
+27. [Switch relays via serial interface](#27-Switch-relays-via-serial-interface)
+28. [Using BREAK to simulate IF..ELSEIF..ELSE..ENDIF](#28-Using-BREAK-to-simulate-IFELSEIFELSEENDIF)
+29. [Adjust PowerDelta according to current Power values](#29-adjust-powerdelta-according-to-current-power-values)
 ------------------------------------------------------------------------------
 
 #### 1. Use long press action on a switch
+
+#### NOTE: This example is for GPIOs defined as switches not buttons
 
 Activate long press action with `Switchmode 5` and shorten long press time to 2 seconds (`Setoption32 20`).
 
@@ -550,7 +555,7 @@ IF %time%>%sunset DO power1 1 / IF %time%<%sunrise DO power1 1
 
 ------------------------------------------------------------------------------
 
-#### 15. Rule to enable a PIR Sensor only at night
+#### 15. Rule to enable a PIR Switch only at night
 
 PreInfo:
 - PIR HC-SR501
@@ -591,8 +596,8 @@ So,
 
 And that you want:
 
-**single press**: Turn relay 1
-**double press**: send a mqtt message
+**single press**: Turn relay 1<br>
+**double press**: send a mqtt message<br>
 **hold 2 secs**: send another mqtt message
 
 ```
@@ -610,9 +615,9 @@ Rule 1
 
 And that you want:
 
-**single press**: send a mqtt message
-**double press**: Turn relay 1
-**hold 2 secs**: send another mqtt message
+**single press**: send a mqtt message<br>
+**double press**: Turn relay 1<br>
+**hold 2 secs**: send another mqtt message<br>
 
 ```
 ButtonTopic 0
@@ -635,7 +640,7 @@ please note that `SetOption11 0`.
 
 And that you want:
 
-**single press**: Do nothing
+**single press**: Do nothing<br>
 **hold 2 secs**: Toggle relay 1
 
 ```
@@ -760,7 +765,7 @@ on event#pubdata do publish tele/pannrum-temp/SENSOR %var1% endon
 
 #### 20. Rules to distinguish Switch1 and Switch2 (without the use of Relay1 and Relay2)
 
-When two (or more) switches are defined as input and you want to distinguish these in the RESULT topic without the use of Relais, then consider the following rules. 
+When two (or more) switches are defined as input and you want to distinguish these in the RESULT topic without the use of Relays, then consider the following rules. 
 
 
 ```
@@ -911,6 +916,10 @@ Rule
 Result
 - When a user raises brightness to a level using more than 0.1A the rule kicks in and lowers the current by executing command `Dimmer 10` and changes the color to Red with command `Color 10,0,0`.
 
+[Back To Top](#top)
+
+------------------------------------------------------------------------------
+
 #### 24. Using dummy relays to send Serial codes to the MCU
 
 By having a device (an [Oil Diffusser](https://blakadder.github.io/templates/oil_diffuser_550ml.html)) that controls all its features through an MCU and reports the states in serial codes to the ESP8266 I had to create some rules to control it using the Web UI or standard Power commands.
@@ -925,6 +934,7 @@ Another rule was created to issued commands on boot so the serial interface work
 ```
 Rule3 on system#boot do backlog baudrate 9600; seriallog 2; serialsend5 55aa000300010306 endon on event#high do backlog serialsend5 55AA00060005650400010175; publish2 stat/diffuser/FAN high endon on event#low do backlog serialsend5 55AA00060005650400010074; publish2 stat/diffuser/FAN low endon
 ```
+
 [Back To Top](#top)
 
 ------------------------------------------------------------------------------
@@ -1015,10 +1025,13 @@ At the end of the desired period of operation, the clocktimer times out and runs
 
 These rules were used to run a heater intermittently to keep a room warm in the absence of a thermostat.
 
-------------------------------------------------------------------------------
-#### 27. Switch relais via serial interface
+[Back To Top](#top)
 
-This example switches a connected relais over the software serial on and off.<br> 
+------------------------------------------------------------------------------
+
+#### 27. Switch relays via serial interface
+
+This example switches a connected relays over the software serial on and off.<br> 
 Write the following rules:
 
 `rule1 on SSerialReceived#Data=on do power1 1 endon on SSerialReceived#Data=off do power1 0 endon`
@@ -1036,4 +1049,116 @@ MQT: stat/sonoff-1585B3/RESULT = {"POWER":"OFF"}
 MQT: stat/sonoff-1585B3/POWER = OFF
 ```
 
+[Back To Top](#top)
+
 ------------------------------------------------------------------------------
+
+#### 28. Using BREAK to simulate IF..ELSEIF..ELSE..ENDIF
+
+``BREAK`` is an alternative to ``ENDON``. ``BREAK`` will stop the execution for the triggers that follow. If a trigger that ends with ``BREAK`` fires, then the following triggers of that rule will not be executed. This allows to simulate ``IF..ELSEIF..ELSE..ENDIF``
+
+**Example:**
+```
+IF temp > 85 then
+  VAR1 more85
+ELSEIF temp > 83 then
+  VAR1 more83
+ELSEIF temp > 81 then
+  VAR1 more81
+ELSEIF temp = 81 then
+  VAR1 equal81
+ELSE
+  VAR1 less81
+ENDIF
+```
+
+With the actual rules, if we use a set like the following:
+```
+Rule1
+on event#temp>85 do VAR1 more85 endon
+on event#temp>83 do VAR1 more83 endon
+on event#temp>81 do VAR1 more81 endon
+on event#temp=81 do VAR1 equal81 endon
+on event#temp<81 do VAR1 less81 endon
+```
+
+This is the output in the console:
+```
+19:43:18 CMD: rule
+19:43:18 MQT: stat/living/RESULT = {"Rule1":"ON","Once":"ON","StopOnError":"OFF","Free":322,"Rules":"on event#temp>85 do VAR1 more85 endon on event#temp>83 do VAR1 more83 endon on event#temp>81 do VAR1 more81 endon on event#temp=81 do VAR1 equal81 endon on event#temp<81 do VAR1 less81 endon"}
+19:43:24 CMD: event temp=10
+19:43:24 MQT: stat/living/RESULT = {"Event":"Done"}
+19:43:24 RUL: EVENT#TEMP<81 performs "VAR1 less81"
+19:43:24 MQT: stat/living/RESULT = {"Var1":"less81"}
+19:43:36 CMD: event temp=100
+19:43:36 MQT: stat/living/RESULT = {"Event":"Done"}
+19:43:36 RUL: EVENT#TEMP>85 performs "VAR1 more85"
+19:43:36 MQT: stat/living/RESULT = {"Var1":"more85"}
+19:43:36 RUL: EVENT#TEMP>83 performs "VAR1 more83"
+19:43:36 MQT: stat/living/RESULT = {"Var1":"more83"}
+19:43:36 RUL: EVENT#TEMP>81 performs "VAR1 more81"
+19:43:36 MQT: stat/living/RESULT = {"Var1":"more81"}
+```
+So, all the triggers where TEMP>100, are firing. With the ``BREAK`` statement the rule set can be changed to:
+```
+Rule
+on event#temp>85 do VAR1 more85 break
+on event#temp>83 do VAR1 more83 break
+on event#temp>81 do VAR1 more81 endon
+on event#temp=81 do VAR1 equal81 endon
+on event#temp<81 do VAR1 less81 endon
+```
+
+Which will result in the following output:
+```
+18:00:17 CMD: rule
+18:00:17 RSL: RESULT = {"Rule1":"ON","Once":"OFF","StopOnError":"OFF","Free":321,"Rules":"on event#temp>85 do VAR1 more85 break on event#temp>83 do VAR1 more83 break on event#temp>81 do VAR1 more81 endon on event#temp=81 do VAR1 equal81 endon on event#temp<81 do VAR1 less81 endon"}
+18:00:25 CMD: event temp=10
+18:00:25 RSL: RESULT = {"Event":"Done"}
+18:00:25 RUL: EVENT#TEMP<81 performs "VAR1 less81"
+18:00:25 RSL: RESULT = {"Var1":"less81"}
+18:00:36 CMD: event temp=100
+18:00:36 RSL: RESULT = {"Event":"Done"}
+18:00:36 RUL: EVENT#TEMP>85 performs "VAR1 more85"
+18:00:36 RSL: RESULT = {"Var1":"more85"}
+18:01:05 CMD: event temp=83
+18:01:05 RSL: RESULT = {"Event":"Done"}
+18:01:05 RUL: EVENT#TEMP>81 performs "VAR1 more81"
+18:01:05 RSL: RESULT = {"Var1":"more81"}
+```
+
+[Back To Top](#top)
+
+------------------------------------------------------------------------------
+
+#### 29. Adjust PowerDelta according to current Power values
+Power sensor reporting thresholds are set by a percentage change in the Power value by setting [PowerDelta](Commands#powerdelta). Power changes from 10W to 11W (10%) may not be very interesting. But power changes from 1000W to 1100W (also 10%) could be very important. To avoid getting reports for small changes but ensuring that larger power swings are reported, a rule set can be used to create a gradient threshold based on the absolute power values.
+
+This rule also uses the [one-shot feature of rules](#4-usage-of-one-shot-once) to avoid reporting of every small change within a threshold window. The rule (a ON/DO/ENDON rule in this the set) will trigger only once when a threshold is crossed.
+
+```
+Backlog PowerDelta 0; Rule1 0; Rule1 5
+ 
+Rule1 
+ON ENERGY#Power>=35 DO Backlog PowerDelta 10; Status 8 BREAK 
+ON ENERGY#Power>=15 DO Backlog PowerDelta 25; Status 8 BREAK 
+ON ENERGY#Power>5 DO Backlog PowerDelta 35; Status 8 BREAK 
+ON ENERGY#Power<=5 DO Backlog PowerDelta 100 ENDON
+
+Rule1 1
+```
+
+Which translates to:
+```
+Rule Pseudo Code
+IF ENERGY#Power>=35  // ENERGY#Power GE 35
+  DO Backlog PowerDelta 10; Status 8
+ELSE IF ENERGY#Power>=15  // ENERGY#Power GE 15 and LT 35
+  DO Backlog PowerDelta 25; Status 8
+ELSE IF ENERGY#Power>5  // ENERGY#Power GT 5 and LT 15
+  DO Backlog PowerDelta 35; Status 8
+ELSE  // ENERGY#Power changed (i.e. LE 5)
+  DO PowerDelta 100
+```
+
+[Back To Top](#top)

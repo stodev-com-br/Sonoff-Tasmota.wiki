@@ -145,6 +145,7 @@ The GPIO functionality numbers are the same as shown by command ``GPIOs``. In ad
 |33|Relay5i|34|Relay6i|35|Relay7i|36|Relay8i|
 |52|Led1|53|Led2|54|Led3|55|Led4|
 |56|Led1i|57|Led2i|58|Led3i|59|Led4i|
+|157|LedLink|158|LedLinki|
 |37|PWM1|38|PWM2|39|PWM3|40|PWM4|
 |41|PWM5|46|PWM1i|47|PWM2i|48|PWM3i|
 |49|PWM4i|50|PWM5i|
@@ -182,7 +183,7 @@ The GPIO functionality numbers are the same as shown by command ``GPIOs``. In ad
 |140|SM16716 CLK|141|SM16716 DAT|142|SM16716 PWR|
 |143|MY92x1 DI|144|MY92x1 DCKI|
 |145|CSE7766 Tx|146|CSE7766 Rx|
-|147|ALux IrRcv|
+|147|ALux IrRcv|159|ALux IrSel|
 |148|Serial Tx|149|Serial Rx|
 
 [Google Sheet](https://docs.google.com/spreadsheets/d/10aYCaR3P09omn_vryFGyyq7dS-XK54K2fGAcb4gruik/edit?usp=sharing) with the GPIOS sorted by number or alphabetically.

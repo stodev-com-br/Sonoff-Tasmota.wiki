@@ -35,7 +35,7 @@
  16. [Why is my changed config not loaded?](#D16)
  17. [How do I invert the output of the green LED on the Sonoff basic so the LED is on when the relay is off?](#D17)
  18. [What is an Arduino core?](#D18)
- 19. [Config problems](#D20)
+ 19. [Config problems](#D19)
 
 ### [I cannot find an answer to my problem here](#I-cannot-find-an-answer-here)
 ## Installation
@@ -195,6 +195,8 @@ Backlog LedPower 0; SetOption31 1
 <a id="D4"></a>
 ### My device randomly switches on and off. Do I have ghosts in my house?
 Most of the issues with random, or "ghost", switching are related to MQTT retain settings. In short, your MQTT broker is retaining a message with the POWER status of the device which gets applied on reboots. [Solution here](PowerOnState-Configuration#side-effects-with-using-mqtt-messages) 
+
+In some cases, adding a switch to a device causes ghost switching. In this case, you may need to add a [low pass filter](https://www.youtube.com/watch?v=aq8_os6g13s&ab_channel=DrZzs) to dampen any spikes on the input. In the case of the Sonoff T1, a modification to [change the filter capacitor](https://github.com/arendst/Sonoff-Tasmota/issues/5449#issuecomment-478471697) on the PCB may be required.
 
 This short [10 minute video by TheHookUp](https://www.youtube.com/watch?v=31IyfM1gygo&t=15s) nicely explains what it is and how to prevent it. 
 
@@ -357,7 +359,7 @@ Example: Core-/SDK-Version: **2_3_0**/1.5.3(aec24ac9)
 * 2.5.0: 
   - This core has some unsolved issues. Do not use.  
 
-* 2.5.1 (bug fix release of 2.5.0): 
+* 2.5.2 (bug fix release of 2.5.0 and 2.5.1): 
   - All Tasmota features work
   - Extend PWM resolution for low brightness lights [(Details)](https://github.com/arendst/Sonoff-Tasmota/pull/5742)
   - Modem Sleep doesn't work but Tasmota has a CPU dynamic sleep to save energy, so it is not a big issue for this core

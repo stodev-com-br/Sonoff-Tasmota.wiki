@@ -15,18 +15,20 @@
 <br>
 **Features**<br>
 [**Commands**](Commands)<br>
-[**Rules**](Rules)<br>
 [**Templates**](Templates)<br>
 [**Modules**](Modules)<br>
-[**Lights**](Lights)<BR>
-[**Buttons and Switches**](Buttons-and-Switches)<br>
-[**Sensors**](Supported-Sensors)<br>
-[**Displays**](Displays)<br>
+[**Components**](Components)<br>
+[**Rules**](Rules)<br>
 [**Smart Home Integrations**](Integrations) <br>
-<br>
-**Devices**<br>
-[**Device Templates Repository**](https://blakadder.github.io/templates/)<br>
+
+**Device Configuration**<br>
+[**Templates Repository**](https://blakadder.github.io/templates/)<br>
 [**Flashing Guides**](supported-devices)<br>
+[**Buttons and Switches**](Buttons-and-Switches)<br>
+[**Status LEDs**](Status-LED)<br>
+[**Sensors**](Supported-Sensors)<br>
+[**Lights**](Lights)<BR>
+[**Displays**](Displays)<br>
 <br>
 **Useful Topics**<br>
 [**Power Monitoring Calibration**](Power-Monitoring-Calibration)<br>

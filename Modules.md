@@ -1,15 +1,15 @@
-A **module** is a firmware supported device which has specific code to enable one of its features.
+**Module** is a firmware supported device which has specific code to enable its features.
 
 > New Modules are added to Tasmota only if a device requires additional code for new functions. Use [Templates](Templates) first to configure your device if it's not in the module list.
 
-**Configure Module** page is used to configure your device as one of the modules **and** to configure additional components connected to one of the free GPIO pins.
+**Configure Module** page in the WebUI is used to configure your device as one of the modules **and** to [configure additional components](components) connected to one of the free GPIO pins of the device.
 > Use Generic module (`Module 18`) to have almost all GPIO pins available.
 
 Each module is assigned a number which is used in [Template configuration](templates#base) or when using [`Module`](commands#module) command.
 
 | #| Name| Module specifics
 | ---: | :--- | :---
-| 0 | Template | Module for currently active template. Named after the template NAME field. <br>*If a template is not active it will display `Generic (0)`. **Do not use it until you enter a template**, use `Generic (18)`*|
+| 0 | Template | Module for currently active template. Named after the template NAME field. *If a template is not active it will display `Generic (0)`. **Do not use it until you enter a template**, use `Generic (18)`*|
 | 1 | Sonoff Basic | 
 | 2 | Sonoff RF | 
 | 3 | Sonoff SV | 
@@ -22,14 +22,14 @@ Each module is assigned a number which is used in [Template configuration](templ
 | 10 | Sonoff Touch | Invert LedState 1 functionality
 | 11 | Sonoff LED | Set light type to 2 PWM channels disregarding SetOption15. Fix device specific LED instabilities by disabling GPIO04, GPIO5 and GPIO14
 | 12 | 1 Channel | 
-| 13 | 4 Channel | 
+| 13 | 4 Channel | See Sonoff Dual
 | 14 | Motor C/AC | Force all relays ON at Power On and disable command PowerOnState
 | 15 | ElectroDragon | 
 | 16 | EXS Relay(s) | Enable pulse latching using even/odd numbered relay pairs
 | 17 | WiOn | 
-| 18 | Generic | Show Wemos specific pin information in GUI
+| 18 | Generic | All GPIOs are user configurable, used for dev boards (NodeMCU, D1 mini, etc). Shows Wemos specific pin information in WebUI.
 | 19 | Sonoff Dev | 
-| 20 | H801 | Change hardware UART Tx from GPIO01 to GPIO02
+| 20 | H801 | Changes hardware Serial Tx from GPIO01 to GPIO02
 | 21 | Sonoff SC | Enable and Process data via hardware serial interface using GPIO01 and GPIO03. Change baudrate to 19200 bps
 | 22 | Sonoff BN-SZ | Set light type to 1 PWM channel disregarding SetOption15
 | 23 | Sonoff 4Ch Pro | Button handling disregarding SetOption13 only allowing single press to enable RF learning while holding the button
@@ -37,9 +37,9 @@ Each module is assigned a number which is used in [Template configuration](templ
 | 25 | Sonoff RF Bridge | Enable and Process data via hardware serial interface using GPIO01 and GPIO03. Change baudrate to 19200 bps. Process 16 buttons in web GUI. Enable EFM8BB1 firmware upload
 | 26 | Sonoff B1 | Set light type to RGBWC using MY92x1
 | 27 | Ailight | Set light type to RGBW using MY92x1
-| 28 | Sonoff T1 1Ch | See 10
-| 29 | Sonoff T1 2Ch | See 10
-| 30 | Sonoff T1 3Ch | See 10
+| 28 | Sonoff T1 1Ch | See Sonoff Touch
+| 29 | Sonoff T1 2Ch | See Sonoff Touch
+| 30 | Sonoff T1 3Ch | See Sonoff Touch
 | 31 | Supla Espablo | 
 | 32 | Witty Cloud | 
 | 33 | Yunshan Relay | 

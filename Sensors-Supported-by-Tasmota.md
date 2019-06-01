@@ -1,9 +1,7 @@
-## Sensors Supported by Tasmota
+Here you will a complete list of the sensors, drivers and displays which are supported 
+in Tasmota. 
 
-Here you will find further information about the sensors, drivers and displays which are supported 
-by Tasmota. We will update that information so far new things were added to Tasmota. If you find 
-something which is not in the following documents but already in the firmware, open an issue here
-on Tasmota and report it, please. Then we will look into it and add it.
+Most up to date list can be found in this [Google Sheet](https://docs.google.com/spreadsheets/d/e/2PACX-1vRBFqaP5QAFmT8iIYBxrn-EQp7-SrkxL6tb0OjpqtBxDEsmkiWCFei3sFyA_UXoqlbs3CqtEdOfC6Pa/pubhtml?gid=1029939700&single=true).
 
 ### Drivers (drv)
 
@@ -109,20 +107,8 @@ on Tasmota and report it, please. Then we will look into it and add it.
 | PN532                                  | NFC Tag Reader                                                    | xsns_40_pn532_i2c.ino      | I<sup>2</sup>C             |                                          | 2019             | Andre Thomas, Theo Arends                           |             
 | MAX44009                               | Ambient Light Sensor support                                      | xsns_41_max44009.ino       | I<sup>2</sup>C             |                                          | 2019             | Theo Arends                                        
 | SCD30                                  | CO2 Sensor support                                                | xsns_42_scd30.ino          | I<sup>2</sup>C             |                                          | 2019             | Frogmore42                                        
-| Generic                                | Sensor Interface                                                  | xsns_interface.ino         | Internal        |                                          | 2019             | Theo Arends, Inspired by ESPEasy                   |
+| SPS30                                  | Particulate Matter (PM) sensor                                              | xsns_44_sps30.ino           |I<sup>2</sup>C           |                                          | 2019             |  Gerhard Mutz| Generic                                | Sensor Interface                                                  | xsns_interface.ino         | Internal        |                                          | 2019             | Theo Arends, Inspired by ESPEasy                   |
 | Debug                                  | Debug support                                                     | zzzz_debug.ino             | Internal        |                                          | 2019             | Theo Arends                                        
 
-
-
 ### Documents
-- Excel sheet with all supported sensors, drivers and display types.
 
-Link: [Tasmota Supported Sensors v1.0.1.2.xlsx](https://github.com/mike2nl/sensors/raw/master/documents/Tasmota_Supported_Sensors_v1.0.1.2.xlsx)
-
-- Word document with sensor images and possible with some extra information about wiring and/or 
-how to handle sensors.
-
-Link: ... (TBD)
-
-### Sensor Quality
-- ... (TBD)

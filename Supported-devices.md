@@ -1,10 +1,8 @@
-## Device specific flashing guides
-<img src="https://user-images.githubusercontent.com/5904370/53279262-400ad680-370f-11e9-8449-742fbfac5908.png" align="right" />
+This is just a small part of [supported devices](https://blakadder.github.io/templates). All the devices listed come with a guide on flashing and using it with Tasmota.
 
-- [**Sonoff 4CH**](https://blakadder.github.io/templates/sonoff_4CH.html)
+- [**Sonoff 4CH**](https://blakadder.github.io/templates/sonoff_4CH.html)<img src="https://user-images.githubusercontent.com/5904370/53279262-400ad680-370f-11e9-8449-742fbfac5908.png" align="right" />
 - [**Sonoff 4CH Pro**](https://blakadder.github.io/templates/sonoff_4CH_Pro.html)
 - [**Sonoff 4CH DIY**](Sonoff-4CH-DIY)
-- [**Sonoff / Geekcreit 2CH**](Geekcreit-Sonoff-2-Channel-Relay-(AC-85V-250V))
 - [**Sonoff B1 / B1 R2**](https://blakadder.github.io/templates/sonoff_B1.html)
 - [**Sonoff Basic (R2)**](https://blakadder.github.io/templates/sonoff_basic.html)
 - [**Sonoff Dual**](https://blakadder.github.io/templates/sonoff_dual.html)
@@ -31,6 +29,7 @@
 - [**Blitzwolf BW-SHP4**](https://blakadder.github.io/templates/blitzwolf_SHP4.html)
 - [**Blitzwolf BW-SHP6**](https://blakadder.github.io/templates/blitzwolf_SHP6.html)
 - [**Digoo DG-SP202**](https://github.com/arendst/Sonoff-Tasmota/pull/4891)
+- [**Geekcreit 2CH**](https://blakadder.github.io/templates/geekcreit_2ch.html)
 - [**Gosund SP1**](Gosund-SP1)<img src="https://user-images.githubusercontent.com/5904370/53279089-f968ac80-370d-11e9-8464-ce9d1c9c679c.jpg" width="250" align="right" />
 - [**H801 LED Controller**](https://blakadder.github.io/templates/h801.html)
 - [**HuaFan Smart Socket**](https://blakadder.github.io/templates/huafan_qinlu.html)
