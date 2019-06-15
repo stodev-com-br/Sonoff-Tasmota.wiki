@@ -8,7 +8,7 @@ All display commands:
 <a id="DisplayAddress">	</a>	DisplayAddress	|	`0..255` = set display module address
 <a id="DisplayDimmer">	</a>	DisplayDimmer	|	`0` = switch the display off<BR> `1..100` = switch the display on<BR>`0..100` = set display luminosity *(only on 8x8 Dot-Matrix displays)*
 <a id="DisplayMode">	</a>	DisplayMode	|	`0..5` = set to display [predefined content](#displaymode-parameters) according to display type
-<a id="DisplayModel">	</a>	DisplayModel	|	Set model of your display:<BR>`1` = I2C LCD Display (default addresses `0x27`, `0x3F`)<BR>`2` = [SSD1306](https://learn.adafruit.com/monochrome-oled-breakouts/arduino-library-and-examples) OLED 128x32/128x64 (default addresses `0x3C`, `0x3D`)<BR>`3` = 8x8 Dot-Matrix<BR>`4` = [ILI9341](https://www.adafruit.com/product/1770) TFT LCD<BR>`5` = E-Paper Display
+<a id="DisplayModel">	</a>	DisplayModel	|	Set model of your display:<BR>`1` = I<sup>2</sup>C LCD Display (default addresses `0x27`, `0x3F`)<BR>`2` = [SSD1306](https://learn.adafruit.com/monochrome-oled-breakouts/arduino-library-and-examples) OLED 128x32/128x64 (default addresses `0x3C`, `0x3D`)<BR>`3` = 8x8 Dot-Matrix<BR>`4` = [ILI9341](https://www.adafruit.com/product/1770) TFT LCD<BR>`5` = E-Paper Display
 <a id="DisplayRefresh">	</a>	DisplayRefresh	|	`1..7` = set time in seconds to update predefined content when using `DisplayMode` &ne; `0`
 <a id="DisplaySize">	</a>	DisplaySize	|	`1..4` = set display scale-up size (only for `DisplayModel 2` (SSD1306 OLED) and `DisplayModel 4` (ILI9341 TFT LCD))
 <a id="DisplayRotate">	</a>	DisplayRotate	|	Set rotation angle<BR> `0` = 0°<BR> `1` = 90°<BR> `2` = 180°<BR> `3` = 270°
@@ -93,8 +93,8 @@ Defines => USE_SOFTSPI, USE_DISPLAY_EPAPER29, USE_DISPLAY_EPAPER42
 
 ## Hardware connections:
 
-I2C displays are connected in the usual manner and defined via Tasmota pin selection.
-The I2C Adress must be given by `DisplayAddress XX`, e.g. 60, and the model set with `DisplayModel`
+I<sup>2</sup>C displays are connected in the usual manner and defined via Tasmota pin selection.
+The I<sup>2</sup>C Address must be given by `DisplayAddress XX`, e.g. 60, and the model set with `DisplayModel`
 ,e.g. 2 for SSD1306.
 To permanently turn the display on set `DisplayDimmer 100`.
 Display rotation can be permanently set using `DisplayRotate X` (x = `0..3`).

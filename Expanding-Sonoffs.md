@@ -1,9 +1,8 @@
 One capability of Tasmota is that you can connect additional things to available pins on the [ESP8266](https://en.wikipedia.org/wiki/ESP8266) that controls these devices.
 
-If a pin is defined as GPIO_USER in the module template, you can assign it one of the following functions (as of 3/9/17 version 4.0.3):
+If a pin is defined as GPIO_USER in the module template, you can assign one of the following example functions (complete [list](https://github.com/arendst/Sonoff-Tasmota/wiki/Components#components-list)):
 ```
 * GPIO_NONE,           // Not used
-* GPIO_DHT11,          // DHT11
 * GPIO_DHT21,          // DHT21, AM2301
 * GPIO_DHT22,          // DHT22, AM2302, AM2321
 * GPIO_DSB,            // Single wire DS18B20 or DS18S20
@@ -12,29 +11,11 @@ If a pin is defined as GPIO_USER in the module template, you can assign it one o
 * GPIO_WS2812,         // WS2812 Led string
 * GPIO_IRSEND,         // IR remote
 * GPIO_SWT1,           // User connected external switches
-* GPIO_SWT2,
-* GPIO_SWT3,
-* GPIO_SWT4,
 * GPIO_KEY1,           // Button usually connected to GPIO0
-* GPIO_KEY2,
-* GPIO_KEY3,
-* GPIO_KEY4,
 * GPIO_REL1,           // Relays (0 = off, 1 = on)
-* GPIO_REL2,
-* GPIO_REL3,
-* GPIO_REL4,
 * GPIO_REL1_INV,       // Relays with inverted signal control (0 = on, 1 = off)
-* GPIO_REL2_INV,
-* GPIO_REL3_INV,
-* GPIO_REL4_INV,
 * GPIO_LED1,           // Leds (0 = off, 1 = on)
-* GPIO_LED2,
-* GPIO_LED3,
-* GPIO_LED4,
 * GPIO_LED1_INV,       // Leds with inverted signal control (0 = on, 1 = off)
-* GPIO_LED2_INV,
-* GPIO_LED3_INV,
-* GPIO_LED4_INV
 ```
 
 To make a link between the different naming schemes of pins, connectors and logical functions, the [Pin Definition overview](https://github.com/esp8266/esp8266-wiki/wiki/Pin-definition) in the esp8266 wiki is quite helpful.
@@ -103,9 +84,11 @@ The ESP8266 is a 3.3V microcontroller, so its I/O operates at 3.3V as well. The 
 
 The maximum current that can be drawn from a single GPIO pin is 12mA.
 
+The [power supplied to the device](https://www.letscontrolit.com/wiki/index.php?title=Power) is **one of the most important elements** for stable device operation. Voltage regulation issues typically result in fatal exception [fault code](https://github.com/esp8266/Arduino/blob/master/doc/exception_causes.rst) `1`. You must ensure that the device receives sufficient power (current AND appropriate voltage level). You must take into account the current that each sensor powered from the device itself will draw. Connected sensors may strain the ability of the power supply on the device to deliver appropriate power to all the components, both on-board as well as externally connected.
+
 ## Usable pins
 
-The ESP8266 has 17 GPIO pins (0-16), however, you can only use 11 of them, because 6 pins (GPIO 6 - 11) are used to connect the flash memory chip. This is the small 8-legged chip right next to the ESP8266. If you try to use one of these pins, you might crash your program.
+The ESP8266 and ESP8255 have 17 GPIO pins (0-16) but several are [reserved or have constraints](https://i.imgur.com/IH1fYqF.jpg). Do not use any of the _**reserved**_ pins. If you do, you might crash your program. On the ESP8266, six pins (GPIO 6 - 11) are used to interface the flash memory (the small 8-legged chip usually right next to the ESP8266). The ESP8255 has its flash memory integrated into the chip which frees up GPIO 9 and 10.
 
 GPIO 1 and 3 are used as TX and RX of the hardware Serial port (UART), so in most cases, you can’t use them as normal I/O while sending/receiving serial data.
 

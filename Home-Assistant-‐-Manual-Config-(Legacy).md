@@ -751,3 +751,18 @@ Sonoff S31_02:
   - sensor.s31_02_energy_yesterday
   - sensor.s31_02_energy_total
 ```
+
+Alternative: Group all attribute in one mqtt sensor component. Home assistant 0.94 and above
+```yaml
+sensor:
+  - platform: mqtt
+    name: "SonOffPow1"
+    state_topic: "tele/sonoffpow1/SENSOR"
+    value_template: '{{ value_json["ENERGY"]["Power"] }}'
+    availability_topic: "tele/sonoffpow1/LWT"
+    payload_available: "Online"
+    payload_not_available: "Offline"
+    unit_of_measurement: "Watts" 
+    json_attributes_topic: "tele/sonoffpow1/SENSOR"
+    json_attributes_template: '{{ value_json["ENERGY"] | tojson }}'
+```

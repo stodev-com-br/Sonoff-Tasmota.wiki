@@ -49,7 +49,8 @@ If you connect momentary switches and want press/double press/hold functionality
 ```
 Run 
 ```
-backlog SetOption1 1; SetOption11 1; SetOption32 1``` 
+backlog SetOption1 1; SetOption11 1; SetOption32 1
+``` 
 to enable all three states. Button1 is the button on the back of the device, Button2 and Button3 are the externally connected buttons.
 
 ## Flash mode

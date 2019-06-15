@@ -23,7 +23,7 @@ At this page enter the following:
 **AP1 Password** - password for your Wi-Fi AP<br>
 >Wi-Fi password has to be under 32 characters and without special characters (e.g. asterisks) or white spaces
 
-*Optional:*<br>
+*Recommended:*<br>
 **AP2 SSid** - alternative Wi-Fi network SSID<br>
 **AP2 Password** - password for your alternative Wi-Fi AP
 

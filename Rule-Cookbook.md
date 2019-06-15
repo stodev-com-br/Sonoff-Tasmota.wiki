@@ -400,10 +400,10 @@ D1 WS2812
 
 D2 Switch1
 
-LDR on Wemos A0 (activated in user_config.h)
+LDR on Wemos A0 (activated in user_config_override.h)
 
 
-and i type the following rules in the konsole:
+and I type the following rules in the Console:
 
 **Rules:**
 
@@ -904,7 +904,7 @@ As a WS2812 24 led ring draws approximately 24x3x20 mA = 1.44A and the Wemos D1 
 
 Hardware
 - Wemos D1 mini
-- INA219 I2C sensor
+- INA219 I<sup>2</sup>C sensor
 - WS2812 LEDring with 24 LEDs powered by the Wemos D1 mini 5V thru the INA219 sensor
 
 Software

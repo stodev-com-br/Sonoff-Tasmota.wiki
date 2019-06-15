@@ -79,7 +79,7 @@ Complete RGB support requires building slightly custom Tasmota. Edit `sonoff/son
      0, 0
   },
 ```
-_Make sure that you don't have wrong WiFi configuration in my_user_config.h or user_settings_override.h._
+_Make sure that you don't have wrong WiFi configuration in user_config_override.h._
 Build and OTA flash it to the device using Tasmota. After it reboots configure as following:
 
 [[https://raw.githubusercontent.com/wiki/Astr0/Sonoff-Tasmota/images/lonsonho16a/config.png|Configuration]]

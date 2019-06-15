@@ -17,7 +17,7 @@ _Note: before the DS3231 can be used with Tasmota, make sure it's enabled. To en
 if you use DS3231 with other address:
 ```
 
-//  #define USE_RTC_ADDR  0x68                  //you can change the addrsss to the DS3231 RTC address, default is 0x68, not mandatory fieled
+//  #define USE_RTC_ADDR  0x68                  //you can change the addrsss to the DS3231 RTC address, default is 0x68, not mandatory field
 ```
 
 ### Connecting the DS3231 to a Wemos Mini D1

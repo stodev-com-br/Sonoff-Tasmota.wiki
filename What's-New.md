@@ -21,7 +21,7 @@ See [development build changelog](https://github.com/arendst/Sonoff-Tasmota/blob
  * Add support for Luminea ZX2820 Smart Socket with Energy monitoring 
  * Add support for Near Field Communication (NFC) controller PN532 using Serial 
  * Add support for MAX44009 Ambient Light sensor 
- * Add support for multiple ADS1115 I2C devices 
+ * Add support for multiple ADS1115 I<sup>2</sup>C devices 
  * Add support for sensor SCD30 
  * Add property MqttCount to status 6 message representing number of Mqtt re-connections
  * Add property LinkCount to state and status 11 message representing number of Wifi Link re-connections

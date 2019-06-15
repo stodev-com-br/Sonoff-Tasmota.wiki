@@ -77,8 +77,8 @@ Read more about adding specific [sensors](supported-sensors) or adding component
 |	57	|	Led2i	|	Inverted LED - default state ON	|
 |	58	|	Led3i	|	Inverted LED - default state ON	|
 |	59	|	Led4i	|	Inverted LED - default state ON	|
-|	60	|	MHZ Rx	|	MHZ 19 Co2 Sensor	|
-|	61	|	MHZ Tx	|	MHZ 19 Co2 Sensor	|
+|	60	|	MHZ Rx	|	MHZ 19 CO<sub>2</sub> Sensor	|
+|	61	|	MHZ Tx	|	MHZ 19 CO<sub>2</sub> Sensor	|
 |	62	|	PZEM0XX Tx	|	Peacefair Pzem-0XX Power Meter Tx pin	|
 |	63	|	PZEM004 Rx	|	Peacefair Pzem-004 Power Meter Rx pin	|
 |	64	|	SAir Rx	|	Sensor Senseair	|
@@ -134,8 +134,8 @@ Read more about adding specific [sensors](supported-sensors) or adding component
 |	114	|	SSPI CS	|	Software SPI CS (Display)	|
 |	115	|	SSPI DC	|	Software SPI DC (Display)	|
 |	116	|	RF Sensor	|	Theo Arendst RF433 Sensor	|
-|	117	|	AZ Rx	|	AZ 7798 CO2 datalogger	|
-|	118	|	AZ Tx	|	AZ 7798 CO2 datalogger	|
+|	117	|	AZ Rx	|	AZ 7798 CO<sub>2</sub> datalogger	|
+|	118	|	AZ Tx	|	AZ 7798 CO<sub>2</sub> datalogger	|
 |	119	|	MX31855 CS	|	MAX31855 Thermocouple Sensor Chip Select pin	|
 |	120	|	MX31855 CLK	|	MAX31855 Thermocouple Sensor Serial Clock pin	|
 |	121	|	MX31855 DO	|	MAX31855 Thermocouple Sensor Digital Output pin	|

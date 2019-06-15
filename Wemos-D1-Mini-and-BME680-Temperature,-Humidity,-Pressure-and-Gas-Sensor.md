@@ -1,4 +1,4 @@
-## BME680 Temperature, Humidity, Pressure and Gas Sensor (I2C)
+## BME680 Temperature, Humidity, Pressure and Gas Sensor (I<sup>2</sup>C)
 
 <img src="https://github.com/arendst/arendst.github.io/blob/master/media/wemos/bme680-gas-pressure-humidity-temperature-sensor.jpg" align=right width=225>
 <img src="https://github.com/arendst/arendst.github.io/blob/master/media/wemos/bme680-gas-pressure-humidity-temperature-sensor-adafruit.jpg" align=right width=275>
@@ -31,8 +31,8 @@ _Note: before the BME680 can be used with Tasmota, make sure it's enabled. To en
 ### Tasmota Configuration
 In the Configuration -> Configure Module page, select the following:
 1. **Module Type : 18 Generic**
-2. **D2 GPIO4 : 06 I2C SDA**
-3. **D1 GPIO5 : 05 I2C SCL**
+2. **D2 GPIO4 : 06 I<sup>2</sup>C SDA**
+3. **D1 GPIO5 : 05 I<sup>2</sup>C SCL**
 
 <img src="https://github.com/arendst/arendst.github.io/blob/master/media/wemos/wemos-bme680-config-marked.jpg" width=300>
 
