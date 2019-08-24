@@ -3,6 +3,7 @@ Tasmota integrates with many home automation systems by allowing control and rep
 - [**Alexa**](Alexa)
 - [**Domoticz**](Domoticz)
   - [**Automatic discovery**](Domoticz---Automatic-discovery)
+  - [**Automatic discovery, including sensors**](https://github.com/joba-1/Tasmoticz)
 - [**Google Assistant**](https://doc.gbridge.io/integration/tasmota.html)
 - [**Home Assistant**](Home-Assistant)
   - [**Manual configuration**](Home-Assistant-‐-Manual-Config)
@@ -14,12 +15,13 @@ Tasmota integrates with many home automation systems by allowing control and rep
 - [**KNXnet/IP**](https://github.com/arendst/Sonoff-Tasmota/wiki/KNX-Features)
 - [**NodeRed Examples**](NodeRed)
 - [**nymea**](nymea)
-- [**OpenHAB**](openHAB)
-- [**SmartThings**](https://github.com/BrettSheleski/SmartThingsPublic/blob/master/devicetypes/brettsheleski/sonoff-tasmota.src/readme.md)
 - [**OctoPrint**](https://github.com/arendst/Sonoff-Tasmota/wiki/Octoprint)
+- [**OpenHAB**](openHAB)
+- [**ʘttʘ**](otto)
+- [**SmartThings**](https://github.com/BrettSheleski/SmartThingsPublic/blob/master/devicetypes/brettsheleski/sonoff-tasmota.src/readme.md)
+
 
 ## Device management
 Independently developed programs to manage Tasmota devices.
 - [**Tasmota Device Manager**](https://github.com/arendst/Sonoff-Tasmota/wiki/Tasmota-Device-Manager)
 - [**TasmoAdmin**](https://github.com/arendst/Sonoff-Tasmota/wiki/TasmoAdmin)
-- [**Tasmota Device Locator**](https://github.com/arendst/Sonoff-Tasmota/wiki/Tasmota-Device-Locator)

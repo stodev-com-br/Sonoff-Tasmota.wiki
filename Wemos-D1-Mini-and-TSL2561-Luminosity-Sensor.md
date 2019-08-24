@@ -31,4 +31,4 @@ After the device reboots, the home page will display the TSL2561 Illuminance.
 
 <img src="https://github.com/arendst/arendst.github.io/blob/master/media/wemos/wemos_tsl2561_main_marked.jpg" width=300>
 
-_**Note:** If you wish to eliminate `Analog0` from the home page and `A0` from the telemetry messages, create a [template](Templates) for your device and uncheck the `ADC0 input` checkbox in the [template](Templates) setup._
+_**Note:** If you wish to eliminate `Analog0` from the home page and `A0` from the telemetry messages, create a [template](Templates) for your device set the `ADC0` component to `None (0)` in the [template](Templates) setup._

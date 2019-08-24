@@ -24,6 +24,8 @@ See the image on the right how to configure this functionality in Tasmota as Swi
 
 **NOTE** Make sure not to use a switch that keeps the connection between GND and BUTTON 0 active while power is re-applied as the device will start in programming mode.
 
+Note 2: GPIO9 and 10 can be safely used with an external switch (even rebooting with the contacts closed), and configured as such using a template. GPIO9 is available in the header, and GPIO10 is the board's button (you only need to solder a wire to the GPIO10 side of the button, no need to remove it).
+
 ## Sonoff Dual
 
 ### Serial Connection

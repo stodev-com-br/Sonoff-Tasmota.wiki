@@ -21,9 +21,17 @@ You will need [some tools](Prerequisites) to [prepare](Hardware-preparation) you
 ## News
 <img src="https://user-images.githubusercontent.com/5904370/55974399-d4ada180-5c87-11e9-99cc-316220bf5e95.png" align="right" width=200></img>
 
+**2019-07-18**
+
+[OTA flash Tasmota on the new Sonoff DIY devices](Sonoff-DIY)
+ 
+**2019-07-06**
+
+[Tasmota v6.6](../releases/tag/v6.6.0) is released. Substantial optimizations to reduce program size, added configurable LED component control and improved LED lights controls, improved Hue emulation support, AWS IoT support and BearSSL TLS, added ADC0 as configurable component in Templates, improved data checking for power monitoring devices, support for Shelly 2.5 and 1PM, optional scripting language alternative to rules
+
 **2019-05-21**
 
-Tasmota development [6.5.0.12](https://github.com/arendst/Sonoff-Tasmota/commit/763118b6265b25d317eabfd60234fb558fded1b2) introduces the feature that Led\<x\> is linked to Relay\<x\> and the [LedLink and LedLinki](status-led#using-ledlink) components which are used to configure the [status LED](status-led) on the device.
+Tasmota development [6.5.0.12](../commit/763118b6265b25d317eabfd60234fb558fded1b2) introduces the feature that Led\<x\> is linked to Relay\<x\> and the [LedLink and LedLinki](status-led#using-ledlink) components which are used to configure the [status LED](status-led) on the device.
 
 **2019-05-15**
 
@@ -35,7 +43,7 @@ Tasmota development [6.5.0.12](https://github.com/arendst/Sonoff-Tasmota/commit/
 
 **2019-05-06**
 
-Big improvements in lights in 6.5.0.9 development branch. Please report any [issues](https://github.com/arendst/Sonoff-Tasmota/issues) or bugs when found.
+Big improvements in lights in 6.5.0.9 development branch. Please report any [issues](../issues) or bugs when found.
 
 **2019-04-15**
 
@@ -44,10 +52,6 @@ Preliminary [Shelly 2.5](https://blakadder.github.io/templates/shelly25.html) su
 **2019-04-11**
 
 Complete update of the flashing guides, now with pictures.
-
-**2019-03-19**
-
-[Tasmota v6.5](https://github.com/arendst/Sonoff-Tasmota/releases/tag/v6.5.0) is released. Finalized Template support, new devices, improvements in stability and bugfixes, [Interlock](commands#interlock) feature
 
 ## Community
 See [Discord](https://discord.gg/Ks2Kzd4), [Telegram](https://t.me/tasmota) or [Community Forum](https://groups.google.com/d/forum/sonoffusers) for feedback, questions and troubleshooting.

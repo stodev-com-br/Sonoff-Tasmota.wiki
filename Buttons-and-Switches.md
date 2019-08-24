@@ -8,7 +8,7 @@ Additional buttons and switches can be [wired](Expanding-Sonoffs#connect-switch)
 It only sends commands directly to the corresponding relay or to an MQTT topic.
 
 ## Button vs. Switch
-A button (also called a push-button) is a momentary or non-latching switch which causes a temporary change in the state of an electrical circuit only while the switch is pressed. An automatic mechanism (i.e. a spring) returns the switch to its default position immediately afterwards, restoring the initial circuit condition. 
+A button (also called a push-button) is a momentary or non-latching switch which causes a temporary change in the state of an electrical circuit only while the switch is pressed. An automatic mechanism (i.e. a spring) returns the switch to its default position immediately afterwards, restoring the initial circuit condition.
 
 A switch (more precisely a latching switch), when activated by the user, remains in that state until activated again. 
 Learn more about buttons and switches in [this video](https://www.youtube.com/watch?v=jNvCQVrEpDQ).
@@ -19,6 +19,8 @@ Both have a similar function but Tasmota distinguishes between a "Button" and a 
 Tasmota `Button` is normally the button supplied on the device. In most cases it is a momentary push-button (capacitive touch button in wall switches).
 
 By default a button toggles the corresponding relay. Every time the button gets pressed the relay changes `Power` state (ON or OFF).
+
+A push-to-make button should use a `Button<x>` component while a push-to-break button should use `Button<x>i` (i.e., inverted).
 
 Besides toggling  the `Power` state, a button is also used to activate [multi press button functions](Button-usage#multi-press-functions).
 
@@ -53,7 +55,7 @@ To change the mode of a switch or button use the [`SwitchMode`](Commands#switchm
 
 ```Default Tasmota switch mode (toggle)```
 
-Sends toggle command on switch press (closing the circuit). 
+Sends toggle command on switching the switch (closing or opening the circuit). 
 
 **`SwitchMode 1`**
 

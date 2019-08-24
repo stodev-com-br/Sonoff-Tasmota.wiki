@@ -1,5 +1,5 @@
 [**Home**](https://github.com/arendst/Sonoff-Tasmota/wiki)<br>
-[**What's New**](What's-New)<br>
+[**What's New!**](What's-New)<br>
 [**Contributing**](Contributing)<br>
 <br>
 **Installation**<br>
@@ -19,11 +19,12 @@
 [**Modules**](Modules)<br>
 [**Components**](Components)<br>
 [**Rules**](Rules)<br>
+[**Scripting**](Scripting-Language)<br>
 [**Smart Home Integrations**](Integrations) <br>
 
 **Device Configuration**<br>
+[**Supported Devices**](https://github.com/arendst/Sonoff-Tasmota/wiki/supported-devices)<br>
 [**Templates Repository**](https://blakadder.github.io/templates/)<br>
-[**Flashing Guides**](supported-devices)<br>
 [**Buttons and Switches**](Buttons-and-Switches)<br>
 [**Status LEDs**](Status-LED)<br>
 [**Sensors**](Supported-Sensors)<br>

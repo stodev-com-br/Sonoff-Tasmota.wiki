@@ -1,18 +1,20 @@
 # Connecting Tasmota to AWS IoT
 
-*This feature is still experimental, and undergoing thorough testing to check stability (i.e. that memory pressure does not cause a crash).*
+*This feature is still experimental, and undergoing thorough testing to check stability (i.e. that memory pressure does not cause a crash). After a few weeks of testing, it appears extremely stable (no crash).*
+
+> As of Tasmota version 6.6.0.3, the device-specific credentials are not anymore inserted at compile time. You can now use the same firmware for all your devices, AWS IoT credentials are stored in Flash memory and will survive firmware updates and OTA.
 
 ## Benefits
 
 AWS IoT provides secure, bi-directional communication between Internet-connected devices such as sensors, actuators, embedded micro-controllers. This basically allows to communicate in both direction from the cloud using MQTT over secure channels using TLS.
 
-### More Alexa controls
+### 1. More Alexa controls
 
 It's actually easy to develop smarthome Alexa skills, so that you can control your whole house. Currently you can only use the local Philips Hue/Wemo emulation - limited to lights and switches. You can imagine for instance controlling your Sonoff RF Bridge and send IR codes to your TV.
 
 Alexa skills need to communicate back to your devices, which is easy using MQTT and AWS IoT
 
-### No need for a local gateway
+### 2. No need for a local gateway
 
 Of course you can do it with a local gateway like Raspberry PI using many of the open-source solutions (Domoticz...).
 
@@ -36,7 +38,7 @@ AWS IoT requires each Tasmota device to have its own distinct Private Key and Ce
 
 Currently the only way to onboard your private key is to custom compile your own firmware, each one with its own private key embedded in C code. We explore later ways to store the keys in EEPROM or somewhere that wouldn't need to burn it into the firmware and that would survive OTA update.
 
-During TLS handshake, a secondary stack of 5.1k is allocated on the heap to allow BearSSL to have enough stack room. Memory is freed at the end of the handshake. Allocating such big chunks of memory can cause issues when heap fragmentation gets too high. During the first testing campaign, I didn't see any crash due to lack of memory - but this is something we need to keep on monitoring. The alternative would be to allocate this memory once and for all, meaning less memory for Tasmota but no possible crash due to fragmentation.
+During TLS handshake, a secondary stack of 5.3k is allocated on the heap to allow BearSSL to have enough stack room. Memory is freed at the end of the handshake. Allocating such big chunks of memory can cause issues when heap fragmentation gets too high. During the first testing campaign, I didn't see any crash due to lack of memory - but this is something we need to keep on monitoring. The alternative would be to allocate this memory once and for all, meaning less memory for Tasmota but no possible crash due to fragmentation.
 
 ### Cost
 
@@ -58,20 +60,62 @@ You will need to install/compile the following:
 
  * Complete environment to compile Tasmota, ex: PlatformIO (https://github.com/arendst/Sonoff-Tasmota/wiki/PlatformIO)
  * Recent version of `openssl`
- * `bearssl` tool to embed your keys in the code
 
-To compile bearssl, do the following:
+### Step 1.5 Deploy required resources using AWS CloudFormation and skip to Step 6.
 
- * Clone the BearSSL repo: ```git clone https://www.bearssl.org/git/BearSSL```
+The following AWS CloudFormation template will create these resources:
 
- * Compile bearssl:
+* One IAM Role 
+	* **LambdaExecutionRole** Will allow the Lambda function to write to CloudWatch for Logging.
+* One AWS Lambda function to create a CSR and Private Key as described in Step 3.
+* One Custom Resource to Invoke the Lambda function
+* One IoT Certificate using the Generated CSR
+* One IoT Thing 
+* One IoT Policy
+* One IoT PolicyAssociation
+* One IoT ThingAssociation
 
-   ```
-   cd BearSSL
-   make
-   ```
 
-### Step 2. Configure AWS IoT (to be done once)
+Click on the link for the region you have chosen:  
+
+Region| Code | Launch
+------|------|-------
+US East (N. Virginia) | <span style="font-family:'Courier';">us-east-1</span> | [![Launch IotThingGenerator in us-east-1](http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/images/cloudformation-launch-stack-button.png)](https://console.aws.amazon.com/cloudformation/home?region=us-east-1#/stacks/new?stackName=IotThingGenerator&templateURL=https://tasmota-aws-iot.s3-eu-west-1.amazonaws.com/IotThingGenerator.yaml)
+EU (Ireland) | <span style="font-family:'Courier';">eu-west-1</span> | [![Launch IotThingGenerator in eu-west-1](http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/images/cloudformation-launch-stack-button.png)](https://console.aws.amazon.com/cloudformation/home?region=eu-west-1#/stacks/new?stackName=IotThingGenerator&templateURL=https://tasmota-aws-iot.s3-eu-west-1.amazonaws.com/IotThingGenerator.yaml)
+<details>
+<summary><strong>AWS CloudFormation Launch Instructions (expand for details)</strong></summary><p>
+
+1. Click the **Launch Stack** link above for the region of your choice.
+
+1. Click **Next** on the Select Template page.
+
+1. On the Specify Details page, leave all the defaults and click **Next**.
+
+1. On the Options page, leave all the defaults and click **Next**.
+
+1. On the Review page, Click the checkboxes to give AWS CloudFormation permission to **"create IAM resources"**
+
+1. Click **"Create stack"** 
+
+1. Wait for the `IotThingGenerator` stack to reach a status of `CREATE_COMPLETE`.
+
+1. With the `IotThingGenerator` stack selected, click on the **Outputs** tab. You will find your CSR and Private Key which will be referenced in the later steps.  
+
+</p></details>
+
+> You need to copy & paste the contents of the **Outputs** tab of the CloudFormation stack for the **Key** to a separate text editor and save the file as **tasmota-01.key**.
+
+To download the IoT certifcate (.cert) key. Navigate to Click on "**Services**" and select "**IoT Core**".
+
+On the left panel, click on "**Secure**" > "**Certificates**". 
+
+Select the three dots on the right of certificate and click on **Download**.
+
+skip to Step 6.
+
+> To get the IoT endpoint go to Step 4.
+
+### Step 2. Configure AWS IoT (to be done once) 
 
 Open the AWS Console.
 
@@ -79,11 +123,17 @@ Click on "**Services**" and select "**IoT Core**".
 
 Select the AWS Region where you want to locate your data, for ex: "**(EU) Frankfurt**".
 
+<img width="1267" alt="AWS_IoT" src="https://user-images.githubusercontent.com/49731213/62428724-f2a28480-b704-11e9-83e1-7503050e90b8.png">
+
 Now we need to create a security policy to allow your Tasmota devices to connect to AWS IoT, publish and subscribe to topics.
 
 On the left panel, click on "**Secure**" > "**Policies**". Click on the "**Create**" button in the upper right corner.
 
-Enter in the "**Name**" field, enter the name of your policy, for ex: "**TasmotaMqttPolicy**". Then click on "**Advanced mode**" Cut and paste the policy below. Click on "**Create**" in the lower right corner.
+Enter in the "**Name**" field, enter the name of your policy, for ex: "**TasmotaMqttPolicy**".
+
+<img width="994" alt="Create_policy" src="https://user-images.githubusercontent.com/49731213/62428733-267daa00-b705-11e9-85ca-54609eb408ae.png">
+
+Then click on "**Advanced mode**" Cut and paste the policy below. Click on "**Create**" in the lower right corner.
 
 ```
 {
@@ -105,15 +155,15 @@ Enter in the "**Name**" field, enter the name of your policy, for ex: "**Tasmota
 
 ### Step 3. Create a Private Key and Certificate (once per Tasmota device)
 
-> Do not use the default AWS IoT feature to generate your private key online. It creates a 2048 bits RSA key. Instead we are using elliptic curves keys - they are much smaller in memory than RSA keys (this saves ~1k of memory).
+> Do not use the default AWS IoT feature to generate your private key online. It creates a 2048 bits RSA key. Instead we are using elliptic curves keys - they are much smaller in memory than RSA keys (this saves ~1k of memory) and the handshake is significantly faster.
 
 First create an ECC private key for your device (as described in this [Blog](https://aws.amazon.com/fr/blogs/iot/elliptic-curve-cryptography-and-forward-secrecy-support-in-aws-iot-3/)). Keep you private key in a safe place.
 
 ```
-$ openssl ecparam -out tasmota-01.key -name prime256v1 -genkey
+$ openssl ecparam -name prime256v1 -genkey -out tasmota-01.key
 ```
 
-Next, using this private key, create a certificate signing request (CSR). When asked enter teh certificate details. This is not really used later, you can just enter a 2 letters country code like "**EU**" and leave all other fields blank (type 8 times enter).
+Next, using this private key, create a certificate signing request (CSR). When asked enter the certificate details. This is not really used later, you can just enter a 2 letters country code like "**EU**" and leave all other fields blank (type 8 times enter).
 
 ```
 $ openssl req -new -sha256 -key tasmota-01.key -nodes -out tasmota-01.csr
@@ -165,9 +215,11 @@ Now we need to associate the certificate created earlier to your device. In the 
 
 Your setup is done in AWS IoT. Let's proceed to the custom firmware.
 
+<img width="863" alt="Tasmota-01" src="https://user-images.githubusercontent.com/49731213/62428753-6c3a7280-b705-11e9-816e-77ead8e53053.png">
+
 ### Step 6. Enable AWS IoT in Tasmota
 
-Using your favorite IDE, create `sonoff/user_config_override.h`, and add `#define USE_MQTT_AWS_IOT`. You will need to #undef `#define USE_DISCOVERY` because mDNS will add too much code size.
+Using your favorite IDE, create `sonoff/user_config_override.h`, and add `#define USE_MQTT_AWS_IOT`. It is highly suggested to also add `#define USE_MQTT_TLS_CA_CERT`. You will need to #undef `#define USE_DISCOVERY` because mDNS will add too much code size.
 
 Note: TLS handshake takes ~1.2s on ESP8266 @80MHz. You may choose to switch to 160MHz if the power supply of your device supports it. If you do so, handshake time should be ~0.7s.
 
@@ -175,60 +227,111 @@ Try to compile the firmware to make sure everything is good.
 
 > This step is only to check compilation goes well. Your firmware is still not usable since it does not contain the Private Key + Certificate.
 
-### Step 7. Embed your Private Key + Certificate
+### Step 7. Flash your device
 
-You will now need to copy/paste your credentials in the file `sonoff/sonoff_aws_iot.cpp`. This is where you need the bearssl binary compiled in step 1.
+Flash your device the normal way; either through serial or OTA. If you use OTA, first flash a `sonoff-minimal` firmware, then your target firmware.
 
-Copy/paste the Private Key first, into lines 46-55:
+### Step 8. Prepare your AWS IoT credentials
 
-```
-$ BearSSL/build/brssl skey tasmota-01.key -C
-File 'tasmota-01.key': decoding as PEM
-(skipping 'EC PARAMETERS')
-EC key (curve = 23: secp256r1)
+You will now need to convert your AWS IoT credentials to Tasmota commands. Credentials are composed of two distinct parts, first a Private Key - this is the secret that will allow your device to prove it is who it pretends to be. Consider this as sensitive as a password. The Private Key is exactly 32 bytes (256 bits).
 
-static const unsigned char EC_X[] = {
-	0xXX, 0xXX, 0xXX, 0xXX, 0xXX, 0xXX, 0xXX, 0xXX, 0xXX, 0xXX, 0xXX, 0xXX,
-	0xXX, 0xXX, 0xXX, 0xXX, 0xXX, 0xXX, 0xXX, 0xXX, 0xXX, 0xXX, 0xXX, 0xXX,
-	0xXX, 0xXX, 0xXX, 0xXX, 0xXX, 0xXX, 0xXX, 0xXX
-};
+The second part is the Certificate delivered by AWS IoT. Tasmota will also need it to athenticate to the AWS IoT endpoint.
 
-static const br_ec_private_key EC = {
-	23,
-	(unsigned char *)EC_X, sizeof EC_X
-};
+Both credentials must be stored in Tasmota Flash memory, in that order, using the new `TLSKey` command.
+
+#### a. First check that the key store is empty
+
+Type the following command: `TLSKey`
 
 ```
-
-Now copy/paste your certificate, into lines 69-139:
-
-```
-$ BearSSL/build/brssl chain tasmota-01.cert.pem
-Reading file 'tasmota-01.cert.pem': 1 certificate
-
-static const unsigned char CERT0[] = {
-	0xXX, 0xXX, 0xXX, 0xXX, 0xXX, 0xXX, 0xXX, 0xXX, 0xXX, 0xXX, 0xXX, 0xXX,
-	0xXX, 0xXX, 0xXX, 0xXX, 0xXX, 0xXX, 0xXX, 0xXX, 0xXX, 0xXX, 0xXX, 0xXX,
-
-[.../...]
-
-	0xXX, 0xXX, 0xXX, 0xXX, 0xXX, 0xXX, 0xXX, 0xXX, 0xXX, 0xXX, 0xXX, 0xXX,
-	0xXX, 0xXX, 0xXX, 0xXX, 0xXX, 0xXX
-};
-
-static const br_x509_certificate CHAIN[] = {
-	{ (unsigned char *)CERT0, sizeof CERT0 }
-};
-
-#define CHAIN_LEN   1
-
+hh:mm:ss CMD: TLSKey
+hh:mm:ss MQT: stat/sonoff/RESULT = {"TLSKey1":-1,"TLSKey2":-1}
 ```
 
-Now compile the Tasmota firmware. Your firmware is now ready.
+If both values are `-1`, it means it does not contain any key.
 
-### Step 8. Flash your device
+If you need to reset the key store, use the command `TLSKey 0`.
 
-Flash your device the normal way; either through serial or OTA. If you use OTA, first flash a `sonoff-minial` firmware, then your target firmware.
+#### b. Convert the Private Key
+
+We will extract the 32 bytes Private key from `tasmota-01.key` generated above.
+
+1-line method, use the following command: (fake key below)
+
+`openssl ec -in tasmota-01.key -inform PEM -outform DER | openssl asn1parse -inform DER | head -3 | tail -1 | awk -F':' '{ print $4 }' | xxd -r -p | base64 | echo "TLSKey1 $(</dev/stdin)"`
+
+Example:
+
+```
+openssl ec -in tasmota-01.key -inform PEM -outform DER | openssl asn1parse -inform DER | head -3 | tail -1 | awk -F':' '{ print $4 }' | xxd -r -p | base64 | echo "TLSKey1 $(</dev/stdin)"
+read EC key
+writing EC key
+TLSKey1 UvBgyCuPr/lKSgwumf/8o/mIsKQPBHn3ZZAGZl4ui9E=
+```
+
+Cut and paste the command starting with `TLSKey1 ...` into the Tasmota Web Console or through MQTT.
+
+```
+hh:mm:ss CMD: TLSKey1 UvBgyCuPr/lKSgwumf/8o/mIsKQPBHn3ZZAGZl4ui9E=
+hh:mm:ss MQT: stat/sonoff/RESULT = {"TLSKey1":32,"TLSKey2":-1}
+```
+
+Alternative method:
+
+Convert the Private Key file from `PEM` to `DER` (binary format):
+
+`openssl ec -in tasmota-01.key -inform PEM -outform DER -out tasmota-01.key.der`
+
+Dump the `ASN.1` format from the `DER` file:
+
+```
+openssl asn1parse -inform DER -in tasmota-01.key.der
+    0:d=0  hl=2 l= 119 cons: SEQUENCE          
+    2:d=1  hl=2 l=   1 prim: INTEGER           :01
+    5:d=1  hl=2 l=  32 prim: OCTET STRING      [HEX DUMP]:52F060C82B8FAFF94A4A0C2E99FFFCA3F988B0A40F0479F7659006665E2E8BD1
+   39:d=1  hl=2 l=  10 cons: cont [ 0 ]        
+   41:d=2  hl=2 l=   8 prim: OBJECT            :prime256v1
+   51:d=1  hl=2 l=  68 cons: cont [ 1 ]        
+   53:d=2  hl=2 l=  66 prim: BIT STRING        
+```
+
+Then convert the byte stream after `[HEX DUMP]` to base64 and use it with the `TLSKey1` command.
+
+#### c. Convert the Certificate
+
+Similarly you will need to convert the file "**tasmota-01.cert.pem**" generated above to a Tasmota command.
+
+1-line version, use the following command:
+
+`openssl x509 -in tasmota-01.cert.pem -inform PEM -outform DER | base64 | echo "TLSKey2 $(</dev/stdin)"`
+
+Example: (fake certificate)
+
+```
+openssl x509 -in tasmota-01.cert.pem -inform PEM -outform DER | base64 | echo "TLSKey2 $(</dev/stdin)"
+TLSKey2 MIICfTCCAWWgAwIBAgIUMPd6KefJYqwIHxzgCk1kEXIjHhkwDQYJKoZIhvcNAQELBQAwTTFLMEkGA1UECwxCQW1hem9uIFdlYiBTZXJ2aWNlcyBPPUFtYXpvbi5jb20gSW5jLiBMPVNlYXR0bGUgU1Q9V2FzaGluZ3RvbiBDPVVTMB4XDTE5MDgwNDE5MjI1NVoXDTQ5MTIzMTIzNTk1OVowDTELMAkGA1UEBhMCRVUwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAASCzFZFhPXBbr6G6gbhT/rGXROhN5AHdwhxfpY55xi3c1W3TBuvUdZYdU2Urc9t4ces9Nz3UcF1xfMBvIpVqMVco2AwXjAfBgNVHSMEGDAWgBT3n7seZ1eHUIcZCcuwn0fkEad77TAdBgNVHQ4EFgQUUruspk3ohBJB8buA8qq9kQIZUs0wDAYDVR0TAQH/BAIwADAOBgNVHQ8BAf8EBAMCB4AwDQYJKoZIhvcNAQELBQADggEBAFPKpVjaowYY3taAcKsSxfwkwzglI2eUlnmSdnu6WZkNEdiYpx8QVYb+miJnIyTVaE3bzkTr4PvObwf4Vs92uMtIQ5BuU1lj8EdfsZAs6uA1rqfQIl0n7ty3bErtVb3d+uUBm4C1b9mtbQS45itfrTvzWEoLuWflUxAFqyYVmNPNHTfPFLjAP9dcpWk+388pRl3jkGo1qiFrEp+ucQMtkqwn3lfVXlRFuGY6GxKg2lBWvqW5CuHaBhFjeT63pqUmjj76VrBk/Vp9BMjIJ3a1omuW3ZUGCPdXUVqj4/m2pXoYIGW7l/fZpfV4piKOW1tcxeX/iBdgPUL1XUMbCtBybbc=
+```
+
+Copy and paste the last line starting with `TLSKey2 ...` into the Web Tasmota Console or through MQTT. Note: you cannot use this command through Serial, it is bigger than the max serial buffer (520 bytes).
+
+```
+hh:mm:ss CMD: TLSKey2 MIICfTCCAWWgAwIBAgIUMPd6KefJYqwIHxzgCk1kEXIjHhkwDQYJKoZIhvcNAQELBQAwTTFLMEkGA1UECwxCQW1hem9uIFdlYiBTZXJ2aWNlcyBPPUFtYXpvbi5jb20gSW5jLiBMPVNlYXR0bGUgU1Q9V2FzaGluZ3RvbiBDPVVTMB4XDTE5MDgwNDE5MjI1NVoXDTQ5MTIzMTIzNTk1OVowDTELMAkGA1UEBhMCRVUwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAASCzFZFhPXBbr6G6gbhT/rGXROhN5AHdwhxfpY55xi3c1W3TBuvUdZYdU2Urc9t4ces9Nz3UcF1xfMBvIpVqMVco2AwXjAfBgNVHSMEGDAWgBT3n7seZ1eHUIcZCcuwn0fkEad77TAdBgNVHQ4EFgQUUruspk3ohBJB8buA8qq9kQIZUs0wDAYDVR0TAQH/BAIwADAOBgNVHQ8BAf8EBAMCB4AwDQYJKoZIhvcNAQELBQ
+hh:mm:ss MQT: stat/sonoff/IR2/RESULT = {"TLSKey1":32,"TLSKey2":641}
+```
+
+You need to check that both values are not "-1". The value for "TLSKey1" should always be 32. The value for "TLSKey2" varies depending on several parameters, and should be within the 640-700 bytes range.
+
+Alternative version:
+
+Convert your certificate from `PEM` to `DER` (binary) format:
+
+`openssl x509 -in tasmota-01.cert.pem -inform PEM -outform DER -out tasmota-01.cert.der`
+
+Then convert the Certificate to plain base64 in a single line (use `-A` flag):
+
+`openssl base64 -e -in tasmota-01.cert.der -A -out tasmota-01.cert.b64`
+
+Then use the command `TSLKey2 <base64>` and replace `<base64>` with the content of `tasmota-01.cert.b64`.
 
 ### Step 9. Configure Tasmota device
 
@@ -238,19 +341,15 @@ Here is a command per command description. Most commands will trigger a device r
 
 Deactivate MQTT: `SetOption3 0`
 
-Enter the AWS IoT endpoint. Unfortunately it will not fit in MqttHost field, so you'll need to split into two parts.
-
-First enter the first part of the domain: `MqttUser <xxxxxxxxxxxxxx>-ats`
-
-Enter the remaining part of the endpoint in MqttHost: `MqttHost iot.eu-central-1.amazonaws.com`
+Enter the AWS IoT endpoint. `MqttHost <xxxxxxxxxxxxxx>-ats.iot.eu-central-1.amazonaws.com`
 
 Set the MQTT port: `MqttPort 8883`
 
+> Note: the AWS IoT endpoints will not always fit into the 32 bytes MqttHost field. If the endpoints is bigger than 32 chars, it will be transparently split between MqttUser and MqttHost. MqttUser is not used anyways in AWS IoT. You may however notice it if you flash later with a non-AWS IoT Tasmota firmware.
+
 Optional, change the topic to distinguish the devices from each others: `Topic sonoff/Tasmota-01`
 
-Normally Tasmota will check the fingerprint of the public key of the server. To ease configuration you are advised to activate the 'learn on first connect feature'. Tasmota will learn the fingerprint during the first connection. To do so use: `MqttFingerprint1 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00`
-
-Alternatively you can completely disable fingerprint validation and accept any server. Keep in mind that this allows Man-in-the-Middle interception of your data. To do so use: `MqttFingerprint1 FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF`
+There are two ways to check the server certificate. This is controlled with the `#define USE_MQTT_TLS_CA_CERT` option in `sonoff/my_user_config.h` file. If activated, Tasmota will check the server certificate validity with the AmazonCA1 certificate embedded. This is the simplest option but it's a little slower. Alternatively you can use fingerprint validation instead - see appendix.
 
 Finally reactivate MQTT: `SetOption3 1`
 
@@ -258,8 +357,7 @@ Here is the wrap-up of commands:
 
 ```
 SetOption3 0
-MqttUser <xxxxxxxxxxxxxx>-ats
-MqttHost iot.eu-central-1.amazonaws.com
+MqttHost <xxxxxxxxxxxxxx>-ats.iot.eu-central-1.amazonaws.com
 MqttPort 8883
 Topic sonoff/Tasmota-01
 MqttFingerprint1 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
@@ -291,73 +389,10 @@ In the "**Subscription topic**" field, type `+/sonoff/#` then click on "**Subscr
 
 Enjoy!
 
--------
+### For implementation details, see [here](TLS)
 
-## Implementation notes
+### Appendix: Fingerprint validation
 
-To be completed...
+If you don't use `#define USE_MQTT_TLS_CA_CERT`, Tasmota will check the fingerprint of the public key of the server. To ease configuration you are advised to activate the 'learn on first connect feature'. Tasmota will learn the fingerprint during the first connection. To do so use: `MqttFingerprint1 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00`
 
-
-### Memory usage
-
-TLS on Tasmota has been aggresively optimised to use as little memory (heap) as possible. It was also optimized to limit code size.
-
-Memory consumption (nominal):
-
-* BearSSL lib: **1424 bytes** (or 1024 bytes for TLS alone)
-* BearSSL ClientContext: **3440 bytes**
-* Buffers (1024 bytes in + 1024 bytes out + overhead): **2528 bytes**
-* **Total = 7.4k** (or 7.0k with letsencrypt or regular TLS)
-
-Note: if you use USE_WEBSERVER, your impact is lowered by 2k since the Web log buffer is reduced from 4k to 2k. Overall when activating USE_WEBSERVER, you just see a memory impact of 5.4k.
-
-Memory needed during connection (TLS handshake - fingerprint validation):
-
-* ThunkStack = **4808 bytes**
-* DecoderContext = **1152 bytes**
-* PrivateKey + Certificate = **800**
-* **Total for connection = 6.7k**
-
-Memory needed during connection (TLS handshake - full CA validation):
-
-* ThunkStack = **4808 bytes**
-* CA Certificate in RAM = **328 bytes** (AWS CA) or **344 bytes** (Letsencrypt CA)
-* DecoderContext = **3072 bytes**
-* PrivateKey + Certificate = **800**
-* **Total for connection = 9.0k**
-
-### Connection Time
-
-ESP8266 is quite slow compared to modern processors when it comes to SSL handshake. Here are the observed performance to connect to an SSL/TLS server, depending on frequency (80MHz or 160MHz):
-
-AWS IoT Connection, with EC Private Key, simple fingerprint validation:
-
-* **0.7s** at 160MHz
-* **1.4s** at 80 MHz
-
-AWS IoT Connection, with EC Private Key, full CA validation (easier to configure than fingerprints):
-
-* **1.0s** at 160MHz
-* **1.7s** at 80 MHz
-
-Letsencrypt based server (Mosquitto for ex), simple fingerprint validation:
-
-* **0.6s** at 160MHz
-* **0.9s** at 80MHz
-
-Letsencrypt based server (Mosquitto for ex), with full CA validation (easier to configure than fingerprint):
-
-* **0.7s** at 160MHz
-* **1.2s** at 80MHz
-
-### TLS Troubleshooting
-
-Here are the common TLS error:
-
-Error code | Description
-:---		 | :---
-| -1002 | Cannot connect to TCP port |
-| -1000 | Out of memory error |
-| 1 | Bad fingerprint |
-| 62 | X509 not trusted, the server certificate is not signed by the CA (AWS IoT or Letsencrypt) |
-| 298 | missing client private key |
+Alternatively you can completely disable fingerprint validation and accept any server. Keep in mind that this allows Man-in-the-Middle interception of your data. To do so use: `MqttFingerprint1 FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF`

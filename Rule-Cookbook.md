@@ -1,57 +1,65 @@
 <a id="top"></a>
-1. [Use long press action on a switch](#1-use-long-press-action-on-a-switch)
-2. [Execute any MQTT message when a button is pressed](#2-execute-any-mqtt-message-when-a-button-is-pressed)
-3. [Execute Several Commands when a Timer Expires](#3-execute-several-commands-when-a-timer-expires)
-4. [Usage of one-shot (once)](#4-usage-of-one-shot-once)
-5. [Use of Variables and tele-](#5-use-of-variables-and-tele-)
-6. [Use a Potentiometer](#6-use-a-potentiometer)
-7. [Setting Variables](#7-setting-variables)
-8. [Control device LEDs with Relays](#8-control-device-leds-with-relays)
-9. [Simple Thermostat Example](#9-simple-thermostat-example)
-10. [Simple Staircase Timer](#10-simple-staircase-timer)
-    - [Advanced PIR rules for Staircase](#10a-advanced-pir-rules-for-staircase)
-11. [Energy Saving Smart Switch](#11-energy-saving-smart-switch)
-12. [Controlling Timers Enable from a switch](#12-controlling-timers-enable-from-a-switch)
-13. [Toggle a Relay only when holding the button for 2 seconds](#13-toggle-a-relay-only-when-holding-the-button-for-2-seconds)
-14. [Make sure light is on at night](#14-rule-to-make-sure-light-is-on-at-night)
-15. [Enable a PIR Switch only at night](#15-rule-to-enable-a-pir-switch-only-at-night)
-    - [Simple PIR Config](Wemos-D1-Mini-and-HC-SR501-PIR-Motion-Sensor#alternative-tasmota-configuration-with-rules-recommended-method)
-16. [Using an external button with single press - double press and hold](#16-using-an-external-button-with-single-press---double-press-and-hold)
-17. [Enable or disable doorbell relay with HTTP call](#17-rule-to-enable-or-disable-doorbell-relay-with-http-call)
-18. [Force automatic reconnection to MQTT server via SD DNS](#18-rule-to-force-automatic-reconnection-to-mqtt-server-via-sd-dns)
-19. [Change distance to percentage](#19-rule-to-change-distance-to-percentage)
-20. [Rules to distinguish Switch1 and Switch2 without the use of Relay1 and Relay2](Rules/#20-rules-to-distinguish-switch1-and-switch2-without-the-use-of-relay1-and-relay2)
-21. [Rule for receiving state of intercom doorbell (or anything that triggers your SWITCHX more than one times).](#21-rule-for-receiving-state-of-intercom-doorbell-or-anything-that-triggers-your-switchx-more-than-one-times)
-22. [Invoking rules using clock timer to control a luminance-triggered switch only in mornings](#22-invoking-rules-using-clock-timer-to-control-a-luminance-triggered-switch-only-in-mornings)
-23. [Prevent Wemos D1 mini load overcurrent](#23-prevent-wemos-d1-mini-load-overcurrent)
-24. [Using dummy relays to send Serial codes to the MCU](#24-Using-dummy-relays-to-send-Serial-codes-to-the-MCU)
-25. [Arithmetic Commands to be used with VARs](#25-arithmetic-commands-to-be-used-with-vars)
-    - [Sending the value of a sensor to MQTT only when a delta is reached](#sending-the-value-of-a-sensor-to-mqtt-only-when-a-delta-is-reached)
-    - [Adjust the value of a sensor and send it by MQTT](#adjust-the-value-of-a-sensor-and-send-it-by-mqtt)
-26. [Timer-triggered Low frequency blink (intermittent timer)](#26-Timer-triggered-low-frequency-blink)
-27. [Switch relays via serial interface](#27-Switch-relays-via-serial-interface)
-28. [Using BREAK to simulate IF..ELSEIF..ELSE..ENDIF](#28-Using-BREAK-to-simulate-IFELSEIFELSEENDIF)
-29. [Adjust PowerDelta according to current Power values](#29-adjust-powerdelta-according-to-current-power-values)
+- [Use long press action on a switch](#use-long-press-action-on-a-switch)
+- [Execute any MQTT message when a button is pressed](#execute-any-mqtt-message-when-a-button-is-pressed)
+- [Execute Several Commands when a Timer Expires](#execute-several-commands-when-a-timer-expires)
+- [Usage of one-shot (once)](#usage-of-one-shot-once)
+- [Use of Variables and tele-](#use-of-variables-and-tele-)
+- [Use a Potentiometer](#use-a-potentiometer)
+- [Setting Variables](#setting-variables)
+- [Control device LEDs with Relays](#control-device-leds-with-relays)
+- [Thermostat Example](#thermostat-example)
+- [Solar heater control](#solar-heater-control)
+- [Energy Saving Smart Switch](#energy-saving-smart-switch)
+- [Staircase Timer](#staircase-timer)
+  - [Advanced PIR rules for Staircase](#advanced-pir-rules-for-staircase)
+- [Controlling Timers Enabled from a switch](#controlling-timers-enable-from-a-switch)
+- [Toggle a Relay only when holding the button for 2 seconds](#toggle-a-relay-only-when-holding-the-button-for-2-seconds)
+- Using Sunrise and Sunset
+  - [Make sure light is on at night](#make-sure-light-is-on-at-night)
+  - [Turn On Light Before Dawn and At Dusk](#Turn-On-Light-Before-Dawn-and-At-Dusk)
+  - [Enable a PIR Switch only at night](#enable-a-pir-switch-only-at-night)
+    - [PIR Configuration](Wemos-D1-Mini-and-HC-SR501-PIR-Motion-Sensor#alternative-tasmota-configuration-with-rules-recommended-method)
+  - [Using clock timer to control a luminance-triggered switch only in mornings](#using-clock-timer-to-control-a-luminance-triggered-switch-only-in-mornings)
+- [Using an external button with single press - double press and hold](#using-an-external-button-with-single-press---double-press-and-hold)
+- [Enable or disable doorbell relay with HTTP call](#enable-or-disable-doorbell-relay-with-http-call)
+- [Force automatic reconnection to MQTT server via SD DNS](#force-automatic-reconnection-to-mqtt-server-via-sd-dns)
+- [Change distance to percentage](#change-distance-to-percentage)
+- [Distinguish Switch1 and Switch2 without the use of Relay1 and Relay2](#distinguish-switch1-and-switch2-without-the-use-of-relay1-and-relay2)
+- [Receiving state of anything that triggers SWITCH more than one time](#receiving-state-of-anything-that-triggers-switch-more-than-one-time)
+- [Prevent Wemos D1 mini load overcurrent](#prevent-wemos-d1-mini-load-overcurrent)
+- [Using dummy relays to send Serial codes to the MCU](#Using-dummy-relays-to-send-Serial-codes-to-the-MCU)
+- [Arithmetic Commands to be used with VARs](#arithmetic-commands-to-be-used-with-vars)
+  - [Sending the value of a sensor to MQTT only when a delta is reached](#sending-the-value-of-a-sensor-to-mqtt-only-when-a-delta-is-reached)
+  - [Adjust the value of a sensor and send it by MQTT](#adjust-the-value-of-a-sensor-and-send-it-by-mqtt)
+- [Switch relays via serial interface](#Switch-relays-via-serial-interface)
+- [Using BREAK to simulate IF..ELSEIF..ELSE..ENDIF](#Using-BREAK-to-simulate-IFELSEIFELSEENDIF)
+- [Adjust PowerDelta according to current Power values](#adjust-powerdelta-according-to-current-power-values)
+- [IR Forward](#ir-forward)
+- [Garage Door Opener](#Garage-Door-Opener)
+- [Remote Control Button Multi-press](#Remote-Control-Button-Multi-press)
 ------------------------------------------------------------------------------
 
-#### 1. Use long press action on a switch
+#### Use long press action on a switch
 
-#### NOTE: This example is for GPIOs defined as switches not buttons
+**NOTE: This example is for GPIOs defined as switches not buttons**
 
 Activate long press action with `Switchmode 5` and shorten long press time to 2 seconds (`Setoption32 20`).
 
-Long pressing on switch1 sends `POWER 2` (toggle action) command to the `sonoff02` device
+Long pressing on switch1 sends `POWER 2` (toggle action) command to the `tasmota02` device
 ```
 SwitchMode 5
 SetOption32 20
-Rule on switch1#state=3 do cmnd/sonoff02/POWER 2 endon
+Rule on switch1#state=3 do cmnd/tasmota02/POWER 2 endon
 Rule 1
 ```
 Notice we use `Rule` which edits `Rule1` rule set. They can be used interchangeably.
 
+
+[Back To Top](#top)
+
 ------------------------------------------------------------------------------
 
-#### 2. Execute any MQTT message when a button is pressed
+#### Execute any MQTT message when a button is pressed
 When a button is pressed the user has the possibility to send a MQTT message based on FullTopic and ButtonTopic. This MQTT message is going to be received by the MQTT Broker and if there is any other device(s) subscripted to that Topic, it will receive also that message. So this approach can be used for sending messages/commands to MQTT Broker to Home Automation System, and/or sending messages/commands to MQTT Broker to other device(s).
 
 A problem with this solution is that on a Sonoff 4CH all four buttons will be sending the same MQTT topic using only a different Power index number like `cmnd/ButtonTopic/power3 toggle`.
@@ -62,7 +70,7 @@ Hardware
 - Sonoff 4CH
 
 Software
-- Sonoff-Tasmota with define USE_RULES enabled
+- Tasmota with USE_RULES enabled
 - Disable ButtonTopic as it overrides rules for buttons: `ButtonTopic 0`
 
 Rule
@@ -79,14 +87,14 @@ Result
 
 ------------------------------------------------------------------------------
 
-#### 3. Execute several commands when a Timer expires
+#### Execute several commands when a Timer expires
 The default Timer1..16 functionality allows for controlling one output to either off, on, toggle or blink. When rules are enabled the blink option will be replaced by rule functionality allowing much more flexibility.
 
 Hardware
 - Sonoff 4CH
 
 Software
-- Sonoff-Tasmota with define USE_RULES enabled
+- Tasmota with USE_RULES enabled
 - Configure timer5 for rule execution when activated: `timer5 {"Arm":1,"Mode":0,"Time":"16:00","Days":"1111111","Repeat":1,"Action":3}`
 
 Rule
@@ -102,7 +110,7 @@ If you want to have blink functionality define a rule like `on clock#Timer=5 do 
 
 ------------------------------------------------------------------------------
 
-#### 4. Usage of one-shot (once)
+#### Usage of one-shot (once)
 The rule command once option provides the possibility to trigger only once on a slow change while the change is still within the bounds of the test.
 
 Rule
@@ -121,15 +129,15 @@ It meets the 'hard thermostat' requests that have been common.
 
 ------------------------------------------------------------------------------
 
-#### 5. Use of variables and tele-
-Using variables allows for storing sensor results to be used in composing a single HA message like used with Domoticz. To prevent flooding Domoticz with messages we only want to send a message at TelePeriod time. This is achieved by prefixing the SensorName with the label `tele-`. This example will use a variable storing the temperature to be used together with humidity in one Domoticz MQTT message.
+#### Use of variables and tele-
+Using variables allows for storing sensor results to be used in composing a single HA message like used with Domoticz. To prevent flooding Domoticz with messages we only want to send a message at TelePeriod time. This is achieved by prefixing the `<SensorName>` with the label `tele-`. This example will use a variable storing the temperature to be used together with humidity in one Domoticz MQTT message.
 
 Hardware
 - Sonoff TH or Wemos D1 mini
 - AM2301 Temperature and Humidity sensor
 
 Software
-- Sonoff-Tasmota with define USE_RULES enabled
+- Tasmota with USE_RULES enabled
 - Home Automation tool Domoticz configured with a virtual sensor Temp+Hum using Idx 134
 
 Rule
@@ -145,7 +153,7 @@ Clever Dickies now finally have a way to send Temperatures from multiple DS18B20
 
 ------------------------------------------------------------------------------
 
-#### 6. Use a potentiometer
+#### Use a potentiometer
 Connecting a potentiometer to the Analog A0 input and a rule can be used to control the dimmer state of any device.
 
 Hardware
@@ -154,7 +162,7 @@ Hardware
 - WS2812 LED
 
 Software
-- Sonoff-Tasmota with define USE_RULES enabled
+- Tasmota with USE_RULES enabled
 
 Rule
 - `on analog#a0div10 do dimmer %value% endon`
@@ -175,7 +183,7 @@ NOTE: You might want to execute command `SaveData 2` to reduce flash writes ;-)
 
 ------------------------------------------------------------------------------
 
-#### 7. Setting variables
+#### Setting variables
 Demonstrate the use of variables. Make sure to execute commands `Rule 4`(Disable one-shot detection) first when trying the following example.
 
 * Set a variable
@@ -224,7 +232,7 @@ mqtt:    `cmnd/[topic]/event anyname=number`
 
 Everything together:
 
-`Rule on event#togglevar1 do event toggling1=%var1% endon on event#toggling1<1 do event setvar1=1 endon on event#toggling1>0 do event setvar1=0 endon on event#setvar1 do var1 %value% endon on event#getvar1 do var1 endon on event#message do publish stat/sonoff/log %value% endon`
+`Rule on event#togglevar1 do event toggling1=%var1% endon on event#toggling1<1 do event setvar1=1 endon on event#toggling1>0 do event setvar1=0 endon on event#setvar1 do var1 %value% endon on event#getvar1 do var1 endon on event#message do publish stat/mqttTopic/log %value% endon`
 
 
 **NOTE**
@@ -239,7 +247,7 @@ Well at least not as you probably would expect. The var1 value used by the power
 [Back To Top](#top)
 
 ------------------------------------------------------------------------------
-#### 8. Control device LEDs with Relays
+#### Control device LEDs with Relays
 If a device has more than one relay and LEDs on different GPIOs (not connected to the relay) you need to use rules to display current relay status on LEDs. This example is a 3 gang wall switch. Instead of LEDs you need to assign 3 dummy relays that will be controlled when the real relays are switched to reflect their status.
 
 ```
@@ -255,7 +263,7 @@ Note: This method doubles the number of flash writes. [Link to the device](https
 
 ------------------------------------------------------------------------------
 
-#### 9. Simple Thermostat Example
+#### Thermostat Example
 
 As example, to be used on a Sonoff TH10 with Sensor Si7021
 
@@ -265,13 +273,13 @@ The set point values can be changed on the fly by mqtt or console commands
 If the Temperature sensor disconnects, the outputs will shutdown until the sensor is back again and will resume operation.
 When the device is power up, the thermostat also waits until the sensor value to resume operation.
 
-Inital Config:
+Initial Config:
 
 * Available physical button as **switch1**
 * **Relay1** will be used the controller
 * **Rules** must be used to control Relay so the pushbutton must only control **switch1** and not directly control the relay - For this we use SwitchMode1 3 as described below and create the necessary rules because the pushbutton control of the relay is only disabled when the rules are in place.
 
-Inital config on console:
+Initial config on console:
 
 * `SwitchMode1 3`  <- Use the switch1 as pushbutton (It will allow us to disable the link between the button and the relay by inserting a rule to dictate what the pushbutton will do - **NOTE: Until rules are created the pushbutton will still control the relay!**)
 * `Rule 1 `        <- turn on rules
@@ -280,14 +288,14 @@ Inital config on console:
 * `SetOption26 1`  <- use power1 on mqtt messages
 * `SetOption0 0`   <- dont save relay status on eeprom
 * `poweronstate 0` <- start all relays off
-* `mem1 0`         <- thermostat status: 0-off 1-enabled - View or set by MQTT cmnd/sonoff/mem1
-* `mem2 25`       <- setpoint Temp upper limit - View or set by MQTT cmnd/sonoff/mem2
-* `mem3 23`        <- setpoint Temp lower limit - View or set by MQTT cmnd/sonoff/mem3
-* `var1 0 `       <- thermostat actual status: 1-OK 0-NOT READY - View by MQTT cmnd/sonoff/var1
+* `mem1 0`         <- thermostat status: 0-off 1-enabled - View or set by MQTT cmnd/mqttTopic/mem1
+* `mem2 25`       <- setpoint Temp upper limit - View or set by MQTT cmnd/mqttTopic/mem2
+* `mem3 23`        <- setpoint Temp lower limit - View or set by MQTT cmnd/mqttTopic/mem3
+* `var1 0 `       <- thermostat actual status: 1-OK 0-NOT READY - View by MQTT cmnd/mqttTopic/var1
 
 Rules:
 
-On boot start a watch dog timer to check temp sensor connection.
+On boot start a watchdog timer to check temp sensor connection.
 `Rule on system#boot do RuleTimer1 70 endon`
 
 An available button is configured as switch to set thermostat ON or OFF
@@ -309,22 +317,22 @@ Thermostat can be turned On by:
 
 * pushing button
 * by command on local console: mem1 1
-* by command on any other console: publish cmnd/sonoff/mem1 1
-* or MQTT at: cmnd/sonoff/mem1 1
+* by command on any other console: publish cmnd/mqttTopic/mem1 1
+* or MQTT at: cmnd/mqttTopic/mem1 1
 
 Thermostat can be turned Off by:
 
 * pushing button
 * by command on local console: mem1 0
-* by command on any other console: publish cmnd/sonoff/mem1 0
-* or MQTT at: cmnd/sonoff/mem1 0
+* by command on any other console: publish cmnd/mqttTopic/mem1 0
+* or MQTT at: cmnd/mqttTopic/mem1 0
 
 To get the status:
 
-* `mem1`        <- thermostat status: 0-off 1-enabled - View or set by MQTT cmnd/sonoff/mem1
-* `mem2`       <- setpoint Temp upper limit - View or set by MQTT cmnd/sonoff/mem2
-* `mem3`         <- setpoint Temp lower limit - View or set by MQTT cmnd/sonoff/mem3
-* `var1`        <- thermostat actual status: 1-OK 0-NOT READY - View by MQTT cmnd/sonoff/var1
+* `mem1`        <- thermostat status: 0-off 1-enabled - View or set by MQTT cmnd/mqttTopic/mem1
+* `mem2`       <- setpoint Temp upper limit - View or set by MQTT cmnd/mqttTopic/mem2
+* `mem3`         <- setpoint Temp lower limit - View or set by MQTT cmnd/mqttTopic/mem3
+* `var1`        <- thermostat actual status: 1-OK 0-NOT READY - View by MQTT cmnd/mqttTopic/var1
 
 Everything together:
 
@@ -358,12 +366,105 @@ TIMERS:
 * With the above the timers can be used to control mem1 and add a schedule to when the thermostat will be enabled
 `Rule2 on Clock#Timer=1 do mem 1 endon on Clock#Timer=2 do mem 0`
 
+[Back To Top](#top)
+
+------------------------------------------------------------------------------
+
+#### Solar heater control
+
+In a swimming pool, a filter pump and a solar panel is installed. When the sun is shining, the pump should push water through the solar panel, to heat the pool. When it's night or cloudy, the pump should be off, to avoid cooling the pool water through the solar panel. The pump is controlled by a Sonoff TH10 with 2x DS18B20 sensors connected.
+
+3 rules:
+
+* Pump should start when solar panel is more than 2 deg warmer than the pool water
+* Pump should stop when solar panel is less than 1 deg warmer than the pool water
+* Pump should not start if the solar panel is below 25 deg celsius.
+
+`t1`: pool temp
+
+`t2`: panel temp
+
+`var1`: in valid panel temp range?
+
+`var2`: off threshold temp for panel
+
+`var3`: on threshold temp for panel
+
+`mem3`: lowest valid panel temp
+
+```
+mem3 25
+rule1
+  on DS18B20-1#temperature do
+    event t1=%value%
+  endon
+  on DS18B20-2#temperature do
+    event t2=%value%
+  endon
+  on event#t2>%mem3% do 
+    var1 1;
+  endon
+  on event#t2<=%mem3% do 
+    var1 0;
+  endon
+  on event#t1 do 
+    backlog
+    var2 %value%;
+    add2 1;
+  endon
+  on event#t1 do 
+    backlog
+    var3 %value%;
+    add3 2;
+  endon
+  on event#t2>%var3% do
+    power1 %var1%;
+  endon
+  on event#t2<%var2% do
+    power1 0;
+  endon
+rule1 1
+```
+
+To test the rule without having the sensors in place, simply enter the events for `t1` and `t2` in the console:
+
+```
+event t1=21
+event t2=30
+```
+
+And watch the relay turn on and off based on the values.
+
+Please note that this example does not support manual override or handle missing sensor data. Take a look at [Thermostat Example](#thermostat-example) for examples.
 
 [Back To Top](#top)
 
 ------------------------------------------------------------------------------
 
-#### 10. Simple Staircase Timer
+#### Energy Saving Smart Switch
+
+Example of a switch controlling a light with a condition of a required amount of lux.
+
+When the switch is on, the light will turn on but only when you have less than 100 lux in that room. While if the switch is off the light will be off.
+
+```
+on switch1#state=1 do var1 100 endon
+on switch1#state=0 do backlog var1 0; power1 off endon
+on APDS9960#Ambient<%var1% do power1 on endon
+```
+
+_All together to work as a rule:_
+
+```
+Rule 1
+Rule on switch1#state=1 do var1 100 endon on switch1#state=0 do backlog var1 0; power1 off endon on APDS9960#Ambient<%var1% do power1 on endon
+```
+
+[Back To Top](#top)
+
+------------------------------------------------------------------------------
+
+#### Staircase Timer
 **Rule:**
 
 `Rule1 on button1#state do backlog power1 %value%; RuleTimer1 600 endon on Rules#Timer=1 do power1 off endon`
@@ -386,7 +487,7 @@ TIMERS:
 [Back To Top](#top)
 
 ------------------------------------------------------------------------------
-#### 10.a. Advanced PIR rules for Staircase
+#### Advanced PIR rules for Staircase
 Example works fine on a Wemos D1 Mini. Used as night light with motion sensor or as ambient light on floor or kitchen.
 I connect an LED Strip WS2812 on D1 and the PIR on D2 and a LDR on A0 (voltage divider with 10k ohm resistor)
 
@@ -441,36 +542,11 @@ The LEDs turn off after the RuleTimer expires
 
 * Rule3 is active on daylight and pipe the PIR signal in a power1 off signal. The LEDs stay off.
 
-
 [Back To Top](#top)
 
 ------------------------------------------------------------------------------
 
-#### 11. Energy Saving Smart Switch
-
-Example of a switch controlling a light with a condition of a required amount of lux.
-
-When the switch is on, the light will turn on but only when you have less than 100 lux in that room. While if the switch is off the light will be off.
-
-```
-on switch1#state=1 do var1 100 endon
-on switch1#state=0 do backlog var1 0; power1 off endon
-on APDS9960#Ambient<%var1% do power1 on endon
-```
-
-_All together to work as a rule:_
-
-```
-Rule 1
-Rule on switch1#state=1 do var1 100 endon on switch1#state=0 do backlog var1 0; power1 off endon on APDS9960#Ambient<%var1% do power1 on endon
-```
-
-
-[Back To Top](#top)
-
-------------------------------------------------------------------------------
-
-#### 12. Controlling Timers Enable from a Switch
+#### Controlling Timers Enabled from a Switch
 
 Assuming that your switch is on `GPIO00` and configured as `Switch1`:
 
@@ -489,7 +565,7 @@ If you don't set Switchmode1 or it is equal 0, it will only have Switch1#state=2
 
 ------------------------------------------------------------------------------
 
-#### 13. Toggle a Relay only when holding the button for 2 seconds
+#### Toggle a Relay only when holding the button for 2 seconds
 
 The following example is to explain how to catch and use the HOLD feature for buttons.
 
@@ -510,7 +586,7 @@ Rule 1
 `ButtonTopic 0` : (default) To not use topics for buttons <br>
 `SetOption1 1` : Allow only single, double and hold press button actions <br>
 `SetOption32 20` : Set key hold time from 0.1 to 10 seconds (20 = 2 seconds) <br>
-`Rule on button1#state=3 do power1 2 endon` : When holding the button1 for 2 seconds it wil toggle relay 1 (state = 3 means HOLD) <br>
+`Rule on button1#state=3 do power1 2 endon` : When holding the button1 for 2 seconds it will toggle relay 1 (state = 3 means HOLD) <br>
 `on button1#state=2 do delay endon` : Do nothing when short pressing the button1 (state = 2 means TOGGLE) <br>
 `Rule 1` : To enable rules
 
@@ -532,15 +608,16 @@ Rule 1
 
 ------------------------------------------------------------------------------
 
-#### 14. Rule to Make Sure Light is on at Night
+#### Make Sure Light is on at Night
 
-Using Timers, you can be set to turn on and off a light for iluminate a street/patio by night. But if the Sonoff Device has no power at the trigger time, then, when it powers up, the light will be off all night. So, as a failsafe, can be implemented a conditional control to be checked at Sonoff Startup with rules.
+Using Timers, you can set a light to turn on and off to illuminate a street/patio by night. But if the device has no power at the trigger time, then, when it powers up, the light will be off all night. So, as a failsafe, implement a conditional control to be checked at Tasmota Startup.
 
 Set Timers to turn on your light at Sunset and Turn off at sunrise.
-Use `poweronstate 0` in order to start with lights off when powering up your Sonoff.
+Use `poweronstate 0` in order to start with lights off when powering up your device.
 Set the following rules:
 
 ```
+Rule1
 on Time#Initialized do backlog event checksunrise=%time%; event checksunset=%time% endon
 on event#checksunset>%sunset% do power1 1 endon
 on event#checksunrise<%sunrise% do power1 1 endon
@@ -550,12 +627,75 @@ The previous rules are conditionals that represent the following logic:
 
 IF %time%>%sunset DO power1 1 / IF %time%<%sunrise DO power1 1
 
+[Back To Top](#top)
+
+------------------------------------------------------------------------------
+
+#### Turn On Light Before Dawn and At Dusk
+Turn on light at dusk until your nighttime and again in the morning before dawn.  
+
+What if the sun sets after your nighttime, as in during the summer? Then the timer will turn off the light at "night", but then the Sunset timer will turn it on again, so it stays on all night.  
+```
+Rule1
+on Time#Initialized do event chkSun endon
+on Time#Minute=%sunset% do event chkSun endon
+on event#chkSun do backlog var1 0; event chkSunrise=%time%; event chkSunset=%time%; event chkmorn=%time%; event chknight=%time%; event setPower endon
+on event#chkSunrise<%sunrise% do var1 1 endon
+on event#chkSunset>=%sunset% do var1 1 endon
+on event#chkmorn<%mem1% do var1 0 endon
+on event#chknight>=%mem2% do var1 0 endon
+on event#setPower do power1 %var1% endon
+```
+
+```
+Backlog mem1 360; mem2 1350
+Rule1 1
+```
+
+- **Explanation:**  
+  \#  When device restarts, calculate if the light should be on or off  
+  `on Time#Initialized do event chkSun endon`
+
+  \#  At Sunset, calculate if the light should be on or off  
+  `on Time#Minute=%sunset% do event chkSun endon`
+
+  \#  Calculate if the light should be on or off  
+  `on event#chkSun do backlog `
+  
+  &nbsp;&nbsp;&nbsp;&nbsp;\# Assume off  
+  &nbsp;&nbsp;&nbsp;&nbsp;`var1 0; `
+  
+  &nbsp;&nbsp;&nbsp;&nbsp;\# Trigger each event with the current time  
+  &nbsp;&nbsp;&nbsp;&nbsp;`event chkSunrise=%time%; event chkSunset=%time%; event chkmorn=%time%; event chknight=%time%; event setPower `
+
+  `endon`
+  
+  \# If before sunrise, turn on  
+  `on event#chkSunrise<%sunrise% do var1 1 endon`
+  
+  \# If past sunset, turn on  
+  `on event#chkSunset>=%sunset% do var1 1 endon`
+  
+  \# But if before Morning time (`mem1`), do not turn on  
+  `on event#chkmorn<%mem1% do var1 0 endon`
+  
+  \# Or if after Night time (`mem2`), do not turn on  
+  `on event#chknight>=%mem2% do var1 0 endon`
+  
+  \# Perform on/off state  
+  `on event#setPower do power1 %var1% endon`
+
+  \# Set variables for Morning (06h00) and Night (22h30) times  
+  `Backlog mem1 360; mem2 1350`
+
+  \# Turn on the rule set  
+  `Rule1 1`
 
 [Back To Top](#top)
 
 ------------------------------------------------------------------------------
 
-#### 15. Rule to enable a PIR Switch only at night
+#### Enable a PIR Switch only at night
 
 PreInfo:
 - PIR HC-SR501
@@ -579,7 +719,58 @@ Rule1 1
 
 ------------------------------------------------------------------------------
 
-#### 16. Using an external button with single press - double press and hold
+#### Using Clock Timer to control a Luminance triggered switch (only in mornings)
+
+**Background:**
+Tasmota powers a Sonoff Basic attached to a TS-2561 Luminance Sensor. This switch toggles a lamp ON or OFF. The switch should work as below: 
+i) during daytime (sunrise-sunset): ON when it is too dark (<150 lx)  and OFF when it gets brighter (>175 lx). 
+ii) during evenings it ignores the sensor and turns on at sunset and turns off after about 5 hours 
+
+**Approach:**
+Used a combination of Clock Timers and Rule to do this. 
+
+**Timer 1:** Power ON switch at Sunset
+Powers on the switch at sunset with an offset of 20 minutes. Repeats every day. 
+
+```
+Timer1 {"Arm":1,"Mode":2,"Time":"-00:20","Window":0,"Days":"1111111","Repeat":1,"Output":1,"Action":1}
+```
+
+**Timer 2:** Power OFF switch at Night.
+Turns power OFF at 23.00hrs. Repeats every day.
+
+```
+Timer2 {"Arm":1,"Mode":0,"Time":"23:00","Window":0,"Days":"1111111","Repeat":1,"Output":1,"Action":0}
+```
+
+**Timer 3:** Trigger Luminance Rule at Sunrise
+Start watching the Lux sensor 15 minutes after sunrise. 
+
+```
+Timer3 {"Arm":1,"Mode":1,"Time":"00:15","Window":0,"Days":"1111111","Repeat":1,"Output":1,"Action":3}
+```
+
+**Rule 1:** Main Rule to check Luminance
+If Luminance is less than 150lx, power ON. If it goes beyond 175lx, power OFF. 
+
+```
+Rule1 on tele-TSL2561#Illuminance<150 do power1 1 endon on tele-TSL2561#Illuminance>175 do power1 0 endon 
+Rule1 1
+```
+
+**Rule 2:** Trigger Rule1 only in the Mornings 
+This ensures that Rule1 is triggered when Timer3 starts (in the morning) and stops when Timer1 starts (in the evenings). 
+
+```
+Rule2 on Clock#Timer=3 do Rule1 1 endon on Clock#Timer=4 do  Rule1 0  endon
+Rule2 1
+```
+
+[Back To Top](#top)
+
+------------------------------------------------------------------------------
+
+#### Using an external button with single press - double press and hold
 
 
 You can have all 3 actions but only if defining your GPIO as button. In this case the double press will toggle the relay.
@@ -655,7 +846,7 @@ Rule 1
 
 ------------------------------------------------------------------------------
 
-#### 17. Rule to enable or disable doorbell relay with HTTP call
+#### Enable or disable doorbell relay with HTTP call
 
 When you want to send MQTT messages ( we use domoticz in this example ) and choose when you want the relay (GPIO12) on or off, by simply sending HTTP commands to trigger an event.<br>
 
@@ -665,8 +856,8 @@ In this example we're using rules.
 - PushButton Doorbell
 - GPIO14 12 Switch4 (Sonoff Basic)
 
-Connect the PushButton to GND and GPIO14 on your sonoff basic.<br>
-To be sure put a 4.7k resistor between VCC(3.3v) and GPIO14, this prevents ghost switching (capacitor is optional) See: [YouTube](https://www.youtube.com/watch?v=aq8_os6g13s)<br>
+Connect the PushButton to GND and GPIO14 on your Sonoff Basic.  
+Be sure put a 4.7k resistor between VCC(3.3v) and GPIO14. This prevents ghost switching (capacitor is optional) See: [YouTube](https://www.youtube.com/watch?v=aq8_os6g13s)  
 _Dont forget to change the IDX value_
 
 **Commands:**
@@ -687,7 +878,7 @@ on switch4#state=0 do power1 0 endon
 Rule1 1
 ```
 
-<br>**Usage:**<br>
+<br>**Usage:**  
 
 Now you can call the event using HTTP to turn off the relay ( GPIO12 ).
 ```
@@ -698,8 +889,10 @@ and to turn on the relay ( GPIO12 ) use this one below.
 http://<tasmotaIP>/cm?cmnd=event%20doorbell=1
 ```
 
-<br>If your tasmota device is password protected, which is most common then use the following HTTP commands instead.<br>
-Make sure you change tasmotaUsername and tasmotaPassword<br><br>
+<BR>
+If your Tasmota device is password protected, which is most common then use the following HTTP commands instead.  
+Make sure you change tasmotaUsername and tasmotaPassword  
+
 Off:
 ```
 http://<tasmotaIP>/cm?&user=<tasmotaUsername>&password=<tasmotaPassword>&cmnd=event%20doorbell=0
@@ -713,7 +906,7 @@ http://<tasmotaIP>/cm?&user=<tasmotaUsername>&password=<tasmotaPassword>&cmnd=ev
 
 ------------------------------------------------------------------------------
 
-#### 18. Rule to force automatic reconnection to MQTT server via SD DNS
+#### Force automatic reconnection to MQTT server via SD DNS
 
 In order to search for the MQTT server using SD-DNS service (a.k.a. Bonjour or Zero Network Configuration) the suggested configuration is to leave the MQTT Host field blank.
 
@@ -736,7 +929,7 @@ Rule1 on Mqtt#Disconnected do MqttHost 0 endon
 If the MqttHost field already contains an IP, you have to delete it using the web interface or the following MQTT command:
 
 ```
-mosquitto_pub -h mqtt_server.local -t "cmnd/sonoff-0657/MqttHost" -m ''
+mosquitto_pub -h mqtt_server.local -t "cmnd/mqttTopic/MqttHost" -m ''
 ```
 
 
@@ -744,7 +937,7 @@ mosquitto_pub -h mqtt_server.local -t "cmnd/sonoff-0657/MqttHost" -m ''
 
 ------------------------------------------------------------------------------
 
-#### 19. Rule to change distance to percentage
+#### Change distance to percentage
 
 When measuring distance and you have the need to see it in percentage of distance.
 In the example 100% is everything below 69cm and 0% is everything above 128cm.
@@ -763,7 +956,7 @@ on event#pubdata do publish tele/pannrum-temp/SENSOR %var1% endon
 
 ------------------------------------------------------------------------------
 
-#### 20. Rules to distinguish Switch1 and Switch2 (without the use of Relay1 and Relay2)
+#### Distinguish Switch1 and Switch2 (without the use of Relay1 and Relay2)
 
 When two (or more) switches are defined as input and you want to distinguish these in the RESULT topic without the use of Relays, then consider the following rules. 
 
@@ -809,10 +1002,9 @@ Output:
 
 ------------------------------------------------------------------------------
 
-#### 21. Rule for receiving state of intercom doorbell (or anything that triggers your SWITCHX more than one times).
+#### Receiving state of anything that triggers SWITCH more than one time
 
-With analog intercoms you can take out info about ringing from speaker voltage. You can connect GPIO to it via optoisolator and resistor to take out state. 
-But even with those speaker voltage is dropping so it switches Sonoff multiple times.
+With analog intercom doorbells you can take out info about ringing from speaker voltage. You can connect GPIO to it via optoisolator and resistor to take out state. But even with those speaker voltage is dropping so it switches the device multiple times.
 ```
 14:03:00 MQT: cmnd/doorbell/POWER2 = OFF (retained)
 14:03:01 MQT: cmnd/doorbell/POWER2 = ON (retained)
@@ -834,7 +1026,7 @@ on Rules#Timer=1 do backlog var1 0; event BELL=0 endon
 ```
 
 description:
-- turn off switchtopic as it is necessary to trigget Switch2#state
+- turn off switchtopic as it is necessary to trigger Switch2#state
 - enable rule 1
 - on system boot set var1 to 0
 - on switch2 click (person pushing doorbell) - var1 += 1; trigger event START
@@ -848,58 +1040,7 @@ In this case we have lock for 60 seconds for multiple people calls or to be resi
 [Back To Top](#top)
 
 ------------------------------------------------------------------------------
-
-#### 22. Invoking Rules using Clock Timer to control a Luminance triggered switch (only in mornings)
-
-##### Background: 
-Tasmota powers a sonoff basic attached to a TS-2561 Luminance Sensor. This switch toggles a lamp ON or OFF. The switch should work as below: 
-i) during daytime (sunrise-sunset): ON when it is too dark (<150 lx)  and OFF when it gets brighter (>175 lx). 
-ii) during evenings it ignores the sensor and turns on at sunset and turns off after about 5 hours 
-
-##### Approach:
-Used a combination of Clock Timers and Rule to do this. 
-
-##### Timer 1 : Power ON switch at Sunset
-Powers on the switch at sunset with an offset of 20 minutes. Repeats every day. 
-
-```
-Timer1 {"Arm":1,"Mode":2,"Time":"-00:20","Window":0,"Days":"1111111","Repeat":1,"Output":1,"Action":1}
-```
-
-##### Timer 2: Power OFF switch at Night.
-Turns power OFF at 23.00hrs. Repeats every day.
-
-```
-Timer2 {"Arm":1,"Mode":0,"Time":"23:00","Window":0,"Days":"1111111","Repeat":1,"Output":1,"Action":0}
-```
-
-##### Timer 3: Trigger Luminance Rule at Sunrise
-Start watching the Lux sensor 15 minutes after sunrise. 
-
-```
-Timer3 {"Arm":1,"Mode":1,"Time":"00:15","Window":0,"Days":"1111111","Repeat":1,"Output":1,"Action":3}
-```
-
-##### Rule 1: Main Rule to check Luminance
-If Luminance is less than 150lx, power ON. If it goes beyond 175lx, power OFF. 
-
-```
-Rule1 on tele-TSL2561#Illuminance<150 do power1 1 endon on tele-TSL2561#Illuminance>175 do power1 0 endon 
-Rule1 1
-```
-
-##### Rule 2: Trigger Rule1 only in the Mornings 
-This ensures that Rule1 is triggered when Timer3 starts (in the morning) and stops when Timer1 starts (in the evenings). 
-
-```
-Rule2 on Clock#Timer=3 do Rule1 1 endon on Clock#Timer=4 do  Rule1 0  endon
-Rule2 1
-```
-
-[Back To Top](#top)
-
-------------------------------------------------------------------------------
-#### 23. Prevent Wemos D1 mini load overcurrent
+#### Prevent Wemos D1 mini load overcurrent
 As a WS2812 24 led ring draws approximately 24x3x20 mA = 1.44A and the Wemos D1 mini powered from a PC's USB port can only provide up to 0.5A it would be nice to have some kind of mechanism in place to limit the amount of current to the WS2812 LEDring to 0.1A. This is still enough to light all 24 leds up to color 202020.
 
 Hardware
@@ -908,7 +1049,7 @@ Hardware
 - WS2812 LEDring with 24 LEDs powered by the Wemos D1 mini 5V thru the INA219 sensor
 
 Software
-- Sonoff-Tasmota with define USE_RULES enabled
+- Tasmota with USE_RULES enabled
 
 Rule
 - `on INA219#Current>0.100 do Backlog Dimmer 10;Color 10,0,0 endon`
@@ -920,7 +1061,7 @@ Result
 
 ------------------------------------------------------------------------------
 
-#### 24. Using dummy relays to send Serial codes to the MCU
+#### Using dummy relays to send Serial codes to the MCU
 
 By having a device (an [Oil Diffusser](https://blakadder.github.io/templates/oil_diffuser_550ml.html)) that controls all its features through an MCU and reports the states in serial codes to the ESP8266 I had to create some rules to control it using the Web UI or standard Power commands.
 
@@ -938,7 +1079,7 @@ Rule3 on system#boot do backlog baudrate 9600; seriallog 2; serialsend5 55aa0003
 [Back To Top](#top)
 
 ------------------------------------------------------------------------------
-#### 25. Arithmetic commands to be used with VARs
+#### Arithmetic commands to be used with VARs
 
 * ADD
 
@@ -986,8 +1127,8 @@ When it is needed that a sensor value is only sent when it changes a delta, can 
 
 ```
 Rule
-on SI7021#temperature>%var1% do backlog var1 %value%; publish stat/sonoff/temp %value%; var2 %value%; add1 2; sub2 2 endon
-on SI7021#temperature<%var2% do backlog var2 %value%; publish stat/sonoff/temp %value%; var1 %value%; add1 2; sub2 2 endon
+on SI7021#temperature>%var1% do backlog var1 %value%; publish stat/mqttTopic/temp %value%; var2 %value%; add1 2; sub2 2 endon
+on SI7021#temperature<%var2% do backlog var2 %value%; publish stat/mqttTopic/temp %value%; var1 %value%; add1 2; sub2 2 endon
 ```
 
 #### Adjust the value of a sensor and send it by MQTT
@@ -997,39 +1138,14 @@ This example adds 2 degrees to the measured temperature and then sends that valu
 ```
 Rule
 on tele-SI7021#temperature do backlog var1 %value%; add1 2; event sendtemp endon
-on event#sendtemp do publish stat/sonoff/temp %var1% endon
+on event#sendtemp do publish stat/mqttTopic/temp %var1% endon
 ```
 
 [Back To Top](#top)
 
 ------------------------------------------------------------------------------
-#### 26 Timer-triggered Low Frequency Blink 
 
-This example uses a rule timer to call itself to allow the power to be switched on and off within a set time period. The rule timer is triggered by Global timers - one to set it going, the other to turn it off. 
-
-To set the whole period of operation, set the ON timer1 through the web interface to trigger a rule. Set the OFF timer2 through the web interface to trigger a rule.
-
-Write the following rules:
-
-`rule1 on Clock#Timer=1 do backlog power 1; ruletimer#1 10 endon`
-
-This rule is triggered by global timer 1 and switched the device on then sets the timeout at 10 seconds
-
-`rule2 on RuleTimer=1 do backlog power 2; rules#timer=1 10 endon`
-
-This rule is called on the ruletimer timeout and toggles the power then resets the timer for another 10 seconds
-
-`rule3 on Clock#Timer=2 do backlog power 0; rules#timer=1 0 endon`
-
-At the end of the desired period of operation, the clocktimer times out and runs rule3 which turns power off and sets the ruletimer to zero so it does not run. The device remains off.
-
-These rules were used to run a heater intermittently to keep a room warm in the absence of a thermostat.
-
-[Back To Top](#top)
-
-------------------------------------------------------------------------------
-
-#### 27. Switch relays via serial interface
+#### Switch relays via serial interface
 
 This example switches a connected relays over the software serial on and off.<br> 
 Write the following rules:
@@ -1039,21 +1155,21 @@ Write the following rules:
 receiving `on` and `off` results in
 
 ```
-MQT: tele/sonoff-1585B3/RESULT = {"SSerialReceived":"on"}
+MQT: tele/mqttTopic/RESULT = {"SSerialReceived":"on"}
 RUL: SSERIALRECEIVED#DATA=ON performs "power1 1"
-MQT: stat/sonoff-1585B3/RESULT = {"POWER":"ON"}
-MQT: stat/sonoff-1585B3/POWER = ON
-MQT: tele/sonoff-1585B3/RESULT = {"SSerialReceived":"off"}
+MQT: stat/mqttTopic/RESULT = {"POWER":"ON"}
+MQT: stat/mqttTopic/POWER = ON
+MQT: tele/mqttTopic/RESULT = {"SSerialReceived":"off"}
 RUL: SSERIALRECEIVED#DATA=OFF performs "power1 0"
-MQT: stat/sonoff-1585B3/RESULT = {"POWER":"OFF"}
-MQT: stat/sonoff-1585B3/POWER = OFF
+MQT: stat/mqttTopic/RESULT = {"POWER":"OFF"}
+MQT: stat/mqttTopic/POWER = OFF
 ```
 
 [Back To Top](#top)
 
 ------------------------------------------------------------------------------
 
-#### 28. Using BREAK to simulate IF..ELSEIF..ELSE..ENDIF
+#### Using BREAK to simulate IF..ELSEIF..ELSE..ENDIF
 
 ``BREAK`` is an alternative to ``ENDON``. ``BREAK`` will stop the execution for the triggers that follow. If a trigger that ends with ``BREAK`` fires, then the following triggers of that rule will not be executed. This allows to simulate ``IF..ELSEIF..ELSE..ENDIF``
 
@@ -1131,7 +1247,7 @@ Which will result in the following output:
 
 ------------------------------------------------------------------------------
 
-#### 29. Adjust PowerDelta according to current Power values
+#### Adjust PowerDelta according to current Power values
 Power sensor reporting thresholds are set by a percentage change in the Power value by setting [PowerDelta](Commands#powerdelta). Power changes from 10W to 11W (10%) may not be very interesting. But power changes from 1000W to 1100W (also 10%) could be very important. To avoid getting reports for small changes but ensuring that larger power swings are reported, a rule set can be used to create a gradient threshold based on the absolute power values.
 
 This rule also uses the [one-shot feature of rules](#4-usage-of-one-shot-once) to avoid reporting of every small change within a threshold window. The rule (a ON/DO/ENDON rule in this the set) will trigger only once when a threshold is crossed.
@@ -1159,6 +1275,99 @@ ELSE IF ENERGY#Power>5  // ENERGY#Power GT 5 and LT 15
   DO Backlog PowerDelta 35; Status 8
 ELSE  // ENERGY#Power changed (i.e. LE 5)
   DO PowerDelta 100
+```
+
+[Back To Top](#top)
+
+------------------------------------------------------------------------------
+
+#### IR Forward
+
+Using one IR receiver and one sender (or both extender) you can simply forward signals from one to another using the following rule
+```
+rule1 on IRreceived#Data do publish cmnd/irsideboard/irsend {Protocol:NEC,Bits:32,Data:0x%value%} endon
+```
+
+[Back To Top](#top)
+
+------------------------------------------------------------------------------
+
+#### Garage Door Opener
+([#3942](../issues/3942#issue-365226844))
+
+// Set the relay on time to signal the opener  
+`PulseTime 7`
+
+// Send ON and OFF as the switch is ON or OFF  
+`Backlog SwitchMode1 1; SwitchMode2 1; SwitchMode3 1`
+
+//No need to save changes on power cycle  
+`SetOption0 0`
+
+//Don’t blindly run the door on power up  
+`PowerOnState 0`
+
+//One shot Detection off  
+`Backlog Rule1 0; Rule1 4; Rule2 0; Rule2 4; Rule2 0; Rule2 4`
+
+//Set Counter to measure the period between on and off, check if its blinking because of an obstruction  
+`Backlog CounterType 1; CounterDebounce 100`
+
+//So the door doesn't close if you send it an Open when it's already Opened, etc.  
+// var1=1 Only When OPEN  
+// var2=1 Only When CLOSED  
+// var3=1 Only When OPENING  
+// var4=1 Only When CLOSING  
+
+```
+Rule1
+ on Switch1#Boot=1 do backlog delay 99; event Opened endon
+ on Switch2#Boot=1 do backlog delay 99; event Closed endon
+ on EVENT#OPEN do power1 %var2% endon
+ on EVENT#CLOSE do power1 %var1% endon
+ on EVENT#STOP do backlog power1 %var3%; power1 %var4%; event PState=STOP endon
+ on Switch1#State=1 do event Opened endon
+ on Switch2#State=1 do event Closed endon
+ on Switch1#State=0 do event Closing endon
+ on Switch2#State=0 do event Opening endon
+
+Rule2
+ on event#Opened do backlog var 1; var2 0; var3 0; var4 0; ruletimer1 0; event PState=OPEN endon
+ on event#Closed do backlog var1 0; var2 1; var3 0; var4 0; ruletimer1 0; event PState=CLOSE endon
+ on event#Opening do backlog var1 0; var2 0; var3 1; var4 0; ruletimer1 15; event PState=OPENING endon
+ on event#Closing do backlog var1 0; var2 0; var3 0; var4 1; ruletimer1 15; event PState=CLOSING endon
+
+Rule3
+ on counter#c1>1000 do event PObstr=0 endon
+ on counter#c1<1000 do event PObstr=1 endon
+ on event#PObstr do publish stat/GarageDoor/OBSTR %value% endon
+ on event#PState do publish stat/GarageDoor/STATE %value% endon
+ on rules#timer=1 do event PState=STOP endon
+```
+
+//Turn on Rules  
+`Backlog Rule1 1; Rule2 1; Rule3 1`
+
+[Back To Top](#top)
+
+------------------------------------------------------------------------------
+
+#### Remote Control Button Multi-press
+For example, a remote control with one button to change speed. This rules simulates pressing the button three times to set the receiving device to the third speed setting. 
+
+//Specify the rule set  
+//The `<trigger>` can be a a condition or an event sent from another device or home automation hub.  
+//`<topic>` corresponds to the device transmitting the code (e.g., [YTF IR Bridge](YTF-IR-Bridge)). This could also be modified to send an RF code from a [Sonoff RF Bridge](Sonoff-RF-Bridge-433).  
+// The `Delay` may not be necessary in your environment or may need to be adjusted according to your device characteristics. 
+```
+Rule 1
+ON Event#tora DO Backlog Publish cmnd/<topic>/IRSend {"Protocol":"NEC","Bits":32,"Data":"0x00FF30CF"}; Delay 10 ENDON
+ON <trigger> DO Backlog Event tora; Event tora; Event tora ENDON
+```
+
+//Enable the Rule set  
+```
+Rule1 1
 ```
 
 [Back To Top](#top)

@@ -1,11 +1,11 @@
 ### How to setup and configure Arduino IDE for Tasmota compilation and upload.
 
 
-If you did not used Arduino IDE until now, use Platformio or VSC for building Tasmota fimware.
-For these IDEs Setup is much easier and Tasmota project is already configured for.
+If you did not use Arduino IDE until now, use Platformio or VSC to build Tasmota fimware.
+For these IDEs, setup is much easier and Tasmota project is already configured for.
 
 ## Download Arduino IDE
-- Download Arduino IDE from https://www.arduino.cc/en/Main/Software
+- Download Arduino IDE from https://www.arduino.cc/en/main/software
 
 I prefer a *dedicated standalone version* of the IDE allowing easy ESP8266 file manipulation and library management. This can be achieved by downloading the Arduino IDE ZIP file for non admin install.
 
@@ -23,22 +23,22 @@ IMPORTANT: For Windows users, before executing *arduino.exe* add an empty folder
 - Download the latest Tasmota release Source code from https://github.com/arendst/Sonoff-Tasmota/releases and unzip to another known folder. 
 
 ### Copy files
-#### ESP8266 Board version 2.3.0
+#### ESP8266 Board version 2.3.0 (2.3.x)
 - If not available copy from the Tasmota release Source code folder *arduino\version 2.3.0\tools\sdk\ld* file *eagle.flash.1m0.ld* to Arduino IDE folder *portable\packages\esp8266\hardware\esp8266\2.3.0\tools\sdk\ld*.
 - Replace in Arduino IDE folder *portable\packages\esp8266\hardware\esp8266\2.3.0* file *boards.txt* with the Tasmota Source code file *arduino\version 2.3.0\boards.txt*.
 
-#### ESP8266 Board version 2.4.2
+#### ESP8266 Board version 2.4.2 (2.4.x)
 Remove default compile options for floating point ``printf`` and ``scanf`` which are not being used by Tasmota and save 15k code space.
 - Replace in Arduino IDE folder *portable\packages\esp8266\hardware\esp8266\2.4.2* file *platform.txt* with the Tasmota Source code file *arduino\version 2.4.2\platform.txt*.
 
-#### ESP8266 Board version 2.5.2
+#### ESP8266 Board version 2.5.2 (2.5.x)
 Remove default compile options for floating point ``printf`` and ``scanf`` which are not being used by Tasmota and save 15k code space. 
 - Use Setting Disable Exceptions in Arduino IDE / ``Tools``
 - Replace in Arduino IDE folder *portable\packages\esp8266\hardware\esp8266\2.5.2* file *platform.txt* with the Tasmota Source code file *arduino\version 2.5.1\platform.txt*. 
 
 #### For all versions
 - Copy all files from the Tasmota release Source code folder *lib* into your *sketchbook\libraries* folder.
-- About the issue of missing header files and/or libraries while compiling that users had, it is possible that the library folder is in the wrong place. That issue can be happen if you installed your Arduino IDE in a virtual environment. This came up after some tests (6) of an installation in `VM-Ware Workstation 14 Pro - 14.1.1 build-7528167` with not all current updates from VM-Ware. The library folder was placed in **/portable/libraries** and not in **/portable/sketchbook/libraries**. We can't say why that happens but there is the possibilty. So please check it when you get compile errors with missing header files and/or libaries. After updating VM-Ware and a new installation of Arduino IDE 1.8.8 the issue was gone. The installation of Arduino IDE 1.8.8 on windows 7 pro were 100% ok without any issue.
+- About the issue of missing header files and/or libraries while compiling that users had, it is possible that the library folder is in the wrong place. That issue can be happen if you installed your Arduino IDE in a virtual environment. This came up after some tests (6) of an installation in `VM-Ware Workstation 14 Pro - 14.1.1 build-7528167` with not all current updates from VM-Ware. The library folder was placed in **/portable/libraries** and not in **/portable/sketchbook/libraries**. We can't say why that happens but there is the possibilty. So please check it when you get compile errors with missing header files and/or libaries. After updating VM-Ware and a new installation of Arduino IDE 1.8.8 the issue was gone. The installation of Arduino IDE 1.8.8 on windows 7 pro were 100% ok without any issue. Right now the newer version of Arduino IDE is avaiable. Version 1.8.9
 - Copy the Tasmota release Source code folder *sonoff* to your *sketchbook*.
 - Note: your *sketchbook* location can be found in the Arduino IDE preferences, default on the Mac is ``~/Documents/Arduino``.
 
@@ -46,15 +46,15 @@ Remove default compile options for floating point ``printf`` and ``scanf`` which
 
 - Select ``Tools`` and verify the following settings for **All Tasmota devices**.
 
-#### ESP8266 Board version 2.3.0:
+#### ESP8266 Board version 2.3.0 (2.3.x):
 
 <img src="https://github.com/arendst/arendst.github.io/blob/master/media/arduinoide230b.png" width="300" />
 
-#### ESP8266 Board version 2.4.2:
+#### ESP8266 Board version 2.4.2 (2.4.x):
 
 <img src="https://github.com/arendst/arendst.github.io/blob/master/media/arduinoide242b.png" width="300" />
 
-#### ESP8266 Board version 2.5.2:
+#### ESP8266 Board version 2.5.2 (2.5.x):
 
 <img src="https://github.com/arendst/arendst.github.io/blob/master/media/arduinoide250b.png" width="300" />
 

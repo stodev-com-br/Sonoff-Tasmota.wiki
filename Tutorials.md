@@ -22,6 +22,8 @@
 * [BRUH Automation - Home Automation Tutorials](https://www.youtube.com/channel/UCLecVrux63S6aYiErxdiy4w/videos)
 * [Burns Home Automation - Home Automation Tutorials](https://www.youtube.com/channel/UCSKQutOXuNLvFetrKuwudpg/videos)
 * [Step to Step Tutorials - Hobbytronics Tutorials](https://hobbytronics.pk/blog/)
+* [Yuval Mejahez - Tasmota Flash tutorials Channel](https://www.youtube.com/channel/UC8eIbt7dehdys0n_n22zKvA)
+
 
 ### Advanced Guides
 * [Expand Sonoff Basic to 4MB Flash](https://github.com/arendst/Sonoff-Tasmota/wiki/How-to-Expand-Sonoff-Basic-to-4MB-Flash)
@@ -31,4 +33,5 @@
 * DE - [ESP8266 flashen von A - Z](https://www.youtube.com/watch?v=Xfb8Y1R-y1U)
 * FR - [Ajouter un bouton physique au Sonoff basic](https://www.domo-blog.fr/ajouter-un-bouton-physique-au-sonoff-basic/)
 * IT - [Installazione firmware Tasmota su Sonoff Basic](https://www.youtube.com/watch?v=kFkPk2TDNg8)
+* IL - [Hebrew - Install Tasmota firmware on all Sonoff devices](https://www.youtube.com/channel/UC8eIbt7dehdys0n_n22zKvA)
 

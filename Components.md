@@ -177,3 +177,6 @@ Read more about adding specific [sensors](supported-sensors) or adding component
 |	157	|	LedLink	        |	Device Status LED	|
 |	158	|	LedLinki	|	Device Status LED, inverted	|
 |	159	|	ALux IrSel	|	For AriLux devices - switches between IR/RF mode	|
+|	160	|	Buzzer	|	Sonoff iFan03 Buzzer	|
+|	161	|	Buzzeri	|	Sonoff iFan03 Buzzer inverted	|
+|	162	|	OLED Reset	|	OLED Display Reset	|

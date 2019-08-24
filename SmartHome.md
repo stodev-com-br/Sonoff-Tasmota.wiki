@@ -15,4 +15,5 @@ More Infos can be found here: [#1474](https://github.com/arendst/Sonoff-Tasmota/
 ### Generic Module Config
 ![config](https://user-images.githubusercontent.com/35812991/38817336-b0556b9a-4187-11e8-82bb-cce841a358a2.PNG)  
 
-
+### ESP Module ###
+The module being used in this device is the [esp8266-s3](https://fccid.io/2AKBPESP8266-S3)

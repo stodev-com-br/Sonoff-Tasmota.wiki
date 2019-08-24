@@ -1,4 +1,5 @@
 Sonoff S20 comes in 4 different plug type variations. Flashing process will be the same for each type.
+
 ## Serial Connection
 
 Please see the [Hardware Preparation](https://github.com/arendst/Sonoff-Tasmota/wiki/Hardware-Preparation) page for general instructions.
@@ -63,3 +64,6 @@ default.sitemap:
 
 ```
 
+## Configuration
+
+Once set up and connected, you can set the module type to `Sonoff S2X (8)` in `Configure module`.

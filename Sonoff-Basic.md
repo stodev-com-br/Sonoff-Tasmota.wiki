@@ -20,7 +20,17 @@ If your switch is powering up but is showing a solid-blink-reset pattern see [th
 * GPIO03 - RX PIN
 * GPIO01 - TX PIN
 
-### Sonoff Basic R2
+## Sonoff Basic R3
+This is the board layout for the third design iteration of the Sonoff Basic.
+![](https://user-images.githubusercontent.com/34340210/60516116-13615f80-9cab-11e9-914b-d9509d6bbe20.jpg)
+
+The Sonoff Basic R3 uses the ESP8255 chip. With this version, the mains power reverts to solder rails directly on the PCB. It also moves the Wi-Fi module to a separate PCB mounted on the main PCB. It makes access to the underside of the serial interface contacts quite difficult.
+
+This version of the device supports the new [Itead DIY architecture](https://www.youtube.com/watch?v=fRS-ukCgD_I) which [allows OTA firmware upload](Sonoff-DIY). The device was reviewed by DigiblurDIY in [this video](https://www.youtube.com/watch?v=A-WcIz47Lco).
+
+The serial interface pins are broken out on the PCB making flashing using a serial adapter as well. Since the underside of the contacts is not easily reachable, use a solderless solution (i.e., friction) to maintain contact with the pins to flash the device.
+
+## Sonoff Basic R2
 Around November 2018, Itead changed the layout of the Sonoff Basic ([issue #4515](https://github.com/arendst/Sonoff-Tasmota/issues/4515)). The new board is labeled as **Sonoff RF R2 POWER V1.0**. It is easily discerned from previous revisions since it uses wires instead of thick solder traces for mains power.
 
 The new version of the Sonoff Basic smart switch uses an ESP8285 SoC with the 1MB flash integrated into the same SoC chip.
@@ -41,7 +51,7 @@ You can remove the thick wires from the PCB to use the screw connection on the o
 ![](https://user-images.githubusercontent.com/47423730/52523999-1c1fad80-2c98-11e9-9b86-f50d82ff18cc.jpg)
 
 ## Sonoff Basic R1
-This is the board layout for first board version of Sonoff Basic.
+This is the board layout for the first board version of the Sonoff Basic.
 
 ![gpios](https://cdn.instructables.com/F8Q/0U89/J1WEQK7J/F8Q0U89J1WEQK7J.MEDIUM.jpg)
 

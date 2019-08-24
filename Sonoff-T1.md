@@ -33,23 +33,20 @@ OR
 
 Try option 1 **OR** option 2. This will cause the unit to reboot into flash mode. This is confirmed on a serial console (74880 baud) by the boot mode displaying (1,x) indicating that we are booted to the bootloader and not the flash.  You can also confirm booted to flash without a serial console, the main led should be off and the backlight LEDs lit dimly.
 There is no longer a need to solder anything to GPIO0 or to ground it while powering up for Ver1.0; this step is replaced by the above button sequence. However, GPIO0 to GND is the only way for Ver1.1 boards.
-### Touch Board VER:1.1
+
+### Touch Board Ver:1.1
 ![](https://github.com/arendst/arendst.github.io/blob/master/media/SONOFF-T1-R2-UK-GPIO-PIN-OUTS.png?raw=true)
 Notes:
-1. There is not enough room with this reversion to fit a header pins on the programming port and still close the case.
-2. GPIO0 is connected to the Helper chip on this version. Therefore, the only way to get Ver1.1 of the board into flash mode is to solder a lead onto the resistor R19 from pin 15 on the ESP chip (i.e., GPIO0) and connect this lead to GND on power up; the device will set all the touch pads to dim and the WiFi LED D3 will NOT be on at all.
-3. Log on the J3 header is GPIO2
+1. There is not enough room with this version to solder header pins to the programming port and still close the case. One possibility is to slightly bend the pins of a 4-way header and push it into the holes, removing it after programming.
+2. GPIO0 is connected to the helper chip on this version, so the only way to get Ver1.1 of the board into flash mode is to solder a lead onto the resistor R19 from pin 15 on the ESP chip (GPIO0) and connect this lead to GND on power up; the device will set all the touch pads to dim and the WiFi LED D3 will NOT be on at all.
+3. The connection marked 'LOG' on the J3 header is GPIO2.
 
-**WARNING!!** Do not attempt to power the device from your serial-to-USB adapter when connected to the relay board. This draws too much power and will cause the ESP to reboot frequently and will reset all the configured settings.
+**WARNING!!** Do not attempt to power the device from your serial-to-USB adapter when connected to the relay board. This draws too much power and will cause the ESP to reboot frequently and reset all the configured settings.
 
 ## Sonoff T1 EU
-For most devices, the [UK version flashing guide](https://blakadder.github.io/templates/sonoff_T1_1_uk.html) may work. However, for **2 Channel board version 1.0**, you need to solder (or otherwise permanently connect) GPIO0 (R19) to GND before powering the board and only disconnect them once the flashing is complete.
+For most devices, the [UK version flashing guide](https://blakadder.github.io/templates/sonoff_T1_1_uk.html) may work.
 
-![Sonoff T1 R2 EU board V1.0](https://i.imgur.com/bI9f5sa.jpg)
-
-After having connected GPIO0 and GND, power the board - it will boot directly to flashing mode. Flash your firmware and disconnect the board.
-
-### Sonoff T1 EU 1 Button (2018-06-04)
+### Sonoff T1 EU 1CH (2018-06-04)
 ![Sonoff T1 EU 1 gang  June version Image](https://i.imgur.com/lE9sSCg.jpg)
 All the flashing pins are in the front top right corner (sorry about covering them with the wires). From top to bottom:
 - LOG (GPIO2 not used)
@@ -61,6 +58,20 @@ All the flashing pins are in the front top right corner (sorry about covering th
 To flash simply connect GND, TXD, RXD, and VCC as any regular ESP. Hold the touch button, press reset at once, then it boots into flash mode (no blinking WiFi LED, dimmed touch button). If this does not work, try shorting R19 to GND as shown in "Touch Board VER:1.1"
 * Stock baud rate: 74880
 * Relay pin: 0
+
+### Sonoff T1 EU 2CH (v1.0)
+
+For **2 Channel board version 1.0**, you need to solder (or otherwise permanently connect) GPIO0 (R19) to GND before powering the board and only disconnect them once the flashing is complete.
+
+![Sonoff T1 R2 EU board V1.0](https://i.imgur.com/bI9f5sa.jpg)
+
+After having connected GPIO0 and GND, power the board - it will boot directly to flashing mode. Flash your firmware and disconnect the board.
+
+### Sonoff T1 EU 3CH (2018-10-03)
+
+![Sonoff T1 3CH EU board V1.0](https://i.imgur.com/9dyEw1S.jpg)
+
+There are two pin headers (J1 and J3) and no reset button. J3 is used for flashing. GPIO0 is exposed on the back as test point (TP2/GPIO0). Connecting it to any ground such as the ground from J1 when powering up puts the ESP8255 into flash mode. Baud rate for flashing is 74880.
 
 ## Sonoff T1 US
 
@@ -84,7 +95,7 @@ UPDATE 2: Confirmed by another user that flashed with [SonOTA](https://github.co
 The jump-wire method to enter the flash mode:
 * Jump the wire as attached picture
 * While keeping the wire connected then plug the serial-to-USB adapter to the computer
-* Eait for 1 to 2 seconds then release the jump-wire
+* Wait for 1 to 2 seconds then release the jump-wire
 * You can start flashing the Sonoff T1 US 3C.
 ![](https://user-images.githubusercontent.com/36041520/50041600-25bad980-008a-11e9-840b-86e431c12968.jpg)
 

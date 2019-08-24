@@ -10,6 +10,7 @@
    - [Sonoff Basic Wiring](BME280-Temperature,-Humidity-and-Pressure-Sensor-and-Sonoff-Basic-with-Tasmota)
 - [**BME680**](Wemos-D1-Mini-and-BME680-Temperature,-Humidity,-Pressure-and-Gas-Sensor) Temperature, Humidity, Pressure and Gas Sensor
 - [**Broadcom Avago APDS-9960**](APDS-9960)  Ambient Light, RGB Color and Proximity Sensor with Gesture Detection
+- [**CHIRP**](CHIRP-soil-moisture-sensor) soil moisture sensor
 - [**DHT11**](Wemos-D1-Mini-and-DHT11-Shield-Humidity-&-Temperature) Humidity & Temperature Sensor
   - [Sonoff Basic wiring](DHT11-Wiring---Sonoff-Basic)
 - [**DHT22 (DHT21, AM2301, AM2302, AM2321)**](Wemos-D1-Mini-and-DHT22-(DHT21,-AM2301,-AM2302,-AM2321)-Shield-Humidity-&-Temperature) Humidity & Temperature Sensor<img src="https://user-images.githubusercontent.com/5904370/53279561-cfb18480-3711-11e9-9889-76ab1d6eafcb.png" width="250" align="right" />
@@ -24,6 +25,7 @@
 - [**Microchip MCP23008 / MCP23017**](MCP23008-MCP23017)  I<sup>2</sup>C I/O Expander
 - [**MPR121**](MPR121) I<sup>2</sup>C Proximity Capacitive Touch Sensor Controller
 - [**Nova Fitness SDS011**](Wemos-D1-Mini-and-Nova-Fitness-SDS011-Laser-Dust-Sensor) Laser Dust Sensor
+- [**PAJ7620**](PAJ7620) Gesture & Proximity Detection Sensor
 - [**PCA9685**](PCA9685) 16-channel, 12-bit PWM I<sup>2</sup>C-bus LED controller
 - [**PN532**](PN532) NFC/RFID controller
 - [**PZEM004T**](PZEM004T-Energy-Monitoring-Custom-Devices) Energy Monitor<img src="https://user-images.githubusercontent.com/5904370/53279642-7433c680-3712-11e9-9aa2-7fd1adce3def.png" width="250" align="right" />
@@ -49,3 +51,6 @@
 - [GPIO Locations](GPIO-Locations)
 - [Usable Pins](Expanding-Sonoffs#usable-pins)
 - [Sensor API Documentation](Sensor-API)
+
+## Other Sensors
+- [P1-Energy-Meter](https://github.com/arendst/Sonoff-Tasmota/wiki/Wemos-D1-Mini-and-P1-Energy-Meter)

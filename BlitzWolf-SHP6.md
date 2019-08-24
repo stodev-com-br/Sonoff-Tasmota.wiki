@@ -3,8 +3,6 @@
 * Product page: [BlitzWolf® BW-SHP6 - 2300W EU WIFI Smart Socket](https://www.blitzwolf.com/2300W-EU-WIFI-Smart-Socket-p-300.html)
 same device is sold under name [Gosund SP111](https://www.gosund.store/) 
 
-## Attention: Please use development firmware >=6.4.1.7 
-
 Device needs exact calibration with a load >=60 Watt to gain good results!
 For further infos see [Issue #4727](https://github.com/arendst/Sonoff-Tasmota/issues/4727)
 
@@ -35,6 +33,11 @@ Carefully remove PCB from casing for easier soldering.
 Solder cables to the ESP Pins.
 
 [[https://raw.githubusercontent.com/wiki/RTurala/Sonoff-Tasmota/images/BlitzWolf-SHP6/BW-SHP6-04.jpg|Solder points]]
+
+If you do not want to solder you can try using crocodile clips and manually push a jumper cable first to IO2 (enter flash mode while booting, e.g. connect IO2 to ground) and then during flashing push a jumper to TX.
+
+![Crocodile clips](https://nc.jahnen.me/apps/files_sharing/publicpreview/ES2nWDNsgc9MgJY?x=1920&y=685&a=true&file=blitzwolf_shp6_crocodile_clips.jpg)
+
 
 ### Step 6
 Connect serial adapter and make a shortwire between Pin IO0 and GND during startup (for entering flashmode).
