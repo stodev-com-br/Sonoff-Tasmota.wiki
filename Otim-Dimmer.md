@@ -1,28 +1,4 @@
-There are several Tuya Dimmer variants by various manufacturers. These dimmers are usually 1 gang switches that dim mains voltage for various lighting types: incandescent, CFL, and LED.  Consult the specific device for the type of bulbs and capacity it supports as well as the bulbs themselves to verify they support dimming.
-
-`Tuya Dimmer (54)` as a BASE module was introduced in 6.2.1.16.
-
-#### Configuration
-These dimmers typically use hardware serial either on GPIO01 and GPIO03, or GPIO13 and GPIO15. Different devices/models vary in which GPIO pair is used. You may need to modify the GPIO assignments to match your specific device hardware.
-
-GPIO | Component
--|-
-01 | Tuya Rx (108)
-03 | Tuya Tx (107)
-&nbsp;|&nbsp;
-13 | Tuya Rx (108)
-15 | Tuya Tx (107)
-
-- Template: {"NAME":"Tuya Dimmer","GPIO":[255,255,255,255,255,255,0,0,255,108,255,107,255],"FLAG":0,"BASE":54}
-- [Module](https://user-images.githubusercontent.com/34905120/47967431-4a537880-e02b-11e8-955b-ee9843bd222d.jpg)
-<BR>
-
-[`SetOption34`](Commands#setoption34) - Set the Tuya Dimmer device ID
-[`SetOption66`](Commands#setoption66) - Set the Tuya Dimmer device ID range
-
-_If power on/off works, but dimming doesn't, you probably haven't set the correct ID_
-
-#### Flashing
+This Device is based on a Tuya Wi-Fi Module. Refer to ["MCU Based Tuya Dimmers and Switches"](MCU-Based-Tuya-Dimmers-and-Switches) for details.  
 
 ![](https://github.com/digiblur/TuyaDimmer-Tasmota/raw/master/IMG_0788.JPG)
 ![](https://github.com/digiblur/TuyaDimmer-Tasmota/raw/master/IMG_1946.JPG)
@@ -36,7 +12,7 @@ These devices use a Tuya TYWE3S Wi-Fi PCB module.  Once the switch is carefully 
 ![tywe3s_3](https://user-images.githubusercontent.com/3240875/43324698-669affd6-917a-11e8-8e06-c800741bfb68.png)
 ![chip_wires](https://user-images.githubusercontent.com/3240875/43324672-578ffcbc-917a-11e8-800c-f1d008ca3cf4.JPG)
 
-Attach the GPIO0 wire to ground during initial boot to flash. You may need to also connect RST to GND during initial boot to get it into programming mode as described [here](https://forum.iobroker.net/topic/9886/tuya-jinvoo-unterputz-wandschalter/17). A 3-pin header bridged together works great with GPIO0, GND and the GND from the USB flasher attached. (TX pin to RX pin and RX pin to TX pin on USB flash adapter). Verify that you are using 3.3volts to flash, **NOT 5V!**
+Attach the GPIO0 wire to ground during initial boot to flash. You may need to also connect MCU RST to GND during initial boot to get it into programming mode as described [here](https://forum.iobroker.net/topic/9886/tuya-jinvoo-unterputz-wandschalter/17). A 3-pin header bridged together works great with GPIO0, GND and the GND from the USB flasher attached. (TX pin to RX pin and RX pin to TX pin on USB flash adapter). Verify that you are using 3.3volts to flash, **NOT 5V!**
 
 Product Links:
 
@@ -65,17 +41,11 @@ The CE dimmer uses standard Tuya GPIO
 
 The procedure is similar to above, additionally NRST must be connected to GND during flashing.
 
-#### Additional configuration
-[`SetOption34 2`](Commands#setoption34) Set the Dimmer ID. This is needed in order to set the dim-level.  
-[`SetOption41 3`](Commands#setoption41) Set the number of relays for the Tuya Dimmer. Check [here](../issues/5545#issuecomment-493599301)  
-[`SetOption66`](Commands#setoption66) Set the Tuya dimmer range range  
-[`SetOption69`](Commands#setoption69) Tuya Dimmer 10% lower limit override
-
 #### Optional configuration (recommended)
 
 [`LedState 0`](Commands#ledstate) Only use the green LED for Wi-Fi/MQTT connectivity status.  
 
-Product Links:
+### Product Links:
 
 - [AIGLEN](https://www.aliexpress.com/item/WiFi-LED-Dimmer-Switch-220V-110V-Dimming-Panel-Switch-Connected-To-Alexa-Google-Home-Voice-Control/32859257784.html)
 - [ALLOMN](https://www.amazon.de/Lichtschalter-Fernbedienung-Timing-Funktion-%C3%9Cberlastschutz-Neutralleitung/dp/B07BKY1N9S)

@@ -35,7 +35,7 @@
 
 ### Wall Switches/Dimmers
 - [KS-602 based switches like GresaTek, Jesiya, NewRice, Lyasi etc](https://ucexperiment.wordpress.com/2017/11/14/reprogramming-a-lyasi-wifi-wall-switch-with-esp8285/) 
-- [Smart Light Switch - SS118-01K1 (Tuya TYWE3S)](Smart-Light-Switch----SS118-01K1----TYWE3S)
+- [Smart Light Switch - SS118-01K1](Smart-Light-Switch--SS118-01K1)
 - [KMC 70008 Light Switch](KMC-70008-light-switch)
 - [KS-602S Smart Wifi Light Switch](KS-602S-Switch)
 - [Xenon SM-SW102-2 two-relay light switch](Xenon-SM-SW102-2-two-relay-light-switch)

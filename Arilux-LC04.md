@@ -52,6 +52,3 @@ on IrReceived#Data=0x00FFA857 do color2 #FFFFFF endon
 and then activate the rules
 
 `Backlog rule1 1; rule2 1; rule3 1`
-
-
-![](http://i65.tinypic.com/28i6ikk.png)

@@ -31,22 +31,24 @@ See [RF Commands](https://github.com/arendst/Sonoff-Tasmota/wiki/Commands#sonoff
 **IMPORTANT:** In the Module configuration GPIO4 and GPIO5 must be left as **`00 None`**
 
 ## RF Firmware Upgrade
-**Attention ⚠️️⚠️️⚠️️ There are 2 versions of the `Sonoff RF Bridge 433`: the `R1` and the `R2 V1.0`. Wiring for `R2 V1.0` RF firmware flashing shown on the right.
+**Attention ⚠️️⚠️️⚠️️ There are 2 versions of the `Sonoff RF Bridge 433`: the `R1` and the `R2 V1.0`.  
 
-<img src="https://github.com/arendst/arendst.github.io/raw/master/media/sonoff_bridge_rffw_upgrade.png" width="300" align="right">
+**R1**  
+<img src="https://user-images.githubusercontent.com/34340210/64807789-f62af600-d563-11e9-81e0-a73c99577838.jpg" width="300">
+
+**R2 V1.0** RF firmware flashing:  
+<img src="https://github.com/arendst/arendst.github.io/raw/master/media/sonoff_bridge_rffw_upgrade.png" width="300">
 
 1. Make sure you have previously flashed a Tasmota binary built with `RF_FLASH`. Refer to the [builds table](Builds) for pre-compiled binaries which include this feature. Otherwise the "Magic byte is not 0xE9" error will occur.
 2. Set the module type to `Sonoff Bridge (25)`
 3. This step will be different depending on your `Sonoff RF Bridge 433` hardware version. You will have to connect two wires:
-   1. For `R1`: Connect `GPIO4 to C2Ck` and `GPIO5 to C2D`. This wiring will look DIFFERENT than the picture to the right.
-   2. For `R2`: Connect `GPIO4 to C2D` and `GPIO5 to C2Ck`. This wiring will look IDENTICAL to the picture on the right.
+   1. For `R1`: Connect `GPIO4 to C2Ck` and `GPIO5 to C2D`.
+   2. For `R2`: Connect `GPIO4 to C2D` and `GPIO5 to C2Ck`.  
+      (:warning: The text on the R2 PCB silkscreen is switched. Therefore this is the same wiring as on the R1)
 4. Switch the ON/OFF switch on the board to 'OFF' to switch off the RF.
 5. Power up the bridge via the 3.3V & GND pins. (See below if you need to power the device through the USB power port)
 6. Go to the Web UI **Firmware Upgrade** > **Upgrade by File Upload** (introduced in v6.0.0a)
-7. Select the .hex firmware file of your choosing. Use the latest hex file, otherwise you may get `error "Magic byte is not 0xE9"`
-    - From the Tasmota project under [tools/fw_efm8bb1](https://github.com/arendst/Sonoff-Tasmota/tree/master/tools/fw_efm8bb1) folder. 
-        
-    - Directly from the [Portisch project](https://github.com/Portisch/RF-Bridge-EFM8BB1) (* these hex files may not be the latest code base.)
+7. Download the entire contents of the [Tasmota GitHub project](https://github.com/arendst/Sonoff-Tasmota/tree/master/) project via the green `Clone or Download` button to ensure that the firmware hex files are downloaded properly. Navigate to the folder on your computer where you saved the GitHub download. The firmware files will located in the `./tools/fw_efm8bb1/` folder. Select the newest available hex file. Otherwise you may get `error "Magic byte is not 0xE9"`.
 8. Hit **Start Upgrade**. The flashing should complete within 60 seconds. Device will restart after upgrade completes.
 9. Disconnect wiring and put the ON/OFF switch on the board back to 'ON' to enable the RF again.
 
@@ -74,7 +76,7 @@ Instead, they must be sent as a command.
 
 Example using MQTT:
 ```
-cmnd/sonoffRFBridge/Backlog RfRaw AAB0210314016703F924180101011001100110010101100110011001010110010101100255; RfRaw 0]
+cmnd/sonoffRFBridge/Backlog RfRaw AAB0210314016703F924180101011001100110010101100110011001010110010101100255; RfRaw 0
 ```
 Refer to [issue #3973](https://github.com/arendst/Sonoff-Tasmota/issues/3973) for further information.
 

@@ -1,33 +1,26 @@
-Buttons and switches are primarily used to toggle (turn ON or OFF) device relays. 
+Buttons and switches are primarily used to toggle (turn ON or OFF) device relays. A typical device usually has at least one button (exception being bulbs and some lights) to control the relay(s). Additional buttons and switches can be [wired](Expanding-Sonoffs#connect-switch) to a free GPIO and configured in Module or Template settings.
 
-A standard device usually has at least one button (exception being bulbs and some lights) to control the relay(s). 
-
-Additional buttons and switches can be [wired](Expanding-Sonoffs#connect-switch) to a free GPIO and configured in Module or Template settings.
-
-> Tasmota does not publish the state of the switch in any way.
-It only sends commands directly to the corresponding relay or to an MQTT topic.
+> Other than relays, Tasmota does not publish the state of components (switches, buttons, sensors, etc.) in real-time. Only messages corresponding to relays are transmitted in real-time. The state of components is transmitted automatically each [TelePeriod](Commands#teleperiod) via the `SENSORS` message.
 
 ## Button vs. Switch
 A button (also called a push-button) is a momentary or non-latching switch which causes a temporary change in the state of an electrical circuit only while the switch is pressed. An automatic mechanism (i.e. a spring) returns the switch to its default position immediately afterwards, restoring the initial circuit condition.
 
-A switch (more precisely a latching switch), when activated by the user, remains in that state until activated again. 
+A switch (more precisely a latching or toggle switch), when activated by the user, remains in that state until activated again.  
+
 Learn more about buttons and switches in [this video](https://www.youtube.com/watch?v=jNvCQVrEpDQ).
 
-Both have a similar function but Tasmota distinguishes between a "Button" and a "Switch" in other ways. 
-# Button
-<img align=right src="https://user-images.githubusercontent.com/5904370/57244172-2273ba80-7038-11e9-89ce-49ef46cb36d6.png" width=100>
-Tasmota `Button` is normally the button supplied on the device. In most cases it is a momentary push-button (capacitive touch button in wall switches).
+Both have a similar function, but Tasmota distinguishes between a "Button" and a "Switch" in other ways. 
 
-By default a button toggles the corresponding relay. Every time the button gets pressed the relay changes `Power` state (ON or OFF).
+# Button
+<img align=right src="https://user-images.githubusercontent.com/5904370/57244172-2273ba80-7038-11e9-89ce-49ef46cb36d6.png" width=100> 
+
+For Tasmota, a `Button` is typically a momentary push-button (or a capacitive touch button in some light switches). By default a button toggles the corresponding relay. Every time the button gets pressed the relay changes its `Power` state (ON or OFF). Besides toggling  the `Power` state, a button is also used to activate [multi press button functions](Button-usage#multi-press-functions), to do long press (HOLD) actions, or send messages to different MQTT topics. See [Button-usage](Button-usage) for a detailed multi-press function list, `ButtonTopic` options, and changing default Button functionality.  
 
 A push-to-make button should use a `Button<x>` component while a push-to-break button should use `Button<x>i` (i.e., inverted).
 
-Besides toggling  the `Power` state, a button is also used to activate [multi press button functions](Button-usage#multi-press-functions).
-
-See [Button-usage](Button-usage) on a detailed multi press function list, ButtonTopic options and changing default Button functionality.
-   
 # Switch
 <img align=right src="https://user-images.githubusercontent.com/5904370/57244373-84ccbb00-7038-11e9-85a9-3af6531c9f6d.png" width=100>
+
 In Tasmota a `Switch` is any switch or push-button additionally connected to a free GPIO. Some possibilities include:
 
 - [mechanical toggle switch](https://en.wikipedia.org/wiki/Switch#Toggle_switch) - also called a rocker switch
@@ -36,81 +29,72 @@ In Tasmota a `Switch` is any switch or push-button additionally connected to a f
 - [PIR](https://en.wikipedia.org/wiki/Passive_infrared_sensor) - even though it's technically a  sensor it is configured as a switch in Tasmota
 - [mechanical push-button](https://en.wikipedia.org/wiki/Push-button) 
 
-By default a switch toggles the corresponding relay. Every time the switch gets pressed the relay changes its state (ON or OFF).
+By default a switch toggles the corresponding relay. Every time the switch gets flipped, the relay changes its state (ON or OFF). Apart from the default toggling of the relay, switches can be configured to send messages to different MQTT topics, or send commands to other Tasmota devices. 
 
-Apart from the default toggling of the relay, switches can be configured to do long press (HOLD) actions, send messages to different MQTT topics or commands to other Tasmota devices. 
-
-> Now to make everything a little confusing: 
->
->A built in push-button can be configured as a Switch and a toggle switch can be configured as a Button. We don't recommend to do so, but it is entirely possible! 
-
-## Switch and Button options
+>Now, to make everything a little confusing: A push-button can be configured as a `Switch` and a toggle switch can be configured as a `Button`. Configuring a toggle switch as a `Button` is not recommended!  
 
 ## [SwitchMode](Commands#switchmode)
 > For visual learners: [Tasmota Switchmode Explained](https://www.youtube.com/watch?v=kiXAGkyqFeU) - video by Dr Zzs
 
-To change the mode of a switch or button use the [`SwitchMode`](Commands#switchmode) command. If there is more than one, use `SwitchMode<x>` where `<x>` is the number of your switch or button from GPIO configuration.
+To change the behavior of a physical input peripheral configured as a Tasmota `Switch<x>` component, whether a toggle switch or a [momentary switch](https://en.wikipedia.org/wiki/Switch#Biased_switches) (i.e., a push-button), use the `SwitchMode` command. If there is more than one `Switch<x>` component, use `SwitchMode<x>` where `<x>` is the number of your switch from the Tasmota GPIO configuration.
 
-**`SwitchMode 0`**
+SwitchMode, as the name implies, applies _**ONLY**_ to GPIO configured in Tasmota as a `Switch<x>` [component](Components) (9-16 & 82-89). SwitchMode has _**NO**_ impact on the behavior of GPIO configured as `Button<x>` [components](Components) (17-20, 90-93, & 112-129). SwitchMode sets the desired behavior of a `Switch<x>` component based on whether it's a switch or a push-button (i.e., a momentary switch) that is physically connected to the GPIO.
 
-```Default Tasmota switch mode (toggle)```
+**`SwitchMode 0`** (_Tasmota default_)
 
-Sends toggle command on switching the switch (closing or opening the circuit). 
+```Set switch to toggle mode```
+
+Tasmota sends `TOGGLE` command each time the state of the circuit changes (closing or opening). 
 
 **`SwitchMode 1`**
 
 ```Set switch to follow mode (0 = OFF, 1 = ON)```
 
-While pressing the switch (closing the circuit) the button will send `ON` and when released (open circuit) send `OFF` .
+At the time when the circuit is closed, Tasmota will send `ON` and opening the circuit sends `OFF`.  
 
-> You want to use `SwitchMode 1` when connecting a [toggle switch](https://en.wikipedia.org/wiki/Switch#Toggle_switch) to your  device (e.g. a classic light switch). This way the "software switch" will mirror the state of the "hardware switch".
-If the real switch is in the "ON" position, the state in Tasmota  is `ON` as well.
+> You want to use `SwitchMode 1` when connecting a [toggle switch](https://en.wikipedia.org/wiki/Switch#Toggle_switch) (e.g. a classic light switch) to your  device. This way the "software switch" will mirror the state of the "hardware switch". If the real switch is in the "ON" position, the state in Tasmota  is `ON` as well.
 
 **`SwitchMode 2`**
 
 ```Set switch to inverted follow mode (0 = ON, 1 = OFF)```
 
-While pressing the switch (closing the circuit) the button will send `OFF` and when released (open circuit) send `ON` .
+At the time when the circuit is closed, Tasmota will send `OFF` and opening the circuit sends `ON`.  
+
+>When connecting a momentary switch (i.e., a push-button) you will want to use `SwitchMode 3..7`.  
 
 **`SwitchMode 3`**
 
-```Set switch to push-button mode (Default 1 = ON, 0 = toggle)```
+```Set push-button mode (0 = TOGGLE, 1 = ON (_default_))```
 
-The switch will send a toggle command when the switch is released (opening the circuit). When pressing the switch (closing the circuit) nothing will happen. Default switch state is ON and when pressed its OFF. (This trigger is known as [falling-edge](https://en.wikipedia.org/wiki/Signal_edge))
+Tasmota will send a `TOGGLE` command when the button is released (opening the circuit). When pressing the button (closing the circuit) nothing will happen. Default state is ON and when pressed it's OFF. (This trigger is known as [falling-edge](https://en.wikipedia.org/wiki/Signal_edge))
 
 **`SwitchMode 4`**
 
-```Set switch to inverted push-button mode (Default 0 = OFF, 1 = toggle)```
+```Set inverted push-button mode (0 = OFF (_default_), 1 = TOGGLE)```
 
-The switch will send a toggle command when pressing switch (closing the circuit). When the switch is released (opening the circuit) nothing will happen. Default switch state is OFF and when pressed its ON. (This trigger is known as [rising-edge](https://en.wikipedia.org/wiki/Signal_edge))
-
->When connecting a [momentary switch](https://en.wikipedia.org/wiki/Switch#Biased_switches) (a push-button) you will want to use `SwitchMode 3` or `SwitchMode 4`.  
+Tasmota will send a `TOGGLE` command when the button is pressed (closing the circuit). When the button is released (opening the circuit) nothing will happen. Default state is OFF and when pressed it's ON. (This trigger is known as [rising-edge](https://en.wikipedia.org/wiki/Signal_edge))
 
 **`SwitchMode 5`**
 
-```Set switch to push-button with long press mode (Default 1 = ON, 0 = toggle, long press = HOLD )```
+```Set push-button with long press mode (0 = TOGGLE, 1 = ON (_default_), long press = HOLD)```
 
-The switch will send a toggle command when the switch is released (opening the circuit). When pressing the switch (closing the circuit) nothing will happen. Default switch state is ON and when pressed its OFF.
-
-When held for time set in `SetOption32` (default = 4s) sends HOLD message (Use Switch<x>#state=3 in rules).
+Tasmota will send a `TOGGLE` command when the button is released (opening the circuit). When pressing the button (closing the circuit) nothing will happen. Default state is ON and when pressed it's OFF. When held for the time set in `SetOption32` (_default = 4s_), Tasmota sends `HOLD` (use Switch<x>#state=3 in rules).
 
 **`SwitchMode 6`**
 
-```Set switch to inverted push-button with long press mode (Default 0 = OFF, 1 = toggle, long press = HOLD )```
+```Set inverted push-button with long press mode (Default 0 = OFF, 1 = toggle, long press = HOLD)```
 
-The switch will send a toggle command when pressed (closing the circuit). When the switch is released (opening the circuit) nothing will happen. Default switch state is OFF and when pressed its ON.
-
-When held for time set in `SetOption32` (default = 4s) sends HOLD message (Use Switch<x>#state=3 in rules).
+Tasmota will send a `TOGGLE` command when the button pressed (closing the circuit). When the button is released (opening the circuit) nothing will happen. Default state is OFF and when pressed it's ON. When held for the time set in `SetOption32` (_default = 4s_), Tasmota sends `HOLD` (use Switch<x>#state=3 in rules).
 
 >Long press or hold can be used in [conjunction with rules](Rule-cookbook#1-use-long-press-action-on-a-switch) to create additional features or to control another Tasmota device.
 
 **`SwitchMode 7`**
 
-```Set switch to toggle PUSHBUTTON (0 = toggle, 1 = toggle)```
+```Set toggle push-button mode```
 
-The switch will send a toggle command when pressed and another toggle command when released.
+Tasmota will send a `TOGGLE` command when pressed and another `TOGGLE` command when released.
 
->Not sure why you would use this one, but hey, its here when you need it.
+>For example, when the button is pressed, toggle the relay to ring the doorbell; when the button is released, ring the doorbell again.  
 
 ## [SwitchTopic](Commands#switchtopic)
 SwitchTopic and ButtonTopic are almost identical in use. You can use this guide interchangeably for both or read [ButtonTopic](Button-usage#ButtonTopic).

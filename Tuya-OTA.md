@@ -4,26 +4,13 @@ Tuya devices are sold under several brands - recognizable by that they are out o
 
 At this time, [Tuya-Convert](https://github.com/ct-Open-Source/tuya-convert) is the preferred method of flashing Tuya modules via OTA. It is considered the more robust and foolproof process that handles more scenarios and has a higher degree of successful completion.
 
-**Tuya-Convert by default installs sonoff-basic.bin which is very limited and doesn't support all features of Tasmota. It is recommended to change to sonoff.bin using [OTA update](Upgrade)**
+**Tuya-Convert by default installs `sonoff-basic.bin` in order to have a small enough binary yet provide enough capabilities to initially configure the device. However, this firmware variant is very limited and doesn't support all of Tasmota's features. After Tuya-Convert completes successfully, it is recommended to upgrade to `sonoff.bin` via [OTA update](Upgrade)**
 
-## Compatible devices lists:
-* [Tuya-Convert](https://github.com/ct-Open-Source/tuya-convert/wiki/Compatible-devices)
-* [TuyOTA](https://github.com/SynAckFin/TuyOTA/wiki)
+:warning: Please research your device before purchasing to see if other users have been able to flash the device successfully using these methods.
 
-Some brands using Tuya hardware are:
-
-| Brand      | Devices                      |
-|------------|------------------------------|
-|Gosund      | plug: SP111, SP1-4, WP3      |
-|BlitzWolf   | plug: SHP1, SHP2, SHP6, ...  |
-|Lohas       | LED: ZN050EU                 |
-|Grefic      | plug                         |
-|WAZA        | plug                         |
-|EFUN        | plug: SH338A                 |
-|KEXIN       | plug: YX-DE02-EU             |
-|UNEEDE      | WLAN-switch                  |
-
-(please check before purchasing for yourself)
+:warning: :warning: :warning:  
+Tuya has begun manufacturing some Wi-Fi modules using a Realtek RTL8710BN Wi-Fi MCU instead of an ESP82xx chip. **Tasmota cannot run on these Realtek chips**.  
+:warning: :warning: :warning: 
 
 * [Tuya-Convert](https://github.com/ct-Open-Source/tuya-convert) video walkthrough
 * [TuyOTA](https://github.com/SynAckFin/TuyOTA/wiki/Walkthrough) walkthrough

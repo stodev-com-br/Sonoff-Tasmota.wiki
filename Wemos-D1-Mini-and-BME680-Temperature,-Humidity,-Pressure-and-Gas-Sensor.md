@@ -40,3 +40,20 @@ In the Configuration -> Configure Module page, select the following:
 After reboot of the device the displays temperature, humidity, pressure and gas measured by the BME680.
 
 <img src="https://github.com/arendst/arendst.github.io/blob/master/media/wemos/wemos-bme680-main-marked.jpg" width=300>
+
+An example of the SENSOR json is:
+
+```json
+{
+    "Time": "2019-09-05T20:14:27",
+    "Epoch": 1567707267,
+    "BME680": {
+        "Temperature": 28.0,
+        "Humidity": 38.8,
+        "Pressure": 1022.5,
+        "Gas": 5.08
+    },
+    "PressureUnit": "hPa",
+    "TempUnit": "C"
+}
+```

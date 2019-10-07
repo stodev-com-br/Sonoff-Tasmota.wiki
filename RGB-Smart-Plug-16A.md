@@ -105,6 +105,9 @@ _One of my devices had a hardware issue - constantly losing WiFi, rebooted when 
 [[https://raw.githubusercontent.com/wiki/Astr0/Sonoff-Tasmota/images/lonsonho16a/esp.jpg|ESP8266EX]]
 [[https://raw.githubusercontent.com/wiki/Astr0/Sonoff-Tasmota/images/lonsonho16a/relay.jpg|Relay]]
 [[https://raw.githubusercontent.com/wiki/Astr0/Sonoff-Tasmota/images/lonsonho16a/relay2.jpg|Relay2]]
+I figured out the pinout for flashing the device:
+![Pinout](https://github.com/iroger/Sonoff-Tasmota/blob/master/relay.jpg?raw=true)
+
 * Before assembling it back remove as much solder as possible from input and output pole pads. The device fits together very tight, so everything should be perfectly in place. Don't forget to glue the case back.
 
 Few observations:

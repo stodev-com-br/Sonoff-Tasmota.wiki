@@ -1,7 +1,18 @@
-* Product Page: [https://www.blitzwolf.com/Wifi-Smart-Socket-EU-p-244.html](https://www.blitzwolf.com/Wifi-Smart-Socket-EU-p-244.html)
-or sold under this brand [gosund-sp1](https://www.gosund.store/)
+The BlitzWolf BW-SHP2, HomeCube SP1, and Teckin SP22 are basically the same device barring the branding.  
 
-## OTA install 
+:warning: :warning: :warning:  
+September 2019 - Recent versions of the Teckin SP22 have been redesigned with a Tuya [WR2](https://docs.tuya.com/docDetail?code=K8uhkbx75kg7y) Wi-Fi module based on the Realtek RTL8710BN. Since these are not ESP82xx based, Tasmota will not function on this newer version of the device.  
+:warning: :warning: :warning:
+
+Product Page:
+- [BlitzWolf BW-SHP2](https://www.blitzwolf.com/Wifi-Smart-Socket-EU-p-244.html)
+- [Gosund-SP1](https://www.gosund.store/)
+
+## OTA install
+:warning: :warning: :warning:  
+October 2019 - As far as the newer firmware versions and shipments are delivered, the devices possibly won't work with this method. Try it at your own discretion.  
+:warning: :warning: :warning:  
+
 Since SHP2 is one of those Tuya based devices this OTA Tasmota installation method works just fine:
 https://github.com/ct-Open-Source/tuya-convert
 
@@ -26,6 +37,11 @@ Solder cables to the ESP Pins
 ![ESP Pins](https://user-images.githubusercontent.com/25499089/43945384-3534d26a-9c82-11e8-8a46-95bb2a82ee65.png)
 ![soldered cables](https://user-images.githubusercontent.com/25499089/43945387-358d35c2-9c82-11e8-8031-27754090e50c.jpg)
 ### Step 3.
+:warning: :warning: :warning:  
+For version 2.3 and 2.4, see: https://github.com/arendst/Sonoff-Tasmota/wiki/Gosund-SP1
+![shortwire during startup](https://user-images.githubusercontent.com/644662/48127131-4326a780-e283-11e8-93ef-acc7b94650d2.png).  
+:warning: :warning: :warning:  
+
 Connect serial adapter and make a shortwire between Pin IO0 and GND during startup.
 (For entering flashmode)
 RX and TX must be crossed.

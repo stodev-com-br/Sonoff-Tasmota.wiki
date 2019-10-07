@@ -96,7 +96,7 @@ Corresponding command:
 
     IRSend<x> raw,0,8956,4560,590,615,1710,1001100 ... 0000101
 
-# Understanding IR endoding
+# Understanding IR encoding
 
 Below are several topics that may help you decoding and understanding what your IR remotes are sending (ex: HVAC) or convert from popular IR formats like PRONTO or Broadlink.
 
@@ -172,7 +172,7 @@ Example, from Foxtel Vol+:
 To convert from Pronto to IRSend by hand it requires extra work.
 
 1. Ignore first `0000`
-2. `0073` if the IR frequency, compute as "Frequency = 1000000/(N * .241246)". So for 0x73 (115), this gives 36KHz. First value for IRSend is `36`.
+2. `0073` is the IR frequency, compute as "Frequency = 1000000/(N * .241246)". So for 0x73 (115), this gives 36KHz. First value for IRSend is `36`.
 3. `0000` is the length of the One Time Burst. There is no one time burst
 4. `0012` - Decimal 18 is the length of the repeat burst. There are 18 bits (Burst pairs) in this code.
 Next pulses are measured in pulses of the IR clock, so it depends on the frequency. With 36KHz, each pulse is (1000/36) 27.7 microseconds

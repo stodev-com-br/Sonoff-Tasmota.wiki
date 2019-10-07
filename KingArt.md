@@ -40,7 +40,7 @@ _Sorry for the horrible pics.. will replace_
 * Some Application-Interesting Pin Allocations
 ![Some Pin Allocation](http://www.logicmetaworks.com/robin/GIT/sonoff-tasmota/images/img-pinalloc.jpeg)
 
-
+*Trace for the King Art Switch  with 2 (Touch-)Button is confirmed  - works well with this Parameters
 
 The Power-Relay board is reasonably simple as well.  
 This board, being a 1-gang switch, only has a single relay - but the PCB is set out for 3 (again, see images for trace and pin notes ).

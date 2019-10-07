@@ -25,16 +25,21 @@ Time to create your template.
 1. Change the template name (also defines the name for `Module 0`).
 2. Select a module to [**BASE** your template on](Templates#base). If you're not sure, `Module 18` is the best choice. In this example the device is based on Blitzwolf SHP (45) module.
 3. Configure the components assigned to the [**GPIOs**](Templates#gpio) to match your device. If you do not know what pins your device uses, employ the [new device configuration procedure](Configuration-Procedure-for-New-Devices) to determine the correct pin assignments.
+4. Any GPIO that have no component connected should be set to `None (0)`.  
+
+   > Component `User (255)` is used for GPIO that are to be configurable. In fact, with a Template, every GPIO is easily configurable. So, why ever use `255`? When a Template is declared and activated, it becomes known to the device as `Module 0`. Any GPIO assigned as `255` become GPIO that can be configured through the Module dialog.  
+   >
+   > Take, for example, a `Sonoff TH`. The design of the device exposes a jack that allows a user to plug in a sensor. The jack on the Sonoff TH is connected to GPIO4. Assigning GPIO4 as `255` allows a Template to be generic for this class of devices. Yet, when a user decides to connect a sensor using the jack, GPIO4 can be configured easily through the Module dialog to be set to the type of sensor connected to the device.
 
 ![GPIO configuration](https://i.postimg.cc/44r41GDJ/templat-step3.png)
 
 [Explanation of ADC0](#ADC0)
 
-4. Click on **Save**.
+5. Click on **Save**.
 
 ![](https://i.postimg.cc/nVvtCsy0/templat-step4.png)
 
-5. Select `Module 0` in **Configuration - Configure Module**. 
+6. Select `Module 0` in **Configuration - Configure Module**. 
 
 In the example dropdown menu you see the template name that is defined in step 1 (in this case `RGB Smart Plug`) always followed by `(0)`.
 
@@ -185,6 +190,19 @@ The GPIO functionality numbers are the same as shown by command ``GPIOs``. In ad
 |145|CSE7766 Tx|146|CSE7766 Rx|
 |147|ALux IrRcv|159|ALux IrSel|
 |148|Serial Tx|149|Serial Rx|
+|154|HRE CLOCK|155|HRE DATA|
+|156|ADE7953_IRQ|
+|160|Buzzer|161|Buzzeri|
+|162|OLED Reset|
+|163|SolaxX1 Tx|164|SolaxX1 Rx|
+|165|Zigbee Tx|166|Zigbee Rx|
+|167|RDM6300 Rx|
+|168|iBeacon Tx|169|iBeacon Rx|
+|170|A4988 DIR|171|A4988 STP|172|A4988 ENA|
+|173|A4988 MS1|174|A4988 MS2|175|A4988 MS3|
+|176|DDS238-2 Tx|177|DDS238-2 Rx|
+|178|DDSU666 Tx|179|DDSU666 Rx|
+|180|SM2135 CLK|181|SM2135 DAT|
 
 [Google Sheet](https://docs.google.com/spreadsheets/d/10aYCaR3P09omn_vryFGyyq7dS-XK54K2fGAcb4gruik/edit?usp=sharing) with the components sorted by number or alphabetically.
 

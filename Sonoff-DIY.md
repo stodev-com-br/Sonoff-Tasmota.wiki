@@ -28,7 +28,9 @@ As Sonoff DIY is enabled by connecting GPIO16 to GND it may well be possible tha
 - The utility should discover the device
 - Select the device and toggle it `ON` and `OFF` to verify you are connected to the right device
 - Select `Firmware flash` (`Brush machine` on newer versions of the tool)
-- Select a pre-compiled Tasmota binary (e.g., [`sonoff-basic.bin`](http://thehackbox.org/tasmota/020300/sonoff-basic.bin)) or your own self-compiled binary. It must be _smaller than 500k_. _**Do NOT use the sonoff-minimal pre-compiled binary**_ as it does not allow you to change any settings.
+- Select a Tasmota binary (e.g., [`sonoff-basic.bin`](http://thehackbox.org/tasmota/020300/sonoff-basic.bin)) or your own self-compiled binary. It must fit in the available free program space. You can use the 2.3.0 Core for this initial flash since it has the smallest program memory footprint. _**Do NOT use the sonoff-minimal pre-compiled binary**_ as it does not allow you to change any settings.
+  
+  > You may wish to [compile your own firmware](https://github.com/arendst/Sonoff-Tasmota/wiki/Compiling-Tasmota-on-Gitpod) with all the features you require and disabling the features you do not. This will usually result in a "full" binary that is under 500k. You can use the resulting firmware file instead of the pre-compiled `sonoff-basic.bin`.  
 - Select the device in the flash pop-up and then select OK
 - Tasmota will be uploaded and started
 
@@ -40,17 +42,20 @@ As Sonoff DIY is enabled by connecting GPIO16 to GND it may well be possible tha
 - Power off the device and remove DIY jumper as it is no longer needed and might interfere with future Tasmota features that use GPIO16
 
 ## Manual Flash
-This procedure is recommended for MacOS.  
+This procedure is recommended for MacOS, but also works for Linux.  
 ### Requirements
 - eWelink firmware updated to at least 3.1
-- OS with `curl` and `mDNS` discovery tool
-- `sonoffDiy` SSID on your local network
-- A pre-compiled Tasmota binary (e.g., [`sonoff-basic.bin`](http://thehackbox.org/tasmota/020300/sonoff-basic.bin)) or your own self-compiled binary. It must be _smaller than 500k_. _**Do NOT use the sonoff-minimal pre-compiled binary**_ as it does not allow you to change any settings.
-- SHA256 sum of firmware binary file
-  >$ shasum -a 256 sonoff-basic.bin  
-  **_1da0e89be4c01df033fa6da9d0c1db58c3deea354d7ad194f607d1f518db48f9_**
-- Local web server  
-  Upload the firmware file to a web server available on the same local network
+- OS with `curl` and a network services discovery tool (e.g., `mDNS` for MacOS or `avahi-browse` for Linux)
+- `sonoffDiy` SSID on your local network. Use a router/access point or configure your laptop/smartphone as a hotspot with the proper SSID and password.
+- A `<webServer>` available on the same local network. Very simple web servers like `SimpleHTTPServer` will not work. For Mac, the [OSX built-in web server](Mac-OSX-Local-Web-Server-for-Tasmota-Firmware-Binaries) is recommended.  
+- A Tasmota binary (e.g., [`sonoff-basic.bin`](http://thehackbox.org/tasmota/020300/sonoff-basic.bin)) or your own self-compiled binary. It must fit in the available free program space. You can use the 2.3.0 Core for this initial flash since it has the smallest program memory footprint. _**Do NOT use the sonoff-minimal pre-compiled binary**_ as it does not allow you to change any settings.
+  >You may wish to [compile your own firmware](https://github.com/arendst/Sonoff-Tasmota/wiki/Compiling-Tasmota-on-Gitpod) with all the features you require and disabling the features you do not. This will usually result in a "full" binary that is under 500k. You can use the resulting firmware file instead of the pre-compiled `sonoff-basic.bin`. This way you will not have to perform the secondary OTA firmware update. _**Nevertheless, it is still recommended that you perform a `Reset 5` immediately after the Sonoff DIY flash completes.**_  
+
+  Upload the firmware file to the `<webServer>` available on the same local network.  
+- SHA256 `<SHAsum>` of firmware binary file  
+  > `$ shasum -a 256 sonoff-basic.bin`  
+
+  **_`1da0e89be4c01df033fa6da9d0c1db58c3deea354d7ad194f607d1f518db48f9`_**
 
 ### Verify and/or update eWelink firmware version
 - Open the device and remove the jumper labeled OTA if present
@@ -63,37 +68,61 @@ This procedure is recommended for MacOS.
   - SSID: `sonoffDiy` (_**case sensitive!**_)
   - Password: `20170618sn`
 - Wait for the Sonoff device to connect
-- Obtain the device IP address (search on the router or perform an IP scan)
-- Using the `dns-sd` command, search for the mDNS details. In this example, the device ID is **_1000988699_**
-~~~~
-  $ dns-sd -B _ewelink._tcp  
+- Obtain the `<deviceIP>` address (search on the router or perform an IP scan)
+- Discover the Zeroconf details.  
+  In this example, the `<deviceID>` is **_1000988699_**  
+
+  _MacOS_  
+  > `$ dns-sd -B _ewelink._tcp`  
+  ```
   Browsing for _ewelink._tcp  
   DATE: ---Mon 12 Aug 2019---  
   20:19:31.956  ...STARTING...  
   Timestamp     A/R    Flags  if Domain               Service Type         Instance Name  
   20:19:31.957  Add        2   5 local.               _ewelink._tcp.       eWeLink_1000988699  
-~~~~
+  ```
+
+  _Linux_  
+  > `$ avahi-browse -t _ewelink._tcp --resolve`  
+  ```
+  + wlp3s0 IPv4 eWeLink_1000988699 _ewelink._tcp local
+  = wlp3s0 IPv4 eWeLink_1000988699 _ewelink._tcp local hostname = [eWeLink_1000988699.local] address = [192.168.1.109] port = [8081] txt = ["data1={"switch":"off","startup":"off","pulse":"off","pulseWidth":500,"rssi":-47}" "seq=1" "apivers=1" "type=diy_plug" "id=1000988699" "txtvers=1"]
+  ```
 
 ### Flash the firmware and confirm
-- Test with /zeroconf/info POST:  
-  >$ curl http://_\<deviceIP>_:8081/zeroconf/info -XPOST --data '{"deviceid":"1000988699","data":{} }'  
-  >
-  >_**{"seq":2,"error":0,"data":"{\"switch\":\"off\",\"startup\":\"off\",\"pulse\":\"off\",\"pulseWidth\":500,\"ssid\":\"sonoffDiy\",\"otaUnlock\":false}"}**_
-- Unlock OTA updates at /zeroconf/ota_unlock
-  >$ curl http://_\<deviceIP>_:8081/zeroconf/ota_unlock -XPOST --data '{"deviceid":"1000988699","data":{} }'  
-  >
-  >_**{"seq":2,"error":0}**_
-- Flash firmware at /zeroconf/ota_flash
-  >$ curl http://_\<deviceIP>_:8081/zeroconf/ota_flash -XPOST --data '{"deviceid":"1000988699","data":{"downloadUrl": "http://_\<webServer>_/sonoff-basic.bin", "sha256sum": "1da0e89be4c01df033fa6da9d0c1db58c3deea354d7ad194f607d1f518db48f9"} }'  
-  >
-  >_**{"seq":2,"error":0}**_
+- Test with `/zeroconf/info` POST  
+  > `$ curl http://<deviceIP>:8081/zeroconf/info -XPOST --data '{"deviceid":"<deviceID>","data":{} }'`  
 
+  **_`{"seq":2,"error":0,"data":"{"switch":"off","startup":"off","pulse":"off","pulseWidth":500,"ssid":"sonoffDiy","otaUnlock":false}"}`_**  
+- Unlock OTA updates at `/zeroconf/ota_unlock`  
+  > `$ curl http://<deviceIP>:8081/zeroconf/ota_unlock -XPOST --data '{"deviceid":"<deviceID>","data":{} }'`  
+
+  **_`{"seq":2,"error":0}`_**  
+- Flash firmware at `/zeroconf/ota_flash`  
+  > `$ curl http://<deviceIP>:8081/zeroconf/ota_flash -XPOST --data '{"deviceid":"<deviceID>","data":{"downloadUrl": "http://<webServer>/sonoff-basic.bin", "sha256sum": "<SHAsum>"} }'`  
+
+  **_`{"seq":2,"error":0}`_**  
 - Ping the device for about 30 seconds until it has rebooted
 
 ## Post Installation
-Once the firmware upload completes and the device restarts, the usual "sonoff-xxxx" SSID should now be available. It is recommend that you upgrade to the firmware variant needed for your device and use case (e.g., `sonoff.bin`). Once the desired firmware is on the device, continue the regular Tasmota setup process.
+Once the firmware upload completes and the device restarts, the usual `sonoff-xxxx` SSID should now be available.
+1. Set up Wi-Fi to connect your device to your network
+2. **_Perform a `Reset 5` to wipe any flash remnants BEFORE attempting a Tasmota OTA flash for the first time_**
+3. If you flashed `sonoff-basic.bin`, it is recommended that you upgrade to the firmware and Core variant that is needed for your device and use case (e.g., `sonoff.bin`). You _**must perform this update**_ using the local `File upload` OTA. **Do not use a web OTA** for this step. Download the firmware file from the [repository](http://thehackbox.org/tasmota) to your computer.
+   > **_Some users have reported that upgrading via web OTA from `sonoff-basic.bin` to another binary has resulted in an unresponsive device which has required a wired flash to recover._**  
+4. Once the desired firmware is on the device, continue the regular Tasmota setup process. Use the the appropriate Template from the [repository](https://blakadder.github.io/templates) to assign the device components to the GPIO pins. For example, the  [Sonoff Mini template](https://blakadder.github.io/templates/sonoff_mini.html) assigns these GPIO:
+
+   <BR>GPIO | Tasmota<BR>Component | Device<BR>Function
+   --: | :--: | :--:
+   0 | Button1 (17) | Button
+   4 | Switch1 (9) | S1/S2
+   12 | Relay1 (21) | L Out
+   13 | LED1 (56) | Link/Power Indicator
 
 ### Video tutorials
 - [Andreas Spiess](https://youtu.be/fzEDFmB0UYU?t=239)
 - [DrZzs](https://www.youtube.com/watch?v=9fkYBWvwn4A)
 - [Paul Hibbert](https://www.youtube.com/watch?v=BUfWytrzrJ4&t=93s)
+
+### More info:
+ - [Michel Deslierres](https://www.sigmdel.ca/michel/ha/sonoff/sonoff_mini_en.html)

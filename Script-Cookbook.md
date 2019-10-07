@@ -1,12 +1,16 @@
 <a id="top"></a>
 - [Scripting Language Example](#Scripting-Language-Example)
 - [Sensor Logging](#Sensor-Logging)
-- [ePaper 29 Display with SGP30 and BME280](#ePaper-29-Display-with-SGP30-and-BME280)
+- [e-Paper 29 Display with SGP30 and BME280](#e-Paper-29-Display-with-SGP30-and-BME280)
+- [e-Paper 42 Display with SHT31 and BME280](#e-Paper-42-Display-with-SHT31-and-BME280)
 - [ILI 9488 Color LCD Display with BMP280 and VL5310X](#ILI-9488-Color-LCD-Display-with-BMP280-and-VL5310X)
 - [LED Bar Display with WS2812 LED Chain](#LED-Bar-Display-with-WS2812-LED-Chain)
 - [Multiple IR Receiver Synchronization](#Multiple-IR-Receiver-Synchronization)
 - [Fast Polling](#Fast-Polling)
 - [Switching and Dimming By Recognizing Mains Power Frequency](#Switching-and-Dimming-By-Recognizing-Mains-Power-Frequency)
+- [Web UI](#Web-UI)
+- [Hue Emulation](#hue-emulation)
+- [Alexa Controlled MCP230xx I<sup>2</sup>C GPIO Expander](#alexa-controlled-mcp230xx-i2c-gpio-expander)
 
 [Back To Top](#top)
 
@@ -24,7 +28,7 @@ t:mt=0
 i:count=0  (i:means auto counter)  
 hello=&quot;hello world&quot;  
 string=&quot;xxx&quot;  
-url=&quot;[192.168.178.86]&quot;  
+url=&quot;[_IP_]&quot;  
 hum=0  
 temp=0  
 timer=0  
@@ -190,7 +194,7 @@ if upsecs%60==0
 then  
 ahum/=tcnt  
 atemp/=tcnt  
-=>Websend [184.106.153.149:80]/update?key=PYUZMVWCICBW492&field1=%atemp%&field2=%ahum%  
+=>WebSend [_IP_]/update?key=_token_&field1=%atemp%&field2=%ahum%  
 tcnt=0  
 atemp=0  
 ahum=0   
@@ -351,9 +355,8 @@ endif
 
 ------------------------------------------------------------------------------
 
-#### ePaper 29 Display with SGP30 and BME280
-Some vars are set from iobroker  
-DisplayText substituted to save script space
+#### e-Paper 29 Display with SGP30 and BME280
+Some variables are set from ioBroker  
 
 >**>D**  
 hum=0  
@@ -369,6 +372,7 @@ wr3=0
 otmp=0  
 pwl=0  
 tmp=0  
+; DisplayText substituted to save script space
 DT="DisplayText"  
 ; preset units in case they are not available   
 punit="hPa"  
@@ -381,7 +385,7 @@ tunit="C"
 =>%DT% [x0y20h296x0y40h296]
 
 >**>T**  
-; get tele vars  
+; get telemetry sensor values  
 temp=BME280#Temperature  
 hum=BME280#Humidity  
 press=BME280#Pressure  
@@ -392,7 +396,7 @@ tunit=TempUnit
 punit=PressureUnit
 
 >**>S**  
-// update display every teleperiod time  
+// update display every [`TelePeriod`](Commands#teleperiod)  
 if upsecs%tper==0  
 then  
 dp2  
@@ -421,11 +425,122 @@ endif
 
 ------------------------------------------------------------------------------
 
-#### ILI 9488 Color LCD Display with BMP280 and VL5310X
-Shows various energy graphs  
-display switches on and off with proximity sensor
+#### e-Paper 42 Display with SHT31 and BME280
+This script shows 2 graphs on an 4.2 inch e-Paper display: 1. some local sensors, and 2. power statistics  
+- The first graph is the battery level of a solar battery (Tesla PowerWall 2)  
+- The second graph shows the solar yield of the roof panels in Watts  
+- Another special feature is that this script displays daily and weekly averages (via moving average) of all power IO of the house.  
+- Since the display is a full update panel it is updated only once a minute  
+- Some values (like power meters) are set remotely from ioBroker  
 
-some vars are set from iobroker
+>**>D**  
+hum=0  
+temp=0  
+press=0  
+zwz=0  
+wr1=0  
+wr2=0  
+wr3=0  
+otmp=0  
+pwl=0  
+ez1=0  
+sez1=0  
+M:mez1=0 7  
+ezh=0  
+sezh=0  
+M:mezh=0 7  
+vzh=0  
+svzh=0  
+M:mvzh=0 7  
+>  
+>hr=0  
+t1=0  
+; DisplayText substituted to save script space
+DT="DisplayText"  
+  
+>**>B**  
+=>%DT% [IzD0]  
+=>%DT% [zG10352:5:40:-350:80:10080:0:100f3x360y40]100 %%[x360y115]0 %%  
+=>%DT% [f1x100y25]Powerwall - 7 Tage[f1x360y75] 0 %%  
+=>%DT% [G10353:5:140:-350:80:10080:0:5000f3x360y140]+5000 W[x360y215]0 W  
+=>%DT% [f1x70y125]Volleinspeisung - 7 Tage[f1x360y180] 0 W  
+=>%DT% [p13x10y230]WR 1,2,3:  
+=>%DT% [p13x10y245]H-Einsp.:  
+=>%DT% [p13x10y260]H-Verbr.:  
+=>%DT% [p13x10y275]D-Einsp.:  
+=>%DT% [d]  
+  
+>**>T**  
+press=BMP280#Pressure  
+temp=SHT3X_0x44#Temperature  
+hum=SHT3X_0x44#Humidity  
+  
+>**>S**  
+if upsecs%60==0  
+then  
+dp2  
+=>%DT% [f1p7x0y5]%temp% C  
+=>%DT% [x0y20h400x250y5T][x350t][f1p10x70y5]%hum% %%  
+=>%DT% [p10x140y5]%press% hPa  
+dp0  
+=>%DT% [p5x360y75]%pwl% %%  
+=>%DT% [p6x360y180]%wr1%W  
+=>%DT% [g0:%pwl%g1:%wr1%]  
+>  
+>=>%DT% [p24x75y230] %wr1% W : %-wr2% W : %-wr3% W  
+=>%DT% [p-10x75y245]%ezh% kWh  
+=>%DT% [p-10x75y260]%vzh% kWh  
+=>%DT% [p-10x75y275]%ez1% kWh  
+>  
+>t1=mezh*7  
+=>%DT% [p-10x150y245]: %t1% kWh  
+t1=mvzh*7  
+=>%DT% [p-10x150y260]: %t1% kWh  
+t1=mez1*7  
+=>%DT% [p-10x150y275]: %t1% kWh  
+>  
+>dp1 
+t1=ezh-sezh  
+=>%DT% [p12x250y245]: %t1% kWh  
+t1=vzh-svzh  
+=>%DT% [p12x250y260]: %t1% kWh  
+t1=ez1-sez1  
+=>%DT% [p12x250y275]: %t1% kWh 
+>  
+>dp0  
+=>%DT% [f2p5x320y250] %otmp%C  
+>  
+>=>%DT% [d]  
+endif  
+>  
+>hr=hours  
+if chg[hr]>0  
+and hr==0  
+then  
+mez1=ez1-sez1  
+sez1=ez1  
+mezh=ezh-sezh  
+sezh=ezh  
+mvzh=vzh-svzh  
+svzh=vzh  
+endif  
+>  
+>if sezh==0  
+then  
+sez1=ez1  
+sezh=ezh  
+svzh=vzh  
+endif  
+    
+[Back To Top](#top)
+
+------------------------------------------------------------------------------
+
+#### ILI 9488 Color LCD Display with BMP280 and VL5310X
+Shows various BMP280 energy graphs  
+Turn display on and off using VL5310X proximity sensor to prevent burn-in
+
+Some variables are set from ioBroker
 
 >**>D**  
 temp=0  
@@ -438,6 +553,7 @@ otmp=0
 pwl=0  
 tmp=0  
 dist=0  
+; DisplayText substituted to save script space
 DT="DisplayText"  
 punit="hPa"  
 tunit="C"  
@@ -455,15 +571,14 @@ hour=0
 =>mp3track 4
 
 >**>T**  
-; get some tele vars  
+; get some telemetry values  
 temp=BMP280#Temperature  
 press=BMP280#Pressure  
 tunit=TempUnit  
 punit=PressureUnit  
 dist=VL53L0X#Distance
 >
->; check proximity sensor to switch display on/off  
-; to prevent burn in  
+>; check proximity sensor to turn display on and off to prevent burn-in  
 if dist>300  
 then  
 if pwr[2]>0  
@@ -516,7 +631,7 @@ endif
 ------------------------------------------------------------------------------
 
 #### LED Bar Display with WS2812 LED Chain
-Used as display for solar house power input/output (+-5000 Watts)
+Used to display home's solar power input/output (+-5000 Watts)
 
 >**>D**  
 m:array=0 60 ;defines array for 60 led pixels  
@@ -621,14 +736,14 @@ next
 ------------------------------------------------------------------------------
 
 #### Multiple IR Receiver Synchronization
-Since I own a magic home with IR receiver I made a script to show how it works  
-I have 2 magic home devices that should be synchronized so I send the commands also to a second magic home via websend
+Shows how a Magic Home with IR receiver works  
+Synchronizes 2 Magic Home devices by also sending the commands to a second Magic Home via [`WebSend`](Commands#websend)
 
 **Script example using `if then else`**  
->; define (expand string section to 25 chars)  
+>; expand default string length to be able to hold `WebSend [xxx.xxx.xxx.xxx]`  
 **>D 25**  
 istr=""  
-ws="websend [192.168.178.84]"
+ws="WebSend [_IP_]"
 
 >; event section  
 **>E**  
@@ -694,10 +809,10 @@ endif
 >istr=""
 
 **Script example using `switch case ends`**  
->; define (expand string section to 25 chars)  
+>; expand default string length to be able to hold `WebSend [xxx.xxx.xxx.xxx]`  
 **>D** 25  
 istr=""  
-ws="websend [192.168.178.84]"  
+ws="WebSend [_IP_]"  
 
 >; event section  
 **>E**  
@@ -754,10 +869,10 @@ ends
 
 #### Fast Polling
 
->; expand strings to hold websend  
+>; expand default string length to be able to hold `WebSend [xxx.xxx.xxx.xxx]`  
 **>D 25**  
 sw=0  
-ws="websend [192.168.178.86]"  
+ws="WebSend [_IP_]"  
 timer=0  
 hold=0  
 toggle=0
@@ -966,3 +1081,145 @@ dim="FF55"+hn(tmp*dimmlp)+"05DC0A"
 [Back To Top](#top)
 
 ------------------------------------------------------------------------------  
+
+#### Web UI
+An example to show how to implement a web UI. This example controls a light via `WebSend`  
+
+>**>D**  
+dimmer=0  
+sw=0  
+color=""  
+col1=""  
+red=0  
+green=0  
+blue=0  
+ww=0  
+
+>**>F**  
+color=hn(red)+hn(green)+hn(blue)+hn(ww)  
+if color!=col1  
+then  
+col1=color  
+=>websend [192.168.178.75] color %color%  
+endif  
+>
+>if chg[dimmer]>0  
+then  
+=>websend [192.168.178.75] dimmer %dimmer%  
+endif  
+>
+>if chg[sw]>0  
+then  
+=>websend [192.168.178.75] power1 %sw%  
+endif  
+
+>**>W**  
+bu(sw "Light on" "Light off")  
+ck(sw "Light on/off   ")  
+sl(0 100 dimmer "0" "Dimmer" "100")  
+sl(0 255 red "0" "red" "255")  
+sl(0 255 green "0" "green" "255")  
+sl(0 255 blue "0" "blue" "255")  
+sl(0 255 ww "0" "warm white" "255")  
+tx(color "color:   ")  
+
+[Back To Top](#top)
+
+------------------------------------------------------------------------------ 
+#### Hue Emulation
+An example to show how to respond to Alexa requests via Hue Emulation
+
+When Alexa sends on/off, dimmer, and color (via hsb), send commands to a MagicHome device
+
+>**>D**  
+pwr1=0  
+hue1=0  
+sat1=0  
+bri1=0  
+tmp=0  
+  
+>**>E**  
+if upd[hue1]>0  
+or upd[sat1]>0  
+or upd[bri1]>0  
+then  
+tmp=hue1/182  
+->websend [192.168.178.84] hsbcolor %tmp%,%sat1%,%bri1%  
+endif  
+>
+>if upd[pwr1]>0  
+then  
+->websend [192.168.178.84] power1 %pwr1%  
+endif  
+  
+>**>H**  
+; on,hue,sat,bri,ct  
+livingroom,E,on=pwr1,hue=hue1,sat=sat1,bri=bri1  
+
+[Back To Top](#top)
+
+------------------------------------------------------------------------------ 
+
+#### Alexa Controlled MCP230xx I<sup>2</sup>C GPIO Expander
+Uses Tasmota's Hue Emulation capabilities for Alexa interface
+
+>; define vars  
+**>D**  
+p:p1=0  
+p:p2=0  
+p:p3=0  
+p:p4=0  
+  
+>; init ports  
+**>B**  
+->sensor29 0,5,0  
+->sensor29 1,5,0  
+->sensor29 2,5,0  
+->sensor29 3,5,0  
+->sensor29 0,%0p1%  
+->sensor29 1,%0p2%  
+->sensor29 2,%0p3%  
+->sensor29 3,%0p4%  
+  
+>; define Alexa virtual devices  
+**>H**  
+port1,S,on=p1  
+port2,S,on=p2  
+port3,S,on=p3  
+port4,S,on=p4  
+  
+>; handle events  
+**>E**  
+print EVENT  
+>  
+>if upd[p1]>0  
+then  
+->sensor29 0,%0p1%  
+endif  
+if upd[p2]>0  
+then  
+->sensor29 1,%0p2%  
+endif  
+if upd[p3]>0  
+then  
+->sensor29 2,%0p3%  
+endif  
+if upd[p4]>0  
+then  
+->sensor29 3,%0p4%  
+endif  
+>  
+>=#pub  
+  
+>; publish routine  
+#pub  
+=>publish stat/%topic%/RESULT {"MCP23XX":{"p1":%0p1%,"p2":%0p2%,"p3":%0p3%,"p4":%0p4%}}  
+svars  
+  
+>; web interface  
+**>W**  
+bu(p1 "p1 on" "p1 off")bu(p2 "p2 on" "p2 off")bu(p3 "p3 on" "p3 off")bu(p4 "p4 on" "p4 off")  
+
+[Back To Top](#top)
+
+------------------------------------------------------------------------------ 

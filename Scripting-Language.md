@@ -12,19 +12,23 @@ To use, you must compile your own firmware. Add the following compiler directive
 #endif  
 ```
 
-**Optional Features**
+### Optional Features
 
 These features are enabled by adding the following `#define` compiler directive parameters and then compiling the firmware. These parameters are explained further below in the article.
 
 | Feature | Description |
 | -- | -- |
-USE_SCRIPT_FATFS CS_PIN | enables SD card support (on SPI bus). Also enables 4k script buffer  
-USE_SCRIPT_FATFS_EXT | enables additional FS commands  
-SDCARD_DIR | enables support for web UI for SD card directory upload and download  
-USE_24C256 | enables use of 24C256 I<sup>2</sup>C EEPROM to expand script buffer (defaults to 4k)  
+USE_WEBSEND_RESPONSE | enable receiving the response of a [`WebSend`](Commands#websend) command (received in section E)
+USE_SCRIPT_JSON_EXPORT | enable `>J` section
+USE_SCRIPT_WEB_DISPLAY | enable `>W` section
+USE_SCRIPT_SUB_COMMAND | enables invoking named script subroutines via the Console or MQTT
+USE_SCRIPT_HUE | enable `>H` section
 SUPPORT_MQTT_EVENT | enables support for subscribe unsubscribe  
 USE_TOUCH_BUTTONS | enable virtual touch button support with touch displays
-USE_WEBSEND_RESPONSE | enable receiving the response of a websend command (received in section E)
+USE_24C256 | enables use of 24C256 I<sup>2</sup>C EEPROM to expand script buffer (defaults to 4k)  
+USE_SCRIPT_FATFS | enables SD card support (on SPI bus). Specify the CS pin number. Also enables 4k script buffer  
+USE_SCRIPT_FATFS_EXT | enables additional FS commands  
+SDCARD_DIR | enables support for web UI for SD card directory upload and download  
 
 <BR><BR>To enter a script, go to `Configuration` =\> `Edit script` in the Tasmota web UI menu
 
@@ -32,8 +36,7 @@ The maximum script size is 1535 bytes (uses rule set buffers).
 
 To save code space almost no error messages are provided. However it is taken care of that at least it should not crash on syntax errors.  
 
-
-<BR><BR>**Features**
+<BR>**Features**
 - Up to 50 variables (45 numeric and 5 strings - this may be changed by setting a compilation `#define` directive)  
 - Freely definable variable names (all variable names are intentionally _**case sensitive**_)  
 - Nested if,then,else up to a level of 8  
@@ -64,14 +67,13 @@ To save code space almost no error messages are provided. However it is taken ca
 >`>D ssize`  
   ssize = optional max string size (default=19)  
   define and init variables here, must be the first section, no other code allowed  
-  `p:vname` specifies permanent vars (the number of permanent vars is limited by tasmota rules space (50 bytes)
-  numeric var=4 bytes, string var=length of string+1)  
+  `p:vname` specifies permanent variables. The number of permanent variables is limited by Tasmota rules space (50 bytes) - numeric variables are 4 bytes; string variables are one byte longer than the length of string  
   `t:vname` specifies countdown timers, if >0 they are decremented in seconds  until zero is reached. see example below  
   `i:vname` specifies auto increment counters if >=0 (in seconds)  
   `m:vname` specifies a median filter variable with 5 entries (for elimination of outliers)  
   `M:vname` specifies a moving average filter variable with 8 entries (for smoothing data)  
   (max 5 filters in total m+M) optional another filter length (1..127) can be given after the definition.  
-  Filter vars can be accessed also in indexed mode vname[x] (index = 1...N, index 0 returns current array index pointer)  
+  Filter vars can be accessed also in indexed mode vname[x] (x = `1..N`, x = `0` returns current array index pointer)  
   Using this filter, vars can be used as arrays  
 >
 >  Keep variable names as short as possible. The length of all variable names taken together may not exceed 256 characters.  
@@ -81,9 +83,8 @@ To save code space almost no error messages are provided. However it is taken ca
 >`>B`  
 executed on BOOT time and on save script  
 
->`>T`  
-Executed on [`TelePeriod`](Commands#teleperiod) time (`SENSOR` and `STATE`), only put `tele-` vars in this section  
-Remark: json variable names (like all others) may not contain math operators like - , you should set [`SetOption64 1`](Commands#setoption64) to replace `-` (_dash_) with `_` (_underscore_)
+>`>E`  
+Executed when a Tasmota MQTT `RESULT` message is received, e.g., on `POWER` change
 
 >`>F`  
 Executed every 100 ms  
@@ -91,11 +92,63 @@ Executed every 100 ms
 >`>S`  
 Executed every second  
 
->`>E`  
-Executed when a Tasmota MQTT `RESULT` message is received, e.g., on `POWER` change
-
 >`>R`  
 Executed on restart. p vars are saved automatically after this call  
+
+>`>T`  
+Executed on [`TelePeriod`](Commands#teleperiod) time (`SENSOR` and `STATE`), only put `tele-` vars in this section  
+Remark: json variable names (like all others) may not contain math operators like - , you should set [`SetOption64 1`](Commands#setoption64) to replace `-` (_dash_) with `_` (_underscore_)
+
+>`>H`  
+Alexa Hue interface (up to 32 virtual hue devices) *([example](Script-Cookbook#hue-emulation))*  
+`device`,`type`,`onVars`  
+Remark: hue values have a range from 0-65535. Divide by 182 to assign HSBcolors hue values.
+>
+>`device` device name  
+`type` device type - `E` = extended color; `S` = switch  
+`onVars` assign Hue "on" extended color parameters for hue, saturation, brightness, and color temperature (hue,sat,bri,ct) to scripter variables  
+example:  
+lamp1,E,on=pwr1,hue=hue1,sat=sat1,bri=bri1,ct=ct1  
+
+>`>J`  
+The lines in this section are published via MQTT in a JSON payload on [TelePeriod](Commands#teleperiod). Requires compiling with `#define USE_SCRIPT_JSON_EXPORT `.  
+
+>`>W`  
+The lines in this section are displayed in the web UI main page. Requires compiling with `#define USE_SCRIPT_WEB_DISPLAY`.  
+>
+> You may put any html code here.  
+>- Variables may be substituted using %var%  
+>- HTML statements are displayed in the sensor section of the main page  
+>- HTML statements preceded with a `@` are displayed at the top of the page  
+>- USER IO elements are displayed at the top of the page  
+>
+>A web user interface may be generated containing any of the following elements: toggle button, check box, slider, or text and number input.  
+>- **Button:** `bu(<vn> <txt1> <txt2>)` (up to 4 buttons may be defined in one row)  
+ `<vn>` = name of variable to hold button state  
+ `<txt1>` = text of ON state of button  
+ `<txt2>` = text of OFF state of button
+>- **Checkbox:** `ck(<vn> <txt>)`  
+ `<vn>` = name of variable to hold checkbox state  
+ `<txt>` = label text   
+>- **Slider:** `sl(<min> <max> <vn> <ltxt> <mtxt> <rtxt>)`  
+ `<min>` = slider minimum value  
+ `<max>` = slider maximum value  
+ `<vn>` = name of variable to hold slider value  
+ `<ltxt>` = label left of slider  
+ `<mtxt>` = label middle of slider  
+ `<rtxt>` = label right of slider  
+>- **Text Input:** `tx(<vn> <txt>)`  
+ `<vn>` = name of string variable to hold text state  
+ `<txt>` = label text   
+>- **Number Input:** `nm(<min <max> <step> <vn> <txt>)`  
+ `<min>` = number minimum value  
+ `<max>` = number maximum value  
+ `<step>` = number step value for up/down arrows  
+ `<vn>` = name of number variable to hold number  
+ `<txt>` = label text 
+
+>`>M`  
+[Smart Meter Interface](smart-meter-interface)  
 
 If a variable does not exist, `???` is displayed for commands  
 
@@ -126,6 +179,7 @@ If a Tasmota `SENSOR` or `STATUS` or `RESULT` message is not generated or a `Var
 `med(n x)` = calculates a 5 value median filter of x (2 filters possible n=0,1)  
 `int(x)` = gets the integer part of x (like floor)  
 `hn(x)` = converts x (0..255) to a hex nibble string  
+`hx(x)` = converts x (0..65535) to a hex string  
 `st(svar c n)` = string token - retrieve the n<sup>th</sup> element of svar delimited by c  
 `sl(svar)` = gets the length of a string  
 `sb(svar p n)` = gets a substring from svar at position p (if p<0 counts from end) and length n  
@@ -140,6 +194,7 @@ If a Tasmota `SENSOR` or `STATUS` or `RESULT` message is not generated or a `Var
 `wday` = day of week  
 `month` = month  
 `year` = year  
+`epoch` = epoch time (from 2019-1-1 00:00)  
 
 The following variables are cleared after reading true:  
 `chg[var]` = true if a variables value was changed (numeric vars only)  
@@ -167,8 +222,10 @@ If you define a variable with the same name as a special variable that special v
 **Tasmota commands**  
 `=> <command>` Execute \<command>  
 `-> <command>` Execute \<command> - do not send MQTT or log messages (i.e., silent execute - useful to reduce traffic)  
-- Variable replacement within commands is allowed using `%varname%`  
+
+**Variable Substitution**  
 - A single percent sign must be given as `%%`  
+- Variable replacement within commands is allowed using `%varname%`. Optionally, the decimal places precision for numeric values may be specified by placing a digit (`%Nvarname%`, N = `0..9`) in front of the substitution variable (e.g., `Humidity: %3hum%%%` will output `Humidity: 43.271%`)   
 
 **Special** commands:  
 `print` or `=> print` prints to the log for debugging  
@@ -201,9 +258,14 @@ If you define a variable with the same name as a special variable that special v
 
 `#name` names a subroutine. Subroutine is called with `=#name`  
 `#name(param)` names a subroutine with a parameter. Subroutine is called with `=#name(param)`  
-Subroutines end with the next `#` or `>` line or break. May be nested  
-Parameters can be numbers or strings and on mismatch are converted  
-`=(svar)`executes a script in a string variable (dynamic or self modifying code)  
+Subroutines end with the next `#` or `>` line or break. Subroutines may be nested  
+Parameters can be numbers or strings and on type mismatch are converted  
+
+If `#define USE_SCRIPT_SUB_COMMAND` is included in your `user_config_override.h`, a subroutine may be invoked via the Console or MQTT using the subroutine's name. For example, a declared subroutine `#SETLED(num)` may be invoked by typing `SETLED 1` in the Console. The parameter `1` is passed into the `num` argument. This also works with string parameters.  
+
+It is possible to "replace" internal Tasmota commands. For example, if a `#POWER1(num)` subroutine is declared, the command `POWER1` is processed in the scripter instead of in the main Tasmota code.  
+
+`=(svar)` executes a routine whose name is passed as a string in a variable (dynamic or self modifying code)  
 
 **For loop** (loop count must not be less than 1)
 ```

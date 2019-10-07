@@ -1,17 +1,21 @@
-All the devices listed come with a guide on flashing and using it with Tasmota.
+Most ESP82xx based devices are able to run Tasmota. The devices listed below come with a guide on flashing and using it with Tasmota. An additional [repository of Tasmota configuration templates](https://blakadder.github.io/templates) for a vast number of other devices (e.g., any device with an **_ESP82xx-based_** Tuya Wi-FI module) is available.  
 
 - [**Sonoff 4CH**](Sonoff-4CH)<img src="https://user-images.githubusercontent.com/5904370/53279262-400ad680-370f-11e9-8449-742fbfac5908.png" align="right" />
 - [**Sonoff 4CH Pro**](Sonoff-4CH-Pro)
 - [**Sonoff 4CH DIY**](Sonoff-4CH-DIY)
 - [**Sonoff B1 / B1 R2**](Sonoff-B1)
 - [**Sonoff Basic**](Sonoff-Basic)
+- [**Sonoff Basic R3**](Sonoff-DIY)
 - [**Sonoff Dual**](sonoff-dual)
 - [**Sonoff Dual R2**](sonoff-dual-R2)
 - [**Sonoff iFan02**](Sonoff-iFan02)
+- [**Sonoff iFan03**](Sonoff-iFan03)
+- [**Sonoff Mini**](Sonoff-DIY)
 - [**Sonoff Pow**](sonoff-pow)
 - [**Sonoff Pow R2**](sonoff-Pow-R2)
 - [**Sonoff PSA**](Sonoff-PSA)
 - [**Sonoff RF**](sonoff-RF)
+- [**Sonoff RF R3**](Sonoff-DIY)
 - [**Sonoff RF Bridge 433**](Sonoff-RF-Bridge-433)
 - [**Sonoff S20 Smart Socket**](sonoff-S20)<img src="https://user-images.githubusercontent.com/5904370/53279217-8c561680-370f-11e9-8150-59acedcb8f37.png" align="right"/> 
 - [**Sonoff S26 Smart Socket**](Sonoff-S26-Smart-Socket)
@@ -38,15 +42,16 @@ All the devices listed come with a guide on flashing and using it with Tasmota.
 - [**Mi Desk Lamp**](Xiaomi-Mi-Desk-Lamp)
 - [**PS-16-DZ Dimmer**](PS-16-DZ-Dimmer)
 - [**Tuya Dimmer**](Tuya-Dimmer)
-- [**OBI Socket**](https://github.com/arendst/Sonoff-Tasmota/wiki/OBI-Wifi-Socket)
-- [**OBI Socket 2**](https://github.com/arendst/Sonoff-Tasmota/wiki/OBI-Socket-2)
+- [**OBI Socket**](OBI-Wifi-Socket)
+- [**OBI Socket 2**](OBI-Socket-2)
 - [**OBI Socket IP44 (Black)**](OBI-WiFi-Socket-IP44)
 - [**Shelly 1**](shelly-1)<img src="https://shelly.cloud/wp-content/uploads/2018/11/shelly1_thumb.png" width="250" align="right" />
 - [**Shelly 1PM**](shelly-1PM)
 - [**Shelly 2**](shelly-2)
-- [**Shelly 2.5**](shelly-25)
+- [**Shelly 2.5**](shelly-2.5)
 - [**SK03 Outdoor Smart Plug**](SK03-Outdoor-Smart-Plug)
 - [**Teckin SP10 Smart Socket**](Teckin-sp10)
+- [**Teckin SP22**](Teckin-sp22)
 - [**YTF IR Bridge**](ytf-ir-bridge)
      - [**IR Codes Remotes**](Codes-for-IR-Remotes-(for-YTF-IR-Bridge))
 - [**WT003-EU 4 AC + 4 USB Outlet Tuya Power Strip EU**](../pull/4590)
