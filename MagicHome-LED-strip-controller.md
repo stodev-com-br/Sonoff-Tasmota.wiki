@@ -38,11 +38,11 @@ Steps used:
 1. Connect RX from the MagicHome to TX on the programmer. TX from the board goes to RX on the programmer.
 1. Connect GPIO00 to GND (best to use same column on the breadboard)
 1. Connect the 12V power supply to MagicHome. As GPIO00 is connected to GND, board will go into flash mode. Disconnect GPIO00 after few seconds.
-1. Upload Sonoff-Tasmota like it would be any other board.
+1. Upload Tasmota like it would be any other board.
 1. Once upload is complete, disconnect power from the MagicHome controller
 1. Disconnect RX and TX and then only then GND. GND gets disconnected **LAST.**
 
-You can then connect the power back to the board and Sonoff-Tasmota should be running on it. Once you verify that board is up and you can access it over the Web, you can unsolder temporary wires and update subsequent firmware versions using OTA.
+You can then connect the power back to the board and Tasmota should be running on it. Once you verify that board is up and you can access it over the Web, you can unsolder temporary wires and update subsequent firmware versions using OTA.
 
 ## Configuration 
 
@@ -51,9 +51,9 @@ Some GPIO are preconfigured with the board:
 - GPIO14 - (PWM1) Red color on the LED strip, second pin from the GND
 - GPIO12 - (PWM3) Blue color on the LED strip, third pin from the GND
 
-For instructions to setup the 24 Button Remote visit the [AL-LC04 device page](https://github.com/arendst/Sonoff-Tasmota/wiki/Arilux-LC04)
+For instructions to setup the 24 Button Remote visit the [AL-LC04 device page](https://github.com/arendst/Tasmota/wiki/Arilux-LC04)
 
-Check this for Board Version 2.3 : [#1867](https://github.com/arendst/Sonoff-Tasmota/issues/1867#issuecomment-364811579)
+Check this for Board Version 2.3 : [#1867](https://github.com/arendst/Tasmota/issues/1867#issuecomment-364811579)
 
 Due to variants, you can configure:
 - GPIO04 - on non-IR boards, it's an open pin you can use for Onewire, button or something else. It might have pull-down resistor and/or bypass capacitor, so please take that into consideration. On IR-enabled boards, IR receiver is connected to this pin, so you can use IRRecv as functionality.
@@ -88,6 +88,6 @@ mosquitto_pub -t 'cmnd/light/rule2' -m '1'
 mosquitto_pub -t 'cmnd/light/rule3' -m '1'
 ```
 
-The hex codes for the "Data" value come from the data tag when looking at the JSON sent via MQTT. You can also view this data on the Tasmota console screen. From here you can program it to do what ever you want. See here for more details: https://github.com/arendst/Sonoff-Tasmota/wiki/Rules
+The hex codes for the "Data" value come from the data tag when looking at the JSON sent via MQTT. You can also view this data on the Tasmota console screen. From here you can program it to do what ever you want. See here for more details: https://github.com/arendst/Tasmota/wiki/Rules
 
 ![](https://i.imgur.com/AWXrYTp.jpg)

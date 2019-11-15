@@ -1,7 +1,7 @@
 ### Products
 * [WiFi-Socket-Smart-Power-Strip at aliexpress](https://www.aliexpress.com/item/WiFi-Socket-Smart-Power-Strip-Voice-Control-Timer-Switch-Power-Strip-Outlet-with-4-AC-Outlets/32914473349.html)
 * AKA: SA-P402A BY-V1.1. 180823
-* [Wifi Smart Power Strip 4 EU Outlets Plug with 4 USBCharging Port at aliexpress](https://www.aliexpress.com/item/Wifi-Smart-Power-Strip-4-EU-Outlets-Plug-with-4-USBCharging-Port-Timing-App-Voice-Control/32939654903.html)
+* [Wifi Smart Power Strip 4 EU Outlets Plug with 4 USBCharging Port at aliexpress](https://www.aliexpress.com/item/Wifi-Smart-Power-Strip-4-EU-Outlets-Plug-with-4-USBCharging-Port-Timing-App-Voice-Control/32939654903.html) also at [Amazon.de as AOFO ZLD-44EU-W](https://www.amazon.de/gp/product/B07SKTBC47/ref=ppx_yo_dt_b_asin_title_o00_s00?ie=UTF8&psc=1)
 * [Koogeek Wifi Smart USB Power Strip Socket at aliexpress](https://nl.aliexpress.com/item/Koogeek-Smart-Power-Strip-4-Port-USB-4-AC-Outlets-Plug-Socket-Voor-Alexa-Google-Thuis/32932078575.html)
 * AKA: 0710033644644 / KLOE4
 

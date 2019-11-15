@@ -13,6 +13,21 @@ Looking closely you can see it's an ESP8285, on the main board, it has the part 
 <img width="40%" src="https://user-images.githubusercontent.com/816454/43895058-6fcb4e10-9c17-11e8-8c9c-b99c57a39c55.jpg" alt="board top 1"> 
 <img width="40%" src="https://user-images.githubusercontent.com/816454/43895059-6ffdd7b8-9c17-11e8-994e-aeb8f65f47ef.jpg" alt="board top 2">
 
+## Arilux devices
+
+The devices are similar to the Arilux devices. Here is an overview:
+
+| Model | Color Support | Voltages (sometimes) | Remote | Link                      |
+|-------|---------------|----------|--------|---------------------------|
+| LC01  | RGB           | 5-28V    | None   | [Banggood][LC01-banggood] |
+| LC02  | RGBW          | 9-12V (5-28V)    | None   | [Banggood][LC02-banggood] |
+| LC03  | RGB           | 5-28V    | IR     | [Banggood][LC03-banggood] |
+| LC04  | RGBW          | 9-12V (5-28V)    | IR     | [Banggood][LC04-banggood] |
+| LC08  | RGBWW         | 5-28V    | None   | [Banggood][LC08-banggood] |
+| LC09  | RGB           | 5-28V    | RF     | [Banggood][LC09-banggood] |
+| LC10  | RGBW          | 9-28V    | RF     | [Banggood][LC10-banggood] |
+| LC11  | RGBWW         | 9-28V    | RF     | [Banggood][LC11-banggood] |
+
 ## Flashing
 
 I found that on the back it has pads to solder to so you can flash it.
@@ -25,9 +40,9 @@ The `IO0` port is `GPIO0` that needs to be pulled to ground when powered on for 
 
 ## Configuration 
 
-Once flashed, I configured it as follows (using Tasmota v6.1.1):
+Once flashed, I configured it as follows (using Tasmota v6.7.1):
 
-ZJ-WFMN-B V1.1 (RGBW-Version)
+**ZJ-WFMN-B V1.1 (RGBW-Version) alias Arilux LC02**
 
 | Field | Value |
 |---|---|
@@ -37,7 +52,7 @@ ZJ-WFMN-B V1.1 (RGBW-Version)
 |D7 GPIO13|40 PWM4|
 |D5 GPIO14|37 PWM1|
 
-ZJ-WFMN-A V1.1 (RGBW Version with RF)
+**ZJ-WFMN-A V1.1 (RGBW Version with IR) alias Arilux LC04**
 
 | Field | Value | Function |
 |---|---|---|
@@ -49,7 +64,15 @@ ZJ-WFMN-A V1.1 (RGBW Version with RF)
 |D8 GPIO15|40 PWM4|WHITE|
 
 
-ZJ-WFMN-A V1.1 (RGB version)
+**ZJ-WFMN-A V1.1 (RGB version) alias Arilux LC01**
+
+Automatic configuration:
+
+| Field | Value | Function |
+|---|---|---|
+|Module type|37 Arilux LC01|Module type|
+
+Manual configuration:
 
 | Field | Value | Function |
 |---|---|---|
@@ -59,7 +82,7 @@ ZJ-WFMN-A V1.1 (RGB version)
 |D7 GPIO13|39 PWM3|BLUE|
 
 
-ZJ-WFMN-A V1.1 (RGB version with RF)
+**ZJ-WFMN-A V1.1 (RGB version with IR) alias Arilux LC03**
 
 | Field | Value | Function |
 |---|---|---|
@@ -69,7 +92,7 @@ ZJ-WFMN-A V1.1 (RGB version with RF)
 |D6 GPIO12|38 PWM2|GREEN|
 |D7 GPIO13|39 PWM3|BLUE|
 
-ZJ-WFMN-C V1.1 (monochrome version)
+**ZJ-WFMN-C V1.1 (monochrome version)**
 
 | Field | Value |
 |---|---|
@@ -116,7 +139,7 @@ or like this:
      GPIO_USER,        // GPIO01 Serial RXD and Optional sensor
      GPIO_LED1_INV,    // GPIO02 Blue onboard LED (not soldered)
      GPIO_USER,        // GPIO03 Serial TXD and Optional sensor0
-     GPIO_IRRECV,      // GPIO04 RF receiver input 
+     GPIO_IRRECV,      // GPIO04 IR receiver input 
      GPIO_PWM1,        // GPIO05 RGB LED Green
      0, 0, 0, 0, 0, 0, // Flash connection
      GPIO_PWM2,        // GPIO12 RGB LED Blue
@@ -144,4 +167,13 @@ mosquitto_pub -t 'cmnd/RGBled/rule2' -m 'ON'
 mosquitto_pub -t 'cmnd/RGBled/rule3' -m 'ON'
 ```
 
-The hex codes for the "Data" value come from the data tag when looking at the JSON sent via MQTT. You can also view this data on the Tasmota console screen. From here you can program it to do whatever you want using [Rules](https://github.com/arendst/Sonoff-Tasmota/wiki/Rules).
+The hex codes for the "Data" value come from the data tag when looking at the JSON sent via MQTT. You can also view this data on the Tasmota console screen. From here you can program it to do whatever you want using [Rules](https://github.com/arendst/Tasmota/wiki/Rules).
+
+[LC01-banggood]: http://www.banggood.com/ARILUX-AL-LC01-Super-Mini-LED-WIFI-Smart-RGB-Controller-For-RGB-LED-Strip-Light-DC-9-12V-p-1058603.html?rmmds=search
+[LC02-banggood]: http://www.banggood.com/ARILUX-AL-LC02-Super-Mini-LED-WIFI-APP-Controller-Dimmer-for-RGBW-LED-Strip-Light-DC-9-12V-p-1060222.html
+[LC03-banggood]: http://www.banggood.com/ARILUX-AL-LC03-Super-Mini-LED-WIFI-APP-Controller-Remote-Control-For-RGB-LED-Strip-DC-9-12V-p-1060223.html
+[LC04-banggood]: http://www.banggood.com/ARILUX-AL-LC04-Super-Mini-LED-WIFI-APP-Controller-Remote-Control-For-RGBW-LED-Strip-DC-9-12V-p-1060231.html
+[LC08-banggood]: http://www.banggood.com/ARILUX-AL-LC08-Super-Mini-LED-WIFI-APP-Controller-Dimmer-for-RGBWW-LED-Strip-Light-DC-5-28V-p-1081241.html
+[LC09-banggood]: http://www.banggood.com/ARILUX-AL-LC09-Super-Mini-LED-WIFI-APP-Controller-RF-Remote-Control-For-RGB-LED-Strip-DC9-28V-p-1081344.html
+[LC10-banggood]: http://www.banggood.com/ARILUX-AL-LC10-Super-Mini-LED-WIFI-APP-Controller-RF-Remote-Control-For-RGBW-LED-Strip-DC9-28V-p-1085111.html
+[LC11-banggood]: http://www.banggood.com/ARILUX-AL-LC11-Super-Mini-LED-WIFI-APP-Controller-RF-Remote-Control-For-RGBWW-LED-Strip-DC9-28V-p-1085112.html

@@ -7,11 +7,11 @@ Product page:
 - [Gosund SP111](https://www.gosund.store/)  
 
 Device needs exact calibration with a load >=60 Watt to gain good results!
-For further infos see [Issue #4727](https://github.com/arendst/Sonoff-Tasmota/issues/4727)
+For further infos see [Issue #4727](https://github.com/arendst/Tasmota/issues/4727)
 
 ## Serial Connection
 
-Please see the [Hardware Preparation](https://github.com/arendst/Sonoff-Tasmota/wiki/Hardware-Preparation) page for general instructions.
+Please see the [Hardware Preparation](https://github.com/arendst/Tasmota/wiki/Hardware-Preparation) page for general instructions.
 
 ### Step 1
 **Disconnect device from power source!**
@@ -56,7 +56,7 @@ esptool.py --port COM3 erase_flash
 Flash Tasmota.
 
 ### Step 9
-Select the correct configuration under **Configuration -> Configure Module**
+Select the correct configuration under _Configuration -> Configure Module_
 
 ### As an alternative for steps 2 to 5: 
 The following programming adapter could be an option, which requires no soldering or significant disassembly on the SHP-6.
@@ -76,6 +76,19 @@ It significantly reduces the effort of reflashing multiple SHP-6 units.
 [[https://raw.githubusercontent.com/wiki/RTurala/Sonoff-Tasmota/images/BlitzWolf-SHP6/BW-SHP6-07.jpg|Right side]]
 [[https://raw.githubusercontent.com/wiki/RTurala/Sonoff-Tasmota/images/BlitzWolf-SHP6/BW-SHP6-08.jpg|Back]]
 [[https://raw.githubusercontent.com/wiki/RTurala/Sonoff-Tasmota/images/BlitzWolf-SHP6/BW-SHP6-09.jpg|All parts]]
+
+## Template
+[[https://blakadder.github.io/templates/blitzwolf_SHP6.html]]
+
+## Calibration fine tuning
+Approach the calibration using the Method 2. If not satisfied with the results, you could mod the SMD direct measure resistor or mitigate this using a Tasmota set of rules:
+
+```
+Rule1 ON energy#power<=100 DO Currentcal 2500 BREAK ON energy#power<=500 DO Currentcal 2635 BREAK ON energy#power<=1000 DO Currentcal 2788 BREAK ON energy#power<=1500 DO Currentcal 2942 BREAK ON energy#power<=2000 DO Currentcal 3095 BREAK ON energy#power<=2500 DO Currentcal 3249 BREAK ON energy#power>2500 DO Currentcal 3402 BREAK 
+Rule1 1
+```
+
+Take the CurrentCal values above as a first approach and should be corrected through the Tasmota Method 2 calibration procedure: [[https://github.com/arendst/Tasmota/wiki/Power-Monitoring-Calibration]]
 
 ## Home Assistant configuration 
 ```yaml

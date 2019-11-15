@@ -1,11 +1,10 @@
-Script Language for Tasmota  - An alternative to Tasmota [Rules](Rules).
+# Please use this exact paragraph (formatting and links) at the beginning of an article for a feature that is not included in precompiled builds
 
-[Script Cookbook](Script-Cookbook)
-
-To use, you must compile your own firmware. Add the following compiler directives to `user_config_override.h`:  
+**This feature is not included in precompiled binaries.**    
+To use it you must [compile your build](compile-your-build). Add the following to `user_config_override.h`:
 ```
 #ifndef USE_SCRIPT
-#define USE_SCRIPT  # adds about 17k flash size, variable ram size
+#define USE_SCRIPT  // adds about 17k flash size, variable ram size
 #endif
 #ifdef USE_RULES
 #undef USE_RULES
@@ -18,25 +17,34 @@ These features are enabled by adding the following `#define` compiler directive 
 
 | Feature | Description |
 | -- | -- |
-USE_WEBSEND_RESPONSE | enable receiving the response of a [`WebSend`](Commands#websend) command (received in section E)
-USE_SCRIPT_JSON_EXPORT | enable `>J` section
-USE_SCRIPT_WEB_DISPLAY | enable `>W` section
+USE_BUTTON_EVENT | enable `>b` section (detect button state changes)
+USE_SCRIPT_JSON_EXPORT | enable `>J` section (publish JSON payload on [TelePeriod](Commands#teleperiod))
 USE_SCRIPT_SUB_COMMAND | enables invoking named script subroutines via the Console or MQTT
-USE_SCRIPT_HUE | enable `>H` section
+USE_SCRIPT_HUE | enable `>H` section (Alexa Hue emulation)
+USE_SCRIPT_STATUS | enable `>U` section (receive JSON payloads)
 SUPPORT_MQTT_EVENT | enables support for subscribe unsubscribe  
+USE_SENDMAIL | enable `>m` section and support for sending e-mail   
+USE_SCRIPT_WEB_DISPLAY | enable `>W` section (modify web UI)
 USE_TOUCH_BUTTONS | enable virtual touch button support with touch displays
+USE_WEBSEND_RESPONSE | enable receiving the response of a [`WebSend`](Commands#websend) command (received in section E)
+SCRIPT_STRIP_COMMENTS | enables stripping comments when attempting to paste a script that is too large to fit
 USE_24C256 | enables use of 24C256 I<sup>2</sup>C EEPROM to expand script buffer (defaults to 4k)  
 USE_SCRIPT_FATFS | enables SD card support (on SPI bus). Specify the CS pin number. Also enables 4k script buffer  
 USE_SCRIPT_FATFS_EXT | enables additional FS commands  
 SDCARD_DIR | enables support for web UI for SD card directory upload and download  
+----
 
-<BR><BR>To enter a script, go to `Configuration` =\> `Edit script` in the Tasmota web UI menu
+Scripting Language for Tasmota is an alternative to Tasmota [Rules](Rules).
 
-The maximum script size is 1535 bytes (uses rule set buffers).  
+[Script Cookbook](Script-Cookbook)
+
+To enter a script, go to `Configuration` =\> `Edit script` in the Tasmota web UI menu
+
+The maximum script size is 1535 bytes (uses rule set buffers). If the pasted script is larger than 1535 characters, comments will be stripped to attempt to  make the script fit.  
 
 To save code space almost no error messages are provided. However it is taken care of that at least it should not crash on syntax errors.  
 
-<BR>**Features**
+**Features**
 - Up to 50 variables (45 numeric and 5 strings - this may be changed by setting a compilation `#define` directive)  
 - Freely definable variable names (all variable names are intentionally _**case sensitive**_)  
 - Nested if,then,else up to a level of 8  
@@ -46,6 +54,7 @@ To save code space almost no error messages are provided. However it is taken ca
 - `and` , `or` support  
 - Hexadecimal numbers with prefix `0x` are supported
 - Strings support `+` and `+=` operators  
+- Support for \\n \\r regular expressions on strings
 - String comparison `==`, `!=`  
 - String size is 19 characters (default). This can be increased or decreased by the optional parameter on the `>D` section definition
 
@@ -64,6 +73,7 @@ To save code space almost no error messages are provided. However it is taken ca
 - The script itself can't be specified because the size would not fit the MQTT buffers
 
 **Script Sections**  
+_Section descriptors (e.g., `>E`) are **case sensitive**_  
 >`>D ssize`  
   ssize = optional max string size (default=19)  
   define and init variables here, must be the first section, no other code allowed  
@@ -110,6 +120,22 @@ Remark: hue values have a range from 0-65535. Divide by 182 to assign HSBcolors 
 example:  
 lamp1,E,on=pwr1,hue=hue1,sat=sat1,bri=bri1,ct=ct1  
 
+>`>U`  
+status JSON Messages arrive here
+
+>`>b` _(note lower case)_  
+executed on button state change  
+`bt[x]` read button state (x = `1.. MAX_KEYS`)  
+example:  
+if bt[1]==0  
+then  
+print falling edge of button1  
+endif  
+if bt[1]==1  
+then  
+print rising edge of button1  
+endif 
+  
 >`>J`  
 The lines in this section are published via MQTT in a JSON payload on [TelePeriod](Commands#teleperiod). Requires compiling with `#define USE_SCRIPT_JSON_EXPORT `.  
 
@@ -169,9 +195,11 @@ If a Tasmota `SENSOR` or `STATUS` or `RESULT` message is not generated or a `Var
 `pc[x]` = pulse counter value  (x = 1..4)  
 `tbut[x]` = touch screen button state  (x = 1..N)  
 `sw[x]` = switch state  (x = 1..N)  
+`bt[x]` = button state  (x = 1..N) only valid in section >b  (if defined USE_BUTTON_EVENT)  
 `pin[x]` = GPIO pin level (x = 0..16)  
 `pn[x]` = GPIO for sensor code x. 99 if none  
 `pd[x]` = defined sensor for GPIO x. 999 if none  
+`sht[x]` = shutter position (x = 1..N) (if defined USE_SHUTTER)  
 `gtmp` = global temperature  
 `ghum` = global humidity  
 `gprs` = global pressure  
@@ -220,12 +248,14 @@ Remarks:
 If you define a variable with the same name as a special variable that special variable is discarded  
 
 **Tasmota commands**  
-`=> <command>` Execute \<command>  
+`=> <command>` Execute \<command>  recursion disabled  
+`+> <command>` Execute \<command>  recursion enabled  
 `-> <command>` Execute \<command> - do not send MQTT or log messages (i.e., silent execute - useful to reduce traffic)  
 
 **Variable Substitution**  
 - A single percent sign must be given as `%%`  
 - Variable replacement within commands is allowed using `%varname%`. Optionally, the decimal places precision for numeric values may be specified by placing a digit (`%Nvarname%`, N = `0..9`) in front of the substitution variable (e.g., `Humidity: %3hum%%%` will output `Humidity: 43.271%`)   
+- Linefeed and carriage return may be defined by \n and \r  
 
 **Special** commands:  
 `print` or `=> print` prints to the log for debugging  
@@ -315,7 +345,34 @@ Conditional expressions may be enclosed in parentheses. The statement must be on
 ```
 if ((a==b) and ((c==d) or (c==e)) and (s!="x"))
 ```
+
+**E-mail**  
+`#define USE_SENDMAIL`  
+Enabling this feature also enables [Tasmota TLS](TLS) as `sendmail` uses SSL.  
   
+`sendmail [server:port:user:passwd:from:to:subject] msg`  
+
+Example:  
+`sendmail [smtp.gmail.com:465:user:passwd:sender@gmail.com:rec@gmail.com:alarm] %string%`  
+
+The following parameters can be specified during compilation via `#define` directives in `user_config_override.h`:  
+* `EMAIL_SERVER`  
+* `EMAIL_PORT`  
+* `EMAIL_USER`  
+* `EMAIL_PASSWORD`  
+* `EMAIL_FROM`  
+
+To use any of these values, pass an `*` as its corresponding argument placeholder.  
+Example:  
+`sendmail [*:*:*:*:*:rec@gmail.com:theSubject] theMessage`  
+
+Instead of passing the `msg` as a string constant, the body of the e-mail message may also be composed using the script `>m` _(note lower case)_ section. The specified text in this script section must end with an `#` character. `sendmail` will use the `>m` section if `*` is passed as the `msg` parameter.  
+[Example](Script-Cookbook#Send-e-mail)  
+ 
+**Subscribe, Unsubscribe**  
+`#define SUPPORT_MQTT_EVENT`  
+`subscribe` and `unsubscribe` commands are supported. In contrast to rules, no event is generated but the event name specifies a variable defined in `>D` section and this variable is automatically set on transmission of the subscribed item  
+
 **SD Card Support** (+ 10k flash)  
 `#define USE_SCRIPT_FATFS` `CARD_CS`  
 `CARD_CS` = GPIO of card chip select   
@@ -328,16 +385,16 @@ The script itself is also stored on the SD card with a default size of 4096 char
 
 Enable SD card directory support (+ 1,2k flash)  
 `#define SDCARD_DIR`  
-Shows a web SD card directory (submeu of scripter) where you can upload and download files to/from sd card  
+Shows a web SD card directory (submenu of scripter) where you can upload and download files to/from sd card  
 
 `fr=fo("fname" m)` open file fname, mode 0=read, 1=write (returns file reference (0-3) or -1 for error)  
 `res=fw("text" fr)` writes text to (the end of) file fr, returns number of bytes written  
-`res=fr(svar fr)` reads a string into svar, returns bytes read (string is read until delimiter \t \n \r or eof)  
+`res=fr(svar fr)` reads a string into svar, returns bytes read. String is read until delimiter (\\t \\n \\r) or eof  
 `fc(fr)` close file  
 `ff(fr)` flush file, writes cached data and updates directory  
 `fd("fname")` delete file fname  
 `flx(fname)` create download link for file (x=1 or 2) fname = file name of file to download  
-`fsm` return 1 if filesystem is mounted, (valid sd card found)  
+`fsm` return 1 if filesystem is mounted, (valid SD card found)  
 
 **Extended commands**   (+0,9k flash)  
 `#define USE_SCRIPT_FATFS_EXT`  
@@ -345,7 +402,3 @@ Shows a web SD card directory (submeu of scripter) where you can upload and down
 `frd("fname")` remove directory fname  
 `fx("fname")` check if file fname exists  
 `fe("fname")` execute script fname (max 2048 bytes, script must start with the '>' character on the first line)  
-
-**Subscribe, Unsubscribe**  
-`#define SUPPORT_MQTT_EVENT`  
-`subscribe` and `unsubscribe` commands are supported. In contrast to rules, no event is generated but the event name specifies a variable defined in `>D` section and this variable is automatically set on transmission of the subscribed item

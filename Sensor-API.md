@@ -1,4 +1,4 @@
-This wiki page is an attempt to document the Tasmota sensor API for sensor driver development.
+Tasmota sensor API documentation for sensor driver development.
 
 *	[**Important things to consider**](#important-things-to-consider)
 *	[**API Structure**](#api-structure)
@@ -18,10 +18,33 @@ This wiki page is an attempt to document the Tasmota sensor API for sensor drive
 * While developing you might want to enable additional debugging provided by file ``xdrv_95_debug.ino`` using `#define USE_DEBUG_DRIVER` which provides some commands for managing configuration settings and CPU timing. In addition you can enable define `PROFILE_XSNS_SENSOR_EVERY_SECOND` to profile your drivers duration.
 * Do not assume others will know immediately how to use your addition and know that you will need to write a Wiki for it in the end.
 
-# Directory/file structure
-Sensor libraries are located in the `lib/` directory. Sensor drivers are located in the `sonoff/` directory. The filename of the sensor driver is `xsns_<driver_ID>_<driver_name>.ino`, e.g. `xsns_05_ds18b20.ino` where `<driver_ID>` is a _unique_ number between 01 and 90 and `<driver_name>` is a human-readable name of the driver.
+# Managing a Forked Branch
+If you plan to submit a PR bigger than a simple change in one file, here is a short intro about how to do a clean PR.
 
-Using generic libraries from external sources for sensors should be avoided as far as possible as they usually include code for other platforms and are not always written in an optimised way.
+- fork the Tasmota repository in Github
+- `git clone https://github.com/<github_user>/Tasmota.git` and work on your local copy
+- `git remote add upstream https://github.com/arendst/Tasmota.git`
+- `git checkout development`
+- `git checkout -b <temp_branch>` to create a working branch where you can push commits
+- `git push --set-upstream origin <temp_branch>`
+- work on your local version and push as many commits as you want
+
+When you think it is ready to merge and submit a PR:
+- `git checkout development` to go back to the main branch
+- `git pull upstream development` to update all the latest changes
+- `git push` to update your fork
+- `git checkout -b <pr_branch>` to create a new branch for the final PR
+- `git push --set-upstream origin <pr_branch>`
+- Merge the edits but be sure to remove the history of your local commits
+- `git merge --squash <temp_branch>`
+- `git commit -m "Message"`
+
+Now you have a clean single commit from which you can create the PR on the Tasmota Github.
+
+# Directory/file structure
+Sensor libraries are located in the `lib/` directory. Sensor drivers are located in the `tasmota/` directory. The filename of the sensor driver is `xsns_<driver_ID>_<driver_name>.ino`, e.g. `xsns_05_ds18b20.ino` where `<driver_ID>` is a _unique_ number between 01 and 90 and `<driver_name>` is a human-readable name of the driver.
+
+Using generic libraries from external sources for sensors should be avoided as far as possible as they usually include code for other platforms and are not always written in an optimized way.
 
 # API structure
 ## Pre-processor directives
@@ -202,7 +225,7 @@ It should be wrapped in `#ifdef USE_WEBSERVER ... #endif  // USE_WEBSERVER`
 
 `FUNC_SAVE_BEFORE_RESTART`
 
-This callback ID is called to allow a sensor to prepare for saving configuration changes. To be used to save volatile data just before a restart. Variables can be appended to `struct SYSCFG {} Settings` in file `sonoff/settings.h`.
+This callback ID is called to allow a sensor to prepare for saving configuration changes. To be used to save volatile data just before a restart. Variables can be appended to `struct SYSCFG {} Settings` in file `tasmota/settings.h`.
 
 `FUNC_COMMAND`
 
@@ -243,7 +266,7 @@ if (!strcmp(subStr(sub_string, XdrvMailbox.data, ",", 1),"RESET")) { // Note 1 u
 Or in the case of multiple parameters
 ```c++
 SensorXX mode,1
-if (!strcmp(subStr(sub_string, XdrvMailbox.data, ",", 1),"RESET")) { // Note 1 used for param number
+if (!strcmp(subStr(sub_string, XdrvMailbox.data, ",", 1),"MODE")) { // Note 1 used for param number
   uint8_t mode = atoi(subStr(sub_string, XdrvMailbox.data, ",", 2);  // Note 2 used for param number
 }
 ```
@@ -374,7 +397,7 @@ You may then reference them directly (if the type matches the parameter required
 
 # Keeping ESP8266 code compact
 
-Below are various tips and tricks to keep ESP8266 code compact and save both Flash and Memory. Flash code is limited to 1024k but keep in mind that to allow OTA upgrade, you need Flash memory to contain two firmwares at the same time. To go beyond 512k, you typically use `sonoff-minimal` as an intermediate firmware. `sonoff-minimal` takes roughly 360k, so it's safe not to go `uint32_t` beyond 620k of Flash. Memory is even more limited: 80k. With Arduino Core and basic Tasmota, there are 25k-30k left of heap space. Heap memory is very precious, running out of memory will generally cause a crash.
+Below are various tips and tricks to keep ESP8266 code compact and save both Flash and Memory. Flash code is limited to 1024k but keep in mind that to allow OTA upgrade, you need Flash memory to contain two firmwares at the same time. To go beyond 512k, you typically use `tasmota-minimal` as an intermediate firmware. `tasmota-minimal` takes roughly 360k, so it's safe not to go `uint32_t` beyond 620k of Flash. Memory is even more limited: 80k. With Arduino Core and basic Tasmota, there are 25k-30k left of heap space. Heap memory is very precious, running out of memory will generally cause a crash.
 
 ## About ESP8266
 

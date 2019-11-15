@@ -60,7 +60,7 @@ Note: By default firmware will search for an MQTT broker using mDNS by searching
 
 ### General
 
-See the wiki's https://github.com/arendst/Sonoff-Tasmota/wiki/Commands[command list] for the definitive list of operations that you can perform. The first word in the column marked `Command` is the text that you need to put at the end of a `cmnd` string when you issue a publication message. The second word is the contents of the payload. If there is no second word, you can simply send an empty payload. For example:
+See the wiki's https://github.com/arendst/Tasmota/wiki/Commands[command list] for the definitive list of operations that you can perform. The first word in the column marked `Command` is the text that you need to put at the end of a `cmnd` string when you issue a publication message. The second word is the contents of the payload. If there is no second word, you can simply send an empty payload. For example:
 
 [options="header"]
 |===
@@ -124,7 +124,7 @@ You can turn the Sonoff back off again with:
 
     mosquitto_pub -h control_central -t cmnd/my_house_living_room/power -m 0
 
-If you want to found out what state your sonoff is, issue this command with an empty payload to trigger a status response (see below for how to listen):
+If you want to find out what state your sonoff is, issue this command with an empty payload to trigger a status response (see below for how to listen):
 
     mosquitto_pub -h control_central -t cmnd/my_house_living_room/status -n
 
@@ -191,7 +191,7 @@ if not client.is_connected:
     print("problem connecting to the MQTT server; please check your settings")
     sys.exit(1)
 
-# edit subscribe and publish lines and use yours like "stat/sonoff/POWER"
+# edit subscribe and publish lines and use yours like "stat/tasmota/POWER"
 client.subscribe("stat/my_house_living_room/POWER")
 client.publish("cmnd/my_house_living_room/power","1")
 
@@ -207,7 +207,7 @@ client.publish("cmnd/my_house_living_room/status",None)
 # now wait for a time stamp from the sonoff; this could take an hour
 client.subscribe("tele/my_house_living_room/+")
 
-# if using sonoff-sensors.bin next section will not work unless you replace "STATE" with "SENSOR"
+# if using tasmota-sensors.bin next section will not work unless you replace "STATE" with "SENSOR"
 while 1:
     if last_topic.startswith("tele/") and last_topic.endswith("STATE"):
         locate_time = last_payload.find(b'"Time":')

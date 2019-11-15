@@ -6,7 +6,7 @@ GND - GND
    
 ### Additional Information
 SmartHome is a cheap Sonoff Basic clone, but they still work with Tasmota.   
-More Infos can be found here: [#1474](https://github.com/arendst/Sonoff-Tasmota/issues/1474).  
+More Infos can be found here: [#1474](https://github.com/arendst/Tasmota/issues/1474).  
      
 ### Device Images
 ![1](https://user-images.githubusercontent.com/34961418/34454555-fabcb5ee-ed6d-11e7-9639-e038732a4c1c.jpg)  

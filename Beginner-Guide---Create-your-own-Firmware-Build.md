@@ -27,7 +27,7 @@ You got Atom with Platform.io ready now.
 ## Building the firmware
 First you need to get the Source files from Github.
 
-Go to the [Code Page](https://github.com/arendst/Sonoff-Tasmota/tree/development).
+Go to the [Code Page](https://github.com/arendst/Tasmota/tree/development).
 
 Now you can change the Branch(1). I suggest you to use the development Branch.
 

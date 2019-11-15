@@ -17,20 +17,20 @@ More information about nymea can be found at [the nymea website](https://nymea.i
 # Configuring Sonoff/Tasmota devices for use with nymea
 ## Requirements
 * A working nymea installation (see nymea wiki for install instructions)
-* A Sonoff-Tasmota device connected to the same network as nymea:core
+* A Tasmota device connected to the same network as nymea:core
 
 Once those above requirements are met, use nymea:app to add the sonoff device. Depending how you've set it up it will appear as a switch or light bulb in nymea.
 
 ![From the main page, open the main menu](https://nymea.io/files/images/add-thing1.png)
 ![Select "Configure things"](https://nymea.io/files/images/add-thing2.png)
 ![Click on the + in the upper right corner](https://nymea.io/files/images/add-thing3.png)
-![Find Sonoff-Tasmota in the list](https://nymea.io/files/images/add-thing4.png)
+![Find Tasmota in the list](https://nymea.io/files/images/add-thing4.png)
 ![Enter a name and the IP address, choose the connected device](https://nymea.io/files/images/add-thing5.png)
 ![That's it!](https://nymea.io/files/images/add-thing6.png)
 
 
 # How does it work?
-nymea:core features an internal MQTT broker. There is no need to set up an external MQTT broker. Also, during the setup, nymea will configure the Sonoff-Tasmota device. The only thing required is the IP address of the Sonoff-Tasmota device. Please note that for this to work the nymea internal MQTT broker needs to be enabled. This is the default setting so there should not be the need to manually configure anything unless you've previously disabled the internal MQTT broker.
+nymea:core features an internal MQTT broker. There is no need to set up an external MQTT broker. Also, during the setup, nymea will configure the Tasmota device. The only thing required is the IP address of the Tasmota device. Please note that for this to work the nymea internal MQTT broker needs to be enabled. This is the default setting so there should not be the need to manually configure anything unless you've previously disabled the internal MQTT broker.
 
 # Support, troubleshooting, contributing
-You are welcome to report issues and feature requests in the nymea bug trackers on [nymea:core's github page](https://github.com/guh/nymea) and [the nymea app github page](https://github.com/guh/nymea-app) as well as ask for help or just discuss about Sonoff-Tasmota and nymea in the [nymea forum](https://forum.nymea.io).
+You are welcome to report issues and feature requests in the nymea bug trackers on [nymea:core's github page](https://github.com/guh/nymea) and [the nymea app github page](https://github.com/guh/nymea-app) as well as ask for help or just discuss about Tasmota and nymea in the [nymea forum](https://forum.nymea.io).

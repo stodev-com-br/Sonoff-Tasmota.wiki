@@ -1,12 +1,12 @@
 [Wi-Fi Curtain Motor](https://www.aliexpress.com/item/32957276089.html)
 
-Applicable Tuya Serial Protocols Communication can be found [here](https://github.com/arendst/Sonoff-Tasmota/files/3658412/protocol_CurtainM_20190926.pdf) if you wish to explore and implement the entire functionality.  
+Applicable Tuya Serial Protocols Communication can be found [here](https://github.com/arendst/Tasmota/files/3658412/protocol_CurtainM_20190926.pdf) if you wish to explore and implement the entire functionality.  
 
 Don't forget to share what you have discovered and tested here in wiki :smiley:  
 
 functionId and dpId Setup:  
 ```
-stat/sonoff/RESULT = [{"fnId":11, "dpId":1},{"fnId":12, "dpId":101},{"fnId":13, "dpId":103}]
+stat/tasmota/RESULT = [{"fnId":11, "dpId":1},{"fnId":12, "dpId":101},{"fnId":13, "dpId":103}]
 ```
 
 `55aa0007000501010001010f` -> auto power mode is on (TBD)  

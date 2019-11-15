@@ -16,7 +16,7 @@ Like most devices, GPIO0 has to be held low during power up to get into flash mo
 ![img_3282](https://user-images.githubusercontent.com/1296162/50830740-8b9f2780-12fd-11e9-9a11-9572d9990e44.JPG)
 
 ## Configuration
-Introduced in version [6.4.1.8](https://github.com/arendst/Sonoff-Tasmota/commit/c5f68235700b4447198a9508b709c3e254676114#diff-ddfd77b547e11c4b59fa0d20fddd7f94R1679) as [`YTF IR Bridge (62)`](https://www.aliexpress.com/item/Tuya-universal-Smart-IR-Hub-remote-control-Voice-Control-AC-TV-Work-With-Alexa-Google-Home/32951202513.html)
+Introduced in version [6.4.1.8](https://github.com/arendst/Tasmota/commit/c5f68235700b4447198a9508b709c3e254676114#diff-ddfd77b547e11c4b59fa0d20fddd7f94R1679) as [`YTF IR Bridge (62)`](https://www.aliexpress.com/item/Tuya-universal-Smart-IR-Hub-remote-control-Voice-Control-AC-TV-Work-With-Alexa-Google-Home/32951202513.html)
 
 GPIO | Component | Description
 -- | -- | --
@@ -26,4 +26,4 @@ GPIO | Component | Description
 14 | IRsend (8) | IR Transmitter
 
 ## IR Codes
-[IR Code List](https://github.com/arendst/Sonoff-Tasmota/wiki/Codes-for-IR-Remotes-(for-YTF-IR-Bridge))
+[IR Code List](https://github.com/arendst/Tasmota/wiki/Codes-for-IR-Remotes-(for-YTF-IR-Bridge))

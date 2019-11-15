@@ -1,4 +1,13 @@
-The [I<sup>2</sup>C moisture sensor](https://github.com/Miceuz/i2c-moisture-sensor) is the sensor-only version of the original Chirp! sensor.  
+**This feature is not included in precompiled binaries.**    
+To use it you must [compile your build](compile-your-build). Add the following to `user_config_override.h`:
+```
+#ifndef USE_CHIRP
+#define USE_CHIRP
+#endif
+```
+----
+
+[Chirp! I<sup>2</sup>C moisture sensor](https://github.com/Miceuz/i2c-moisture-sensor) is the sensor-only version of the original Chirp! sensor.  
 
 The "sensor mode only" (without the chirp function) is the preferred sensor variant for Tasmota. It provides additional temperature readings. Chirp! is a plant watering alarm which uses capacitive sensing to measure moisture. It provides ambient light readings and works in Tasmota, but is not the recommended version.  
 
@@ -10,13 +19,6 @@ Additional References:
 Use a standard I<sup>2</sup>C connection plus 3.3V and GND.
 
 ### Device Configuration
-The driver is disabled by default. To use the driver for the sensor add these lines to your `user_config_override.h` and compile a firmware binary.
-```
-#ifndef USE_CHIRP
-#define USE_CHIRP
-#endif
-```
-
 In the Configuration -> Configure Other page, enter and activate  the following template:  
 `{"NAME":"HW-655 PZEM","GPIO":[0,0,0,0,6,5,0,0,0,0,0,0,0],"FLAG":0,"BASE":18}`  
 

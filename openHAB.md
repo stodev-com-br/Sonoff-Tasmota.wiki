@@ -1,10 +1,10 @@
 
 ## openHAB Integration
 
-The "open Home Automation Bus" ([openHAB](http://www.openhab.org/)) is an open source, technology agnostic home automation platform which runs as the center of your smart home. Besides 200 other add-ons for all kinds of technologies, openHAB provides an MQTT add-on ("binding") to interface with systems like Sonoff-Tasmota.
+The "open Home Automation Bus" ([openHAB](http://www.openhab.org/)) is an open source, technology agnostic home automation platform which runs as the center of your smart home. Besides 200 other add-ons for all kinds of technologies, openHAB provides an MQTT add-on ("binding") to interface with systems like Tasmota.
 
 
-By following the guide below you'll be able to observe, control and manage your Sonoff modules from your openHAB system. If you are new to openHAB, please learn about the basic concepts and the initial setup. The below article will not cover any basics which are out of scope to the Sonoff-Tasmota integration.
+By following the guide below you'll be able to observe, control and manage your Sonoff modules from your openHAB system. If you are new to openHAB, please learn about the basic concepts and the initial setup. The below article will not cover any basics which are out of scope to the Tasmota integration.
 
 **Example Result:**
 The screenshot of an openHAB Sitemap below features a few Sonoff modules for lighting, two modified Sonoff Basic with sensors for temperature and humidity readings and two Sonoff Pow for power measurements of a washing machine and dishwasher:
@@ -15,7 +15,7 @@ The screenshot of an openHAB Sitemap below features a few Sonoff modules for lig
 
 * Working openHAB installation (https://www.openhab.org/docs/)
 
-* Configured Sonoff-Tasmota module (i.e. module accessible from your local network)
+* Configured Tasmota module (i.e. module accessible from your local network)
 
 * MQTT broker available (e.g. Eclipse Mosquitto via [openHABian](https://www.openhab.org/docs/installation/openhabian.html))
 
@@ -29,9 +29,9 @@ The screenshot of an openHAB Sitemap below features a few Sonoff modules for lig
 ⇨ [MQTT Binding - Getting Started 101](https://community.openhab.org/t/mqtt-binding-v1-11-getting-started-101/33958)
 
 
-Before continuing, please make sure you assigned **unique MQTT "Topics"** in the Sonoff-Tasmota configuration interface of each pf your devices. The default MQTT topic is "sonoff", in the examples below we will use names like "sonoff-A00EEA".
+Before continuing, please make sure you assigned **unique MQTT "Topics"** in the Tasmota configuration interface of each pf your devices. The default MQTT topic is "sonoff", in the examples below we will use names like "sonoff-A00EEA".
 
-![Example Sonoff-Tasmota MQTT settings](https://community-openhab-org.s3-eu-central-1.amazonaws.com/original/2X/8/8fe9008fb24b0b70e6eddf7cf0f0c70c8ac21b92.png "Example Sonoff-Tasmota MQTT settings")
+![Example Tasmota MQTT settings](https://community-openhab-org.s3-eu-central-1.amazonaws.com/original/2X/8/8fe9008fb24b0b70e6eddf7cf0f0c70c8ac21b92.png "Example Tasmota MQTT settings")
 
 ----
 
@@ -92,7 +92,7 @@ then
             case "queryFW" :
                 actionsBroker.publishMQTT( "cmnd/" + device_id + "/status", "2")
             case "upgrade" : {
-                actionsBroker.publishMQTT( "cmnd/" + device_id + "/otaurl", "http://sonoff.maddox.co.uk/tasmota/sonoff-DE.bin")  // Replace DE with your country code or use sonoff.bin or other tasmota specialized firmware
+                actionsBroker.publishMQTT( "cmnd/" + device_id + "/otaurl", "http://thehackbox.org/tasmota/release/tasmota.bin")  // Replace with your preferred build
                 actionsBroker.publishMQTT( "cmnd/" + device_id + "/upgrade", "1")
             }
         }
@@ -112,9 +112,9 @@ For users that intend to migrate to the new MQTT Binding some examples for the i
 
 In the example configuration you can see a non-default **Full Topic** definition, which is **not** used in the following examples (but which can be recommended).
 
-Simply **set up items** for all Sonoff-Tasmota [MQTT topics](https://github.com/arendst/Sonoff-Tasmota/wiki/MQTT-Features) you are interested in. Examples for most needed topics are given below. Some Sonoff-Tasmota topics are JSON encoded, the `JSONPATH` transformation can be used to extract this data.
+Simply **set up items** for all Tasmota [MQTT topics](https://github.com/arendst/Tasmota/wiki/MQTT-Features) you are interested in. Examples for most needed topics are given below. Some Tasmota topics are JSON encoded, the `JSONPATH` transformation can be used to extract this data.
  
-Additional or further interesting topics are easily identified by reading up on the Sonoff-Tasmota wiki and by subscribing to the modules topics. Subscribe to all topics of one module with the [MQTT wildcard](http://www.hivemq.com/blog/mqtt-essentials-part-5-mqtt-topics-best-practices) topic string `+/sonoff-XYZ/#` (String depends on your user-configured Topic/FullTopic). Configure items for the identified topics similar to the ones below.
+Additional or further interesting topics are easily identified by reading up on the Tasmota wiki and by subscribing to the modules topics. Subscribe to all topics of one module with the [MQTT wildcard](http://www.hivemq.com/blog/mqtt-essentials-part-5-mqtt-topics-best-practices) topic string `+/sonoff-XYZ/#` (String depends on your user-configured Topic/FullTopic). Configure items for the identified topics similar to the ones below.
 
 **Example:**
 MQTT messages published by a Sonoff Pow module are shown below (using [mosquitto_sub](https://mosquitto.org/man/mosquitto_sub-1.html)).
@@ -169,7 +169,7 @@ This it the minimal set of items for the basic functionality of different Sonoff
   ```
 ### Status Topics / Items
 
-It is furthermore recommended, to add the following status items for every Sonoff-Tasmota device.
+It is furthermore recommended, to add the following status items for every Tasmota device.
 
 **sonoff.items:** 
 
@@ -208,7 +208,7 @@ A home automation system setup would not be complete without a certain maintenan
 
 Add the following elements to your openHAB setup to be able to perform actions on your Sonoff modules by the press of a simple sitemap button.
 
-The example below includes upgrading the firmware of all modules. A shoutout to @evilgreen for the idea and a big thanks to @smadds for [providing](https://github.com/arendst/Sonoff-Tasmota/issues/19) the public firmware server used in the example.
+The example below includes upgrading the firmware of all modules. A shoutout to @evilgreen for the idea and a big thanks to @smadds for [providing](https://github.com/arendst/Tasmota/issues/19) the public firmware server used in the example.
 
 ![Sonoff Maintenance Actions](https://community-openhab-org.s3-eu-central-1.amazonaws.com/original/2X/9/97f0bdf6a81ffe94068e596804adf94839a5580b.png)
 
@@ -251,7 +251,7 @@ then
             case "queryFW" :
                 publish("broker", "cmnd/" + device_id + "/status", "2")
             case "upgrade" : {
-                publish("broker", "cmnd/" + device_id + "/otaurl", "http://sonoff.maddox.co.uk/tasmota/sonoff.bin")
+                publish("broker", "cmnd/" + device_id + "/otaurl", "http://thehackbox.org/tasmota/tasmota.bin")
                 publish("broker", "cmnd/" + device_id + "/upgrade", "1")
             }
         }
@@ -271,7 +271,7 @@ Just extend the maintenance setup with the following Item and config:
 **http.cfg:**
 ```java
 # Tasmota Release Status (cached twice a day)
-tasmotaRelease.url=https://api.github.com/repos/arendst/Sonoff-Tasmota/tags
+tasmotaRelease.url=https://api.github.com/repos/arendst/Tasmota/tags
 tasmotaRelease.updateInterval=43200000
 ```
 
@@ -284,4 +284,4 @@ With the item in your sitemap, you will now see the latest release/tag from the 
 
 ## Community Forum
 
-For more openHAB related details and questions, please visit the [openHAB community forum thread on Sonoff and Sonoff-Tasmota](https://community.openhab.org/t/itead-sonoff-switches-and-sockets-cheap-esp8266-wifi-mqtt-hardware/15024/1).
+For more openHAB related details and questions, please visit the [openHAB community forum thread on Sonoff and Tasmota](https://community.openhab.org/t/itead-sonoff-switches-and-sockets-cheap-esp8266-wifi-mqtt-hardware/15024/1).

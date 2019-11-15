@@ -1,6 +1,10 @@
-By default, Both EXPRESSION and IF support is disabled. In order to enable IF support, please add these lines in `user_config_override.h`:  
-- `#define USE_EXPRESSION` // Add support for expression evaluation in rules (+3k2 code, +64 bytes mem)  
-- `#define SUPPORT_IF_STATEMENT` // Add support for IF statement in rules (+4k2 code, -332 bytes mem)  
+**This feature is not included in precompiled binaries.**    
+To use it you must [compile your build](compile-your-build). Add the following to `user_config_override.h`:
+```
+#define USE_EXPRESSION         // Add support for expression evaluation in rules (+3k2 code, +64 bytes mem)  
+#define SUPPORT_IF_STATEMENT   // Add support for IF statement in rules (+4k2 code, -332 bytes mem)  
+```
+----
 
 ## Major features  
 - Support IF, ELSEIF, ELSE  
@@ -27,7 +31,7 @@ Note: All the commands executed _**within an IF block**_ are performed via `Back
 - `<statement>` {`;` `<statement>`}  
 
 `<statement>`  
-- {`<Sonoff-Tasmota-command>` | `<if-statement>`}  
+- {`<Tasmota-command>` | `<if-statement>`}  
 
 ## In English
 IF statement supports 3 formats:  
@@ -37,15 +41,27 @@ IF statement supports 3 formats:
 
 `<condition>` is a logical expression, for example:  
 - `VAR1>=10`  
-- Multiple comparison expression with logical operator `AND` or `OR` between them. `AND` has higher priority than `OR`. For example:  
+- Multiple comparison expressions with logical operator `AND` or `OR` between them. `AND` has higher priority than `OR`. For example:  
 `UPTIME>100 AND MEM1==1 OR MEM2==1`  
 Parenthesis can be used to change the priority of logical expression. For example:  
 `UPTIME>100 AND (MEM1==1 OR MEM2==1)`  
+- The following variables can be used in `<condition>`:  
+
+  Symbol|Description
+  -|-
+  VAR\<x>|variable (\<x> = `1..MAX_RULE_VARS`, e.g., `VAR2`)
+  MEM\<x>|persistent variable (\<x> = `1..MAX_RULE_MEMS`, e.g., `MEM3`)
+  TIME|minutes past midnight
+  UPTIME|uptime minutes
+  UTCTIME|UTC time, UNIX timestamp, seconds since 01/01/1970
+  LOCALTIME|local time, UNIX timestamp
+  SUNRISE|current sunrise time (minutes past midnight)
+  SUNSET|current sunset time (minutes past midnight)
 
 `<statement-list>`  
-- A Sonoff-Tasmota command (e.g.,`LedPower on`)  
+- A Tasmota command (e.g.,`LedPower on`)  
 - Another IF statement (`IF ... ENDIF`)  
-- Multiple Sonoff-Tasmota commands or IF statements separated by `;`. For example:  
+- Multiple Tasmota commands or IF statements separated by `;`. For example:  
   `Power1 off; LedPower on; IF (Mem1==0) Var1 Var1+1; Mem1 1 ENDIF; Delay 10; Power1 on`  
   `Backlog` is implied and is not required (saves rule set buffer space).  
 

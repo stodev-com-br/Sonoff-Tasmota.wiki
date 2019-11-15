@@ -30,5 +30,6 @@ Changing TOPIC can be done online using the fallback topic and is only needed on
 - To stop saving power changes only to Flash or Spiffs use command ```SetOption0 off```. This will disable the relay from returning to the same state after power on UNLESS you use the MQTT retain flag in which case the MQTT broker will send the last known MQTT state on restart or power on. The command ```ButtonRetain on``` will configure the button to send a MQTT command with Topic and the MQTT retain flag set.
 
 ## 3D Printed Cases
+Don't have 3D printer? Depending on where you live, you may be able to find a third party to print the model for you. Some schools and public libraries provide printing services. Search for a printing service using [3D Hubs](https://www.3dhubs.com/) or send your design to a service like [Shapeways](https://www.shapeways.com/).  
 - [**Thingiverse**](https://www.thingiverse.com/search?q=tasmota&dwh=375b8ac9ddc286e)
 - [**Yeggi**](https://www.yeggi.com/q/sonoff/)

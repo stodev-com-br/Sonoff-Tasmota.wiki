@@ -6,13 +6,13 @@ Starting version 6.5.0.15, there are major changes to TLS to make it lighter in 
 
 > Note: If you are upgrading from a previous TLS activated version, there are breaking changes in the way Fingerprints are calculated, read below.
 
-At the TASMOTA configuration, you need to enable to use the TLS Version. This is done by enable `#define USE_MQTT_TLS` in `sonoff/my_user_config.h` and change the port number to `8883`.
+At the TASMOTA configuration, you need to enable to use the TLS Version. This is done by enable `#define USE_MQTT_TLS` in `user_config_override.h` and change the port number to `8883`.
 
-If you are using Letsencrypt to generate your server certificates, you should activate `#define USE_MQTT_TLS_CA_CERT`. Tasmota will transparently check the server's certificate with Letsencrypt CA. If you are generating self-signed certificates or prefer fingerprints, read below.
+If you are using LetsEncrypt to generate your server certificates, you should activate `#define USE_MQTT_TLS_CA_CERT`. Tasmota will transparently check the server's certificate with LetsEncrypt CA. If you are generating self-signed certificates or prefer fingerprints, read below.
 
 ### Fingerprint validation
 
-The fingerprint is now calculated on the server's Public Key and no longer on its Certificate. The good news is that Public Keys tend to change far less often than certificates, i.e. Letscencrypt triggers a certificate renewal every 3 months, the Public Key fingerprint will not change after a certificate renewal. The bad news is that there is no simple command to retrieve the server's Public Key fingerprint.
+The fingerprint is now calculated on the server's Public Key and no longer on its Certificate. The good news is that Public Keys tend to change far less often than certificates, i.e. LetsEncrypt triggers a certificate renewal every 3 months, the Public Key fingerprint will not change after a certificate renewal. The bad news is that there is no simple command to retrieve the server's Public Key fingerprint.
 
 So to simplify your task, we have added two more options: 1/ auto-learning of the fingerprint, 2/ disabling of the fingerprint validation altogether.
 
@@ -43,7 +43,7 @@ Starting with 6.5.0.15, AxTLS has been replaced with [BearSSL](https://bearssl.o
 The main limitations are:
 
 - Your SSL/TLS server must support TLS 1.2 and the `RSA_WITH_AES_128_GCM_SHA256` cipher - which is the case with the default Mosquitto configuration
-- The server certificate must have an RSA private key (max 2048 bits) and the certificate must be signed with RSA and SHA256 hash. This is the case with default Letsencrypt certificates.
+- The server certificate must have an RSA private key (max 2048 bits) and the certificate must be signed with RSA and SHA256 hash. This is the case with default LetsEncrypt certificates.
 - Your SSL/TLS should support TLS 1.2 MFLN to limit buffer to 1024 bytes. If MFLN is not supported, it will still work well, as long as the server does not send any message above 1024 bytes (which should be ok, since Tasmota cannot parse MQTT messages above 1024 bytes)
 
 -----------
@@ -58,10 +58,10 @@ Thanks to BearSSL's compactness and aggressive optimization, the minimal TLS con
 Here are the tips and tricks used to reduce Flash and Memory:
 
 * **MFLN** (Maximum Fragment Length Negotiation): TLS normally uses 16k buffers for send and receive. 32k looks very small on a server, but immensely huge for ESP8266. TLS 1.2 introduced MFLN, which allows the TLS Client to reduce both buffers down to 512 bytes. MFLN is not widely supported yet, but it is by recent OpenSSL versions and by AWS IoT. This is a huge improvement in memory footprint. If your server does not support MFLN, it will still work as long as the messages sent by the server do not exceed the buffer length. In Tasmota the buffer length is 1024 bytes for send buffer and 1024 bytes for receive buffer. Going below creates message fragmentation and much longer TLS connection times (above 3s). If your server does not support MFLN, you'll see a message to that effect in the logs.
-* **Max Certicate size**: BearSSL normally supports server certificates of up to RSA 4096 bits and EC 521 bits. These certificates are very uncommon currently. To save extra memory, the included BearSSL library is trimmed down to maximum RSA 2048 bit certificate and EC 256 bit certificate. This should not have any impact for you.
+* **Max Certificat size**: BearSSL normally supports server certificates of up to RSA 4096 bits and EC 521 bits. These certificates are very uncommon currently. To save extra memory, the included BearSSL library is trimmed down to maximum RSA 2048 bit certificate and EC 256 bit certificate. This should not have any impact for you.
 * **EC private key**: AWS IoT requires the client to authenticate with its own Private Key and Certificate. By default AWS IoT will generate an RSA 2048 bit private key. In Tasmota, we moved to an EC (Elliptic Curve) Private Key of 256 bits. EC keys are much smaller, and handshake is significantly faster. Note: the key being 256 bits does not mean it's less secure than RSA 2048, it's actually the opposite.
-* **Single Cipher**: to reduce code size, we only support a single TLS cipher and embed only the code strictly necessary. When using TLS (e.g. Letsencrypt on Mosquitto) the supported cipher is `RSA_WITH_AES_128_GCM_SHA256` which is a very commonly supported cipher. For AWS IoT, the only supported cipher is `ECDHE_RSA_WITH_AES_128_GCM_SHA256` which is one of the recommended ciphers. Additionally, ECDHE offers Perfect Forward Secrecy which means extra security.
-* **Adaptative Thunk Stack**: BearSSL does not allocate memory on its own. It's either the caller's responsibility or memory is taken on the Stack. Stack usage can go above 5k, more than the ESP8266 stack. Arduino created a **Thunk Stack**, a secondary stack of 5.6k, allocated on Heap, and activated when a TLS connection is active. Actually the stack is mostly used during TLS handshake, and much less memory is required during TLS message processing. Tasmota only allocates the Thunk Stack during TLS handshake and switches back to the normal Stack afterwards. See below for details of actual memory usage.
+* **Single Cipher**: to reduce code size, we only support a single TLS cipher and embed only the code strictly necessary. When using TLS (e.g. LetsEncrypt on Mosquitto) the supported cipher is `RSA_WITH_AES_128_GCM_SHA256` which is a very commonly supported cipher. For AWS IoT, the only supported cipher is `ECDHE_RSA_WITH_AES_128_GCM_SHA256` which is one of the recommended ciphers. Additionally, ECDHE offers Perfect Forward Secrecy which means extra security.
+* **Adaptive Thunk Stack**: BearSSL does not allocate memory on its own. It's either the caller's responsibility or memory is taken on the Stack. Stack usage can go above 5k, more than the ESP8266 stack. Arduino created a **Thunk Stack**, a secondary stack of 5.6k, allocated on Heap, and activated when a TLS connection is active. Actually the stack is mostly used during TLS handshake, and much less memory is required during TLS message processing. Tasmota only allocates the Thunk Stack during TLS handshake and switches back to the normal Stack afterwards. See below for details of actual memory usage.
 * **Keys and CA in PROGMEM**: BearSSL was adapted from original source code to push most on the tables and static data into PROGMEM:
 https://github.com/earlephilhower/bearssl-esp8266. Additional work now allows us to put the Client Private Key, Certificate and CA in PROGMEM too, saving at least 3k of Memory.
 
@@ -71,24 +71,24 @@ TLS on Tasmota has been aggressively optimized to use as little memory (heap) as
 
 Memory consumption (nominal):
 
-* BearSSL lib: **1424 bytes** (or 1024 bytes with letsencrypt or regular TLS)
+* BearSSL lib: **1424 bytes** (or 1024 bytes with LetsEncrypt or regular TLS)
 * BearSSL ClientContext: **3440 bytes**
 * Buffers (1024 bytes in + 1024 bytes out + overhead): **2528 bytes**
-* **Total = 7.4k** (or 7.0k with letsencrypt or regular TLS)
+* **Total = 7.4k** (or 7.0k with LetsEncrypt or regular TLS)
 
-Note: if you use USE_WEBSERVER, your impact is lowered by 2k since the Web log buffer is reduced from 4k to 2k. Overall, when activating USE_WEBSERVER, you just see a memory impact of 5.4k.
+Note: if you use `USE_WEBSERVER`, your impact is lowered by 2k since the Web log buffer is reduced from 4k to 2k. Overall, when activating `USE_WEBSERVER`, you just see a memory impact of 5.4k.
 
 Memory needed during connection (TLS handshake - fingerprint validation):
 
-* ThunkStack = **5308 bytes** (or **3608 bytes** with letsencrypt or regular TLS)
+* ThunkStack = **5308 bytes** (or **3608 bytes** with LetsEncrypt or regular TLS)
 * DecoderContext = **1152 bytes**
-* **Total for connection = 6.5k** (or **4.8k** with letsencrypt or regular TLS)
+* **Total for connection = 6.5k** (or **4.8k** with LetsEncrypt or regular TLS)
 
 Memory needed during connection (TLS handshake - full CA validation):
 
-* ThunkStack = **5308 bytes** (or **3608 bytes** with letsencrypt or regular TLS)
+* ThunkStack = **5308 bytes** (or **3608 bytes** with LetsEncrypt or regular TLS)
 * DecoderContext = **3072 bytes**
-* **Total for connection = 8.4k** (or **6.7k** with letsencrypt or regular TLS)
+* **Total for connection = 8.4k** (or **6.7k** with LetsEncrypt or regular TLS)
 
 ### Connection Time
 
@@ -104,33 +104,36 @@ AWS IoT Connection, with EC Private Key, full CA validation (easier to configure
 * **1.0s** at 160MHz
 * **1.8s** at 80 MHz
 
-Letsencrypt based server (Mosquitto for ex), simple fingerprint validation:
+LetsEncrypt based server (Mosquitto for ex), simple fingerprint validation:
 
 * **0.3s** at 160MHz
 * **0.4s** at 80MHz
 
-Letsencrypt based server (Mosquitto for ex), with full CA validation (easier to configure than fingerprint):
+LetsEncrypt based server (Mosquitto for ex), with full CA validation (easier to configure than fingerprint):
 
 * **0.4s** at 160MHz
 * **0.7s** at 80MHz
 
 ### TLS Troubleshooting
 
-Here are the most common TLS errors:
+Here are the most common TLS errors:  
 
 Error code | Description
-:---		 | :---
+|---:|:---
 | -1002 | Cannot connect to TCP port |
-| -1000 | Out of memory error |
+| -1000 | Out of memory error |
 | 1 | Bad fingerprint |
-| 62 | X509 not trusted, the server certificate is not signed by the CA (AWS IoT or Letsencrypt) |
+| 23 | The server's public key is too large. Tasmota TLS is limited to 2048 RSA keys |
+| 62 | X509 not trusted, the server certificate is not signed by the CA (AWS IoT or LetsEncrypt) |
 | 298 | Missing client private key |
+
+[Additional `BR_ERR*` error codes](https://www.bearssl.org/gitweb/?p=BearSSL;a=blob;f=inc/bearssl_ssl.h)  
 
 -----------
 
 ### Below are the instructions of pre-6.5.0.15 versions.
 
-Before v 6.5.0.15: to the value you're getting from the mosquitto server. To get the fingerprint you can use the following command on your MQTT server:
+Before v 6.5.0.15: to the value you're getting from the Mosquitto server. To get the fingerprint you can use the following command on your MQTT server:
 
 ```
 openssl s_client -connect localhost:8883 < /dev/null 2>/dev/null | openssl x509 -fingerprint -noout -in /dev/stdin
@@ -148,4 +151,4 @@ Tasmota requires the fingerprint expressed as 20 space separated bytes
 A5 02 FF 13 99 9F 8B 39 8E F1 83 4F 11 23 65 0B 32 36 FC 07
 ```
 
-Note that when you create your certificate, you should make sure to set the CN field to the value of MQTT_HOST. Setting your CN to a domain name but your MQTT_HOST to an IP address will cause the signature verification on the sonoff to fail.
+Note that when you create your certificate, you should make sure to set the CN field to the value of MQTT_HOST. Setting your CN to a domain name but your MQTT_HOST to an IP address will cause the signature verification on the Tasmota device to fail.

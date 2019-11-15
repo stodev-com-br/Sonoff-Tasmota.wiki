@@ -1,4 +1,4 @@
-<img align=right src=https://cdn.itead.cc/media/catalog/product/cache/1/thumbnail/160x160/9df78eab33525d08d6e5fb8d27136e95/s/o/sonoff_t1_000.jpg>
+<img align=right src=https://user-images.githubusercontent.com/5904370/68094662-211a3200-fea3-11e9-8ec8-e073fcc1acce.png width=250>
 
 Sonoff-T1 seems to be an evolution of Sonoff Touch and exists in one, two or three button variations and contains a 433MHz receiver.
 
@@ -9,7 +9,7 @@ Based on the ESP8285, but using a Silabs EFM8BB1 microcontroller to extend the n
 * [SYN470R Data Sheet](https://www.birdandgua.net/bird/wp-content/uploads/2016/09/SYN470R-Synoxo.pdf)
 ## Read before flashing
 Tasmota has functionality to perform special actions on multiple button presses and long press for 40 seconds resets firmware to default. This will cause the T1 board to reset if relay board is not connected, because long press on Button1 will be detected.
-**To avoid this, use command [`SetOption13 1`](https://github.com/arendst/Sonoff-Tasmota/wiki/Commands#setoption13) immediately after flashing Tasmota.**
+**To avoid this, use command [`SetOption13 1`](https://github.com/arendst/Tasmota/wiki/Commands#setoption13) immediately after flashing Tasmota.**
 
 When powered solely with 3.3v from the serial-to-USB adapter long press will be detected by Tasmota on Button1.
 
@@ -101,10 +101,17 @@ The jump-wire method to enter the flash mode:
 ![](https://user-images.githubusercontent.com/36041520/50041600-25bad980-008a-11e9-840b-86e431c12968.jpg)
 
 
+## Sonoff TX US 2/3 Gang
+The PCB layout for the TX/T0 model (vertical, black or white face-plate with squared-off, LED-lit buttons) is different again from the original T1.  There is no TP2/GPIO0 test point on the back of the PCB and R19 has moved.  The basic instructions for flashing the T1 (with a USB adapter) still work.
+
+![Location of R19/GPIO0 on TX US 2/3 gang](https://www.pucebaboon.com/Sonoff/Sonoff-TXT0_GPIO0.jpg)
+
+
 ## 
 It seems that Sonoff is trying to seal off the ESP using some glue see image:
 
 ![Glue on the chip](https://i.postimg.cc/Y2YrTG5S/IMG-20180910-233750.jpg)
+
 
 ## 433MHz remote
 
@@ -112,6 +119,7 @@ The Tasmota firmware is compatible with the RF remote feature built in to the T1
 Pairing a new remote is the same procedure as a stock Sonoff, i.e., hold the desired button on your sonoff until you are 
 given 1 beep (approx 7 seconds), press the button on your RF remote. The Sonoff will beep to confirm the pairing.
 To unpair a remote, press until you are given 2 beeps, press the button on your RF remote. The Sonoff will beep to confirm the unpairing.
+
 
 ### Circuit
 ESP8285
@@ -147,6 +155,11 @@ P1,5 ESP8285 GPIO10
 P1,6 ESP8285 EXT_RSTB (RESET)
 ```
 
+## Ghost Switching
+Some of these devices are prone to hardware ghost switching. You may need to experiment with `ButtonDebounce` and `SetOption40` to reduce or eliminate these issues.  
+
+Also, during the flashing process, you may have soldered a lead to GPIO0 in order to connect it to GND for putting the ESP into programming mode. If there are any random oscillations on GPIO0, this can trigger the relay. The contacts on the PCB are very close together. Check that you don't have any stray solder to another contact. Even if there isn't contact, over time heat and humidity can cause any residual flux to become resistive and allow conductivity. Be sure to clean everything after removing any leads.
+
 ## Known so far
 * When pushing a button, the touch chip lift the power high to the EFM8BB1, and the EFM8BB1 chip ties the signal line for each button low, for the full duration of the keypress. Debouncing is not needed.
 * 433MHz remotes are compatible with the Tasmota firmware
@@ -179,3 +192,10 @@ The Sonoff T1 EU with 1 to 3 gang is fully supported by Tasmota starting with ve
 * [Itead Shop](https://www.itead.cc/smart-home/sonoff-t1-us.html)
 
 The Sonoff T1 US with 1 to 3 gang was launched March 2018. 
+
+## Sonoff TX US
+
+* [Itead Product Page](https://sonoff.tech/product/wifi-smart-wall-swithes/tx-series)
+* [Itead Shop](https://www.itead.cc/smart-home/sonoff-tx-series-wifi-smart-wall-switches.html)
+
+

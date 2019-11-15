@@ -16,7 +16,7 @@ You may wish to create a subfolder for the firmware files.
 
 Use the IP address of this local web server to OTA flash Tasmota. You can determine your IP address [here](https://www.whatismybrowser.com/detect/what-is-my-local-ip-address). For example,  
 ```bash
-http://192.168.1.123/sonoff-basic.bin
+http://192.168.1.123/tasmota-basic.bin
 ```
 
 Issue this command to stop the web server when your are done flashing:  

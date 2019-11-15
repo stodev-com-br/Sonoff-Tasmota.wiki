@@ -1,6 +1,6 @@
 How to setup and configure Esptool for Tasmota upload.
 
-The information below is for the Python version of esptool - If you want to use the Windows/Linux/OSX(MAC) executable version of esptool (as would be included in Arduino ESP8266 cores) then please go to the [esptool executable (non-python)](https://github.com/arendst/Sonoff-Tasmota/wiki/Esptool#esptool-executable-windows--linux) section at the bottom.
+The information below is for the Python version of esptool - If you want to use the Windows/Linux/OSX(MAC) executable version of esptool (as would be included in Arduino ESP8266 cores) then please go to the [esptool executable (non-python)](https://github.com/arendst/Tasmota/wiki/Esptool#esptool-executable-windows--linux) section at the bottom.
 
 ## Download Esptool
 If you do not have an installed copy of Python 2.x or 3.x download and install it from https://www.python.org/.
@@ -13,7 +13,7 @@ Go to the known folder and install Esptool with command ``python setup.py instal
 Packages for Esptool are maintained for [Debian](https://packages.debian.org/stretch/esptool) and [Ubuntu](https://packages.ubuntu.com/cosmic/esptool) and can be installed with `sudo apt install esptool`.
 
 ## Download Tasmota
-Download the latest Tasmota release firmware file [sonoff.bin](https://github.com/arendst/Sonoff-Tasmota/releases) to a known folder. A second source is [thehackbox](http://thehackbox.org/tasmota/release/) This source can be used for OTA too.
+Download the latest Tasmota release firmware file [tasmota.bin](https://github.com/arendst/Tasmota/releases) to a known folder. A second source is [thehackbox](http://thehackbox.org/tasmota/release/) This source can be used for OTA too.
 
 ## Upload Tasmota
 
@@ -55,10 +55,10 @@ NOTE2: It only takes a few seconds to erase 1M of flash.
 ### Upload firmware
 Ensure the device is in firmware upload mode.
 
-Load the downloaded Tasmota firmware file *sonoff.bin* with the following command:
+Load the downloaded Tasmota firmware file *tasmota.bin* with the following command:
 
 ```
-esptool.py --port COM5 write_flash -fs 1MB -fm dout 0x0 sonoff.bin
+esptool.py --port COM5 write_flash -fs 1MB -fm dout 0x0 tasmota.bin
 ```
 NOTE1: When the command completes the device is out of firmware upload mode!
 
@@ -74,11 +74,11 @@ For the purpose of simplicity only the Windows version will be explained here, b
 
 Download the latest release from [https://github.com/igrr/esptool-ck/releases](https://github.com/igrr/esptool-ck/releases) and extract the compressed file to a known location.
 
-### Download Sonoff-Tasmota
+### Download Tasmota
 
-Download the latest Tasmota release firmware file [sonoff.bin](https://github.com/arendst/Sonoff-Tasmota/releases) to a known folder (The same folder as where you have the esptool executable will work well for this process to be simpler)
+Download the latest Tasmota release firmware file [tasmota.bin](https://github.com/arendst/Tasmota/releases) to a known folder (The same folder as where you have the esptool executable will work well for this process to be simpler)
 
-If you want features from the current development codebase which has not been included in the last release please download this [sonoff.bin](http://thehackbox.org/tasmota/) to a known folder (The same folder as where you have the esptool executable will work well for this process to be simpler)
+If you want features from the current development codebase which has not been included in the last release please download this [tasmota.bin](http://thehackbox.org/tasmota/) to a known folder (The same folder as where you have the esptool executable will work well for this process to be simpler)
 
 The information posted further up in this Wiki for placing the device into bootload / firmware upgrade mode may be followed as this process does not change irrespective whether you use the Python or executable version of esptool.
 
@@ -90,6 +90,6 @@ Erase the flash completely with the following command (substituting the COM port
 
 Once the erase is complete, reset your device back into programming mode and then upload the firmware using the following command
 
-`esptool -cp COM3 -cb 115200 -bm dout -cf sonoff.bin -v`
+`esptool -cp COM3 -cb 115200 -bm dout -cf tasmota.bin -v`
 
 

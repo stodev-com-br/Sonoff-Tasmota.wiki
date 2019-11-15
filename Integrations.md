@@ -10,12 +10,12 @@ Tasmota integrates with many home automation systems by allowing control and rep
   - [**Manual configuration (Legacy)**](Home-Assistant-‐-Manual-Config-(Legacy))
 - [**HomeBridge**](Homebridge)
 - [**HomeSeer**](HomeSeer)
-- [**IOBroker**](https://github.com/arendst/Sonoff-Tasmota/issues/3769)
+- [**IOBroker**](https://github.com/arendst/Tasmota/issues/3769)
 - [**IP-Symcon**](IP-Symcon)
-- [**KNXnet/IP**](https://github.com/arendst/Sonoff-Tasmota/wiki/KNX-Features)
+- [**KNXnet/IP**](KNX-Features)
 - [**NodeRed Examples**](NodeRed)
 - [**nymea**](nymea)
-- [**OctoPrint**](https://github.com/arendst/Sonoff-Tasmota/wiki/Octoprint)
+- [**OctoPrint**](Octoprint)
 - [**OpenHAB**](openHAB)
 - [**ʘttʘ**](otto)
 - [**SmartThings**](https://github.com/BrettSheleski/SmartThingsPublic/blob/master/devicetypes/brettsheleski/sonoff-tasmota.src/readme.md)
@@ -24,6 +24,6 @@ Tasmota integrates with many home automation systems by allowing control and rep
 ## Device management
 Independently developed programs to manage Tasmota devices.
 
-- [**Tasmota Device Locator**](http://tasmota.simplethings.work)
-- [**Tasmota Device Manager**](https://github.com/arendst/Sonoff-Tasmota/wiki/Tasmota-Device-Manager)
-- [**TasmoAdmin**](https://github.com/arendst/Sonoff-Tasmota/wiki/TasmoAdmin)
+- [**Tasmota Device Locator**](Tasmota-Device-Locator)
+- [**Tasmota Device Manager**](Tasmota-Device-Manager)
+- [**TasmoAdmin**](TasmoAdmin)

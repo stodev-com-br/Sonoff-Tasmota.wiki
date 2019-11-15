@@ -79,7 +79,7 @@ So if soldering isn't your bag, there are a few connection points that you can g
 
 The process for building the firmware for the HuaFan is basically the same as for the Sonoff but with a few additional steps.
 
-Firstly, make sure that you have installed release 5.5.0 of Sonoff-Tasmota or later and that you have completed all of the standard preparation tasks mentioned in the Wiki.
+Firstly, make sure that you have installed release 5.5.0 of Tasmota or later and that you have completed all of the standard preparation tasks mentioned in the Wiki.
 
 Next, you should ensure that you have installed version 2.4.0-rc1 or later of ESP8266/Arduino core that includes support for the 40MHz crystal used by the HuaFan. Installation instructions can be found [here](https://github.com/esp8266/Arduino/releases) but are essentially as follows:
 - Start Arduino and open Preferences window.

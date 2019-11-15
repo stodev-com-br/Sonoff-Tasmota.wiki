@@ -10,7 +10,7 @@ Most ESP82xx based devices are able to run Tasmota. The devices listed below com
 - [**Sonoff Dual R2**](sonoff-dual-R2)
 - [**Sonoff iFan02**](Sonoff-iFan02)
 - [**Sonoff iFan03**](Sonoff-iFan03)
-- [**Sonoff Mini**](Sonoff-DIY)
+- [**Sonoff Mini**](Sonoff-Mini)
 - [**Sonoff Pow**](sonoff-pow)
 - [**Sonoff Pow R2**](sonoff-Pow-R2)
 - [**Sonoff PSA**](Sonoff-PSA)
@@ -59,4 +59,6 @@ Most ESP82xx based devices are able to run Tasmota. The devices listed below com
 - [**Wemos D1 Mini**](Wemos-D1-Mini)
     - [**Flashing**](Wemos-D1-Mini#flashing-wemos-with-tasmota)
     - [**Configuration**](Wemos-D1-Mini#generic-module)
-    - [**Usable Pins**](Expanding-Sonoffs#usable-pins)
+    - [**Usable Pins**](Expanding-Tasmota#usable-pins)
+
+See "[Other Devices](Other-Devices)" for a list of flashing guides for other miscellaneous ESP82xx devices.

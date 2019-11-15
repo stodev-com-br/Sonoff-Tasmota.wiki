@@ -2,8 +2,6 @@
 
 > New Modules are added to Tasmota only if a device requires additional code for new functions. Use [Templates](Templates) first to configure your device if it's not in the module list.
 
-**Serial logging** is disabled by the Tasmota code for several modules and components (e.g., Sonoff POW, Sonoff S31, Sonoff Dual (v1), Tuya dimmers, PZEM components, etc.). Serial communication is used by these devices to transfer the data from the MCU chip to the ESP chip. Do not enable serial logging ([SerialLog 0](Commands#seriallog)) on these devices. It can cause the device software to crash.
-
 **Configure Module** page in the WebUI is used to configure your device as one of the modules **and** to [configure additional components](components) connected to one of the free GPIO pins of the device.
 > Use Generic module (`Module 18`) to have almost all GPIO pins available.
 
@@ -65,7 +63,7 @@ Each module is assigned a number which is used in [Template configuration](templ
 <a id="ObiSocket">	</a>	51	|	Obi Socket	|	
 <a id="Teckin">	</a>	52	|	Teckin	|	
 <a id="APLICWDP303075">	</a>	53	|	APLIC WDP303075	|	
-<a id="TuyaDimmer">	</a>	54	|	Tuya Dimmer	|	Enable and process data via software or hardware serial interface using component 107 and 108. Change the baud rate to 9600 bps. Process all buttons
+<a id="TuyaMCU">	</a>	54	|	TuyaMCU	|	Enable and process data via software or hardware serial interface using component 107 and 108. Change the baud rate to 9600 bps. Process all buttons
 <a id="GosundSP1v23">	</a>	55	|	Gosund SP1 v23	|	
 <a id="ArmtronixDimmers">	</a>	56	|	Armtronix Dimmers	|	Enable and process data via software or hardware serial interface using component 148 and 149. Change baudrate to 115200 bps.
 <a id="SK03OutdoorTuya">	</a>	57	|	SK03 Outdoor (Tuya)	|	
@@ -83,3 +81,6 @@ Each module is assigned a number which is used in [Template configuration](templ
 <a id="SYF05">	</a>	69	|	SYF05	|	
 <a id="SonoffL1">	</a>	70	|	Sonoff L1	|	
 <a id="SonoffIFan03">	</a>	71	|	Sonoff iFan03	|	
+<a id="EXSDimmer">	</a>	72	|	EX-Store Dimmer	|	
+
+**Serial logging** is disabled by the Tasmota code for several modules and components (e.g., Sonoff POW, Sonoff S31, Sonoff Dual (v1), Tuya dimmers, PZEM components, etc.). Serial communication is used by these devices to transfer the data from the MCU chip to the ESP chip. Do not enable serial logging ([SerialLog 0](Commands#seriallog)) on these devices. It can cause the device software to crash.

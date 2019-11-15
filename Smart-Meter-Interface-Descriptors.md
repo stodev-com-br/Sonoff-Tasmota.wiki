@@ -3,7 +3,8 @@
 - [Hager EHZ161 (OBIS)](#Hager-EHZ161-OBIS)
 - [COMBO Meter (Water,Gas,SML)](#COMBO-Meter-WaterGasSML)
 - [WOLF CSZ 11/300 Heater](#WOLF-CSZ-11300-Heater)
-- [SDM530 (MODBUS)](#MODBUS-Device)
+- [SDM530 (MODBUS)](#SDM530)
+- [Janitza B23 (MODBUS)](#Janitza-B23)
 - [Hager EHZ363 (SML) with daily values](#Hager-EHZ363-SML-with-daily-values)
 ------------------------------------------------------------------------------
 
@@ -38,10 +39,10 @@
 >`>M 1`  
 +1,3,o,0,9600,OBIS  
 >
->1,1-0:1.8.1*255(@1,Total consumption,KWh,Total_in,4  
-1,1-0:2.8.1*255(@1,Total Feed,KWh,Total_out,4  
+>1,1-0:1.8.1\*255(@1,Total consumption,KWh,Total_in,4  
+1,1-0:2.8.1\*255(@1,Total Feed,KWh,Total_out,4  
 1,=d 2 10 @1,Current consumption,W,Power_curr,0  
-1,1-0:0.0.0*255(@#),Meter Nr,, Meter_number,0  
+1,1-0:0.0.0\*255(@#),Meter Nr,, Meter_number,0  
 \#  
 
 [Back To Top](#top)
@@ -60,9 +61,9 @@
 +2,4,c,0,50,GAS  
 +3,3,s,0,9600,SML  
 >
->1,1-0:1.8.0*255(@10000,Water reading,cbm,Count,4  
+>1,1-0:1.8.0\*255(@10000,Water reading,cbm,Count,4  
 2,=h==================  
-2,1-0:1.8.0*255(@100,Gas reading,cbm,Count,3  
+2,1-0:1.8.0\*255(@100,Gas reading,cbm,Count,3  
 3,77070100010800ff@1000,Total consumption,KWh,Total_in,3  
 3,=h==================  
 3,77070100100700ff@1,Current consumption,W,Power_curr,2  
@@ -117,6 +118,7 @@
 ------------------------------------------------------------------------------
 
 #### MODBUS Device
+#### SDM530
 
 >`>D`  
 
@@ -124,9 +126,10 @@
 =>sensor53 r
 
 >`>M 1` 
+ 
 +1,3,m,0,9600,MODBUS,1,1,01040000,01040002,01040004,01040006,01040008,0104000a,0104000c,0104000e,01040010  
->
->1,010404ffffffffxxxx@i0:1,Voltage P1,V,Voltage_P1,2  
+ 
+1,010404ffffffffxxxx@i0:1,Voltage P1,V,Voltage_P1,2  
 1,010404ffffffffxxxx@i1:1,Voltage P2,V,Voltage_P2,2  
 1,010404ffffffffxxxx@i2:1,Voltage P3,V,Voltage_P3,2  
 1,010404ffffffffxxxx@i3:1,Current P1,A,Current_P1,2  
@@ -136,6 +139,35 @@
 1,010404ffffffffxxxx@i7:1,active Power P2,W,Power_P2,2  
 1,010404ffffffffxxxx@i8:1,actibe Power P3,W,Power_P3,2  
 \#  
+
+[Back To Top](#top)
+
+------------------------------------------------------------------------------
+
+
+#### Janitza B23
+
+>`>D`
+
+>`>B`
+
+=>sensor53 r
+
+>`>M 1` 
+> 
++1,3,m,0,9600,Janiza,1,1,01034A38,01034A3A,01034A3C,01034A4C,01034A4E,01034A50,01034A72,01034A7A,01034A82
+>
+1,010304ffffffffxxxx@i0:1,Voltage L1-N,V,Voltage_L1-N,2
+1,010304ffffffffxxxx@i1:1,Voltage L2-N,V,Voltage_L2-N,2
+1,010304ffffffffxxxx@i2:1,Voltage L3-N,V,Voltage_L3-N,2
+1,010304ffffffffxxxx@i3:1,Real power L1-N,W,Real_power_L1-N,2
+1,010304ffffffffxxxx@i4:1,Real power L2-N,W,Real_power_L2-N,2
+1,010304ffffffffxxxx@i5:1,Real power L3-N,W,Real_power_L3-N,2
+1,010304ffffffffxxxx@i6:1,Real energy L3,Wh,Real_energy_L3,2
+1,010304ffffffffxxxx@i7:1,Real energy L3-consumed,Wh,Real_energy_L3_consumed,2
+1,010304ffffffffxxxx@i8:1,Real energy L3-delivered,Wh,Real_energy_L3_delivered,2
+2,1-0:1.8.0*255(@100,Zählerstand,cbm,Count,3
+\#
 
 [Back To Top](#top)
 

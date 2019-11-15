@@ -1,7 +1,7 @@
 [Home Assistant](https://home-assistant.io/) (Hass) is an open-source home automation platform running on Python 3.
 
 **Important:** The information on this page is related to:
- - Sonoff-Tasmota development version 6.3.0.**17** (2018-12-13) or later
+ - Tasmota development version 6.3.0.**17** (2018-12-13) or later
    - **Version 6.3.0 will NOT work**
  - Home Assistant 0.84.2 or later
 
@@ -17,7 +17,7 @@ This can be done either:
 - Through the UI: Configuration -> General -> Server Management -> Restart
 - From command line: On a Debian Linux based system, use the command `sudo systemctl restart home-assistant`.
 
-In the examples shown the following Sonoff-Tasmota parameters are set:
+In the examples shown the following Tasmota parameters are set:
 - ``MQTT_STATUS_OFF`` in ``user_config.h`` = ``OFF``
 - ``MQTT_STATUS_ON`` in ``user_config.h`` = ``ON``
 - ``SUB_PREFIX`` in ``user_config.h`` = ``cmnd``
@@ -40,7 +40,7 @@ If you are using a localized version (eg. de-DE) be sure to check the correct sp
 
 ## Hass configuration - MQTT broker
 
-As Sonoff-Tasmota is [MQTT](https://www.home-assistant.io/components/mqtt/) based you will need to configure Home Assistant to connect to an MQTT broker. 
+As Tasmota is [MQTT](https://www.home-assistant.io/components/mqtt/) based you will need to configure Home Assistant to connect to an MQTT broker. 
 
 Home Assistant comes with an [embedded MQTT broker](https://www.home-assistant.io/docs/mqtt/broker#embedded-broker) which is easy to set up but you may want to opt for a [separate MQTT broker](https://www.home-assistant.io/docs/mqtt/broker#run-your-own) instead for better stability. A popular choice for this is the open-source [Eclipse Mosquitto](https://mosquitto.org/).
 
@@ -78,17 +78,17 @@ Use this automation to get all your devices in sync, including power state, **im
   action:
     - service: mqtt.publish
       data:
-        topic: "cmnd/sonoffs/state"
+        topic: "cmnd/tasmotas/state"
         payload: ""
     - service: mqtt.publish
       data:
-        topic: cmnd/sonoffs/POWER
+        topic: cmnd/tasmotas/POWER
     - service: mqtt.publish
       data:
-        topic: cmnd/sonoffs/POWER2
+        topic: cmnd/tasmotas/POWER2
     - service: mqtt.publish
       data:
-        topic: cmnd/sonoffs/POWER3  
+        topic: cmnd/tasmotas/POWER3  
 ```
 
 This automation posts to the default "sonoffs" group topic.  Each device will send back their status message which contains relay power and light status.
@@ -121,7 +121,7 @@ Automation to have each device to push out the firmware version on Home Assistan
   action:
     - service: mqtt.publish
       data:
-        topic: "cmnd/sonoffs/STATUS"
+        topic: "cmnd/tasmotas/STATUS"
         payload: "2"
 ```
 
@@ -137,7 +137,7 @@ The script:
   alias: Get Sonoff New IP (sonoff)	
   sequence:	
   - data:	
-      topic: cmnd/sonoff/ipaddress	
+      topic: cmnd/tasmota/ipaddress	
     service: mqtt.publish	
 ```	
 topic: cmnd/_the PROJECT NAME_/ipaddress	
@@ -148,7 +148,7 @@ The sensor:
 sensor:
   - platform: mqtt
     name: "SonOff IP"
-    state_topic: 'stat/sonoff/RESULT'
+    state_topic: 'stat/tasmota/RESULT'
     value_template: "{{ value_json.IPAddress1.split(' ')[1].replace('(','').replace(')','') }}"
 ```
 Put it into a group
@@ -193,10 +193,10 @@ Configure the module, and on the Console run:\
 switch:
   - platform: mqtt
     name: "Sonoff power"
-    state_topic: "stat/sonoff/RESULT"
+    state_topic: "stat/tasmota/RESULT"
     value_template: "{{ value_json.POWER }}"
-    command_topic: "cmnd/sonoff/POWER"
-    availability_topic: "tele/sonoff/LWT"
+    command_topic: "cmnd/tasmota/POWER"
+    availability_topic: "tele/tasmota/LWT"
     qos: 1
     payload_on: "ON"
     payload_off: "OFF"
@@ -215,7 +215,7 @@ Use the [`sensor.mqtt`](https://www.home-assistant.io/components/sensor.mqtt/) c
 
 A DHT22 Temperature and Humidity sensor connected to a Sonoff TH10 will send in [`TelePeriod`](commands#teleperiod) set intervals the following information to the MQTT broker:
 ```
-tele/sonoff/SENSOR = {"Time":"2017-02-12T16:11:12", "DHT22":{"Temperature":23.9, "Humidity":34.1}}
+tele/tasmota/SENSOR = {"Time":"2017-02-12T16:11:12", "DHT22":{"Temperature":23.9, "Humidity":34.1}}
 ```
 To make the information visible in HA add the following lines to the configuration file.
 ```yaml
@@ -223,27 +223,27 @@ To make the information visible in HA add the following lines to the configurati
 sensor:
   - platform: mqtt
     name: "Tele Temperature"
-    state_topic: "tele/sonoff/SENSOR"
+    state_topic: "tele/tasmota/SENSOR"
     value_template: "{{ value_json['DHT22'].Temperature }}"
     unit_of_measurement: "°C"
-    availability_topic: "tele/sonoff/LWT"
+    availability_topic: "tele/tasmota/LWT"
     payload_available: "Online"
     payload_not_available: "Offline"
   - platform: mqtt
     name: "Tele Humidity"
-    state_topic: "tele/sonoff/SENSOR"
+    state_topic: "tele/tasmota/SENSOR"
     value_template: "{{ value_json['DHT22'].Humidity }}"
     unit_of_measurement: "%"
-    availability_topic: "tele/sonoff/LWT"
+    availability_topic: "tele/tasmota/LWT"
     payload_available: "Online"
     payload_not_available: "Offline"
 ```
 
 #### Manual updates
 
-Another means of sensor information retrieval from Sonoff-Tasmota is using the status command ``Status 10`` or ``cmnd/sonoff/status 10``. This would result in a message like:
+Another means of sensor information retrieval from Tasmota is using the status command ``Status 10`` or ``cmnd/tasmota/status 10``. This would result in a message like:
 ```
-stat/sonoff/STATUS10 {"StatusSNS":{"Time":"2017-02-11T18:06:05", "DHT22":{"Temperature":"21.8", "Humidity":"48.0"}}}
+stat/tasmota/STATUS10 {"StatusSNS":{"Time":"2017-02-11T18:06:05", "DHT22":{"Temperature":"21.8", "Humidity":"48.0"}}}
 ```
 The HA configuration would then look like this:
 ```yaml
@@ -251,16 +251,16 @@ The HA configuration would then look like this:
 sensor:
   - platform: mqtt
     name: "Stat Temperature"
-    state_topic: "stat/sonoff/STATUS10"
+    state_topic: "stat/tasmota/STATUS10"
     value_template: "{{ value_json.StatusSNS.DHT22.Temperature }}"
     unit_of_measurement: "°C"
   - platform: mqtt
     name: "Stat Humidity"
-    state_topic: "stat/sonoff/STATUS10"
+    state_topic: "stat/tasmota/STATUS10"
     value_template: "{{ value_json.StatusSNS.DHT22.Humidity }}"
     unit_of_measurement: "%"
 ```
-The Sonoff-Tasmota command could be initiated by a mosquitto mqtt pub command on ``mosquitto_pub -h localhost -t 'cmnd/sonoff/status' -m '10'``
+The Tasmota command could be initiated by a mosquitto mqtt pub command on ``mosquitto_pub -h localhost -t 'cmnd/tasmota/status' -m '10'``
 
 ### HTU and BMP I2C sensors
 
@@ -462,7 +462,7 @@ Configure the module as "18 Generic module", and on the Console run:
 `SetOption17 1` - This enables decimal colors
 `SetOption59 1` - This enables sending of tele/<topic>/STATE on POWER and light related commands
 
-More info how to configure the GPIO [Arilux LC02](https://github.com/arendst/Sonoff-Tasmota/wiki/Arilux-LC02)
+More info how to configure the GPIO [Arilux LC02](https://github.com/arendst/Tasmota/wiki/Arilux-LC02)
 
 ```yaml
 # Example configuration.yaml entry
@@ -571,9 +571,9 @@ Use the [`fan.mqtt`](https://www.home-assistant.io/components/fan.mqtt/) compone
 
 ### iFan02 - Example 1
 
-From @kbickar in [Support for Ifan02 #2839](https://github.com/arendst/Sonoff-Tasmota/issues/2839)`
+From @kbickar in [Support for Ifan02 #2839](https://github.com/arendst/Tasmota/issues/2839)`
 
-Modified by @finity69x2 in [Support for Ifan02 #2839](https://github.com/arendst/Sonoff-Tasmota/issues/2839)`
+Modified by @finity69x2 in [Support for Ifan02 #2839](https://github.com/arendst/Tasmota/issues/2839)`
 
 ```yaml
 # Example configuration.yaml entry
@@ -609,7 +609,7 @@ fan:
 
 ### iFan02 - Example 2 - Group with Fan + Light
 Combination of configs found in the support thread: 
-[Support for Ifan02 #2839](https://github.com/arendst/Sonoff-Tasmota/issues/2839)
+[Support for Ifan02 #2839](https://github.com/arendst/Tasmota/issues/2839)
 and Home Assistant forum: 
 [Sonoff IFan02 (Tasmota) MQTT Fan](https://community.home-assistant.io/t/sonoff-ifan02-tasmota-mqtt-fan/64083)
 

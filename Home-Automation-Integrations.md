@@ -8,7 +8,7 @@
   - [**Manual configuration (Legacy)**](Home-Assistant-‐-Manual-Config-(Legacy))
 - [**HomeBridge**](Homebridge)
 - [**HomeSeer**](HomeSeer)
-- [**IOBroker**](https://github.com/arendst/Sonoff-Tasmota/issues/3769)
+- [**IOBroker**](https://github.com/arendst/Tasmota/issues/3769)
 - [**IP-Symcon**](IP-Symcon)
 - [**NodeRed Examples**](NodeRed)
 - [**nymea**](nymea)

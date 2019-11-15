@@ -7,7 +7,7 @@ We need:
 - new device templates 
 - fixing spelling mistakes, broken links and other errors in the Wiki
 
-***Please do not edit the sidebar links unless its a broken link*** 
+***Please do not edit the sidebar links unless it's a broken link*** 
 
 # Removing information
 

@@ -11,6 +11,8 @@
 - [Web UI](#Web-UI)
 - [Hue Emulation](#hue-emulation)
 - [Alexa Controlled MCP230xx I<sup>2</sup>C GPIO Expander](#alexa-controlled-mcp230xx-i2c-gpio-expander)
+- [Retrieve network gateway IP Address](#Retrieve-network-gateway-IP-Address)
+- [Send e-mail](#Send-e-mail)
 
 [Back To Top](#top)
 
@@ -1219,6 +1221,48 @@ svars
 >; web interface  
 **>W**  
 bu(p1 "p1 on" "p1 off")bu(p2 "p2 on" "p2 off")bu(p3 "p3 on" "p3 off")bu(p4 "p4 on" "p4 off")  
+
+[Back To Top](#top)
+
+------------------------------------------------------------------------------ 
+#### Retrieve network gateway IP Address
+
+>**>D**  
+gw=""  
+
+>; Request Status information. The response will trigger the `>U` section  
+**>B**  
++>status 5  
+
+>; Read the status JSON payload  
+**>U**  
+gw=StatusNET#Gateway  
+print %gw%  
+
+[Back To Top](#top)
+
+------------------------------------------------------------------------------ 
+#### Send e-mail
+>**>D 25**  
+day1=0  
+et=0  
+to="mrx@gmail.com"
+
+>**>T**  
+et=ENERGY#Total  
+
+>**>S**  
+; send at midnight  
+day1=day  
+if chg[day1]>0  
+then  
+=>sendmail [\*:\*:\*:\*:\*:\%to\%:energy report]\*  
+endif  
+
+>**>m**  
+email report at %tstamp%  
+your power consumption today was %et% KWh  
+\#  
 
 [Back To Top](#top)
 

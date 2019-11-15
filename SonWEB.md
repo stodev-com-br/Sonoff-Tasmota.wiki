@@ -1,1 +1,1 @@
-Moves to [TasmoAdmin](https://github.com/arendst/Sonoff-Tasmota/wiki/TasmoAdmin)
+Moves to [TasmoAdmin](https://github.com/arendst/Tasmota/wiki/TasmoAdmin)

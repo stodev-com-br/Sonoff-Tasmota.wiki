@@ -1,4 +1,4 @@
-A generic touch dimmer flashed with [Tasmota](https://github.com/arendst/Sonoff-Tasmota).
+A generic touch dimmer flashed with [Tasmota](https://github.com/arendst/Tasmota).
 
 On AliExpress you can buy a wifi dimmer for mains voltage (110 or 220V) It's a brandles dimmer, but can be found here: [AliExpress page](http://www.aliexpress.com/item/Led-Dimmer-220v-Smart-Wifi-Switch-Touch-Control-Stepless-Dimmer-With-Bulb-Compatible-With-Amazon-Alexa/32891383747.html?spm=a2g0s.9042311.0.0.300d4c4dx6emz1)
 
@@ -42,9 +42,9 @@ RX    to   RX  (due to the fact the silkscreen is wrong, otherwise, RX connects 
 TX    to   TX  
 SW    to   GND  -- only during power up, to put the ESP in programming mode.
 
-From here the upload is the same as for all other Tasmota devices. See the [Tasmota page](https://github.com/arendst/Sonoff-Tasmota/wiki/Upload) for detailed info.
+From here the upload is the same as for all other Tasmota devices. See the [Tasmota page](https://github.com/arendst/Tasmota/wiki/Upload) for detailed info.
 
-**Note:** sonoff basic and classic variants do not support the serial bridge. To get this working you should use the standard sonoff.bin - NOT basic or classic.
+**Note:** sonoff basic and classic variants do not support the serial bridge. To get this working you should use the standard tasmota.bin - NOT basic or classic.
 
 After the upload was successful, unplug the device from the serial adapter. You can now desolder all the connections you have made earlier. Also remove the wire between RES1 and GND.
 Then plug the board back in its housing. Be careful with the connector on the underside of the board.
@@ -61,7 +61,7 @@ Keep in mind, the dimmer itself needs a Neutral wire as well. If you replace an 
 ## First connection
 
 When you first power up the dimmer switch, it comes up in AccessPoint mode.
-Follow the instructions [here](https://github.com/arendst/Sonoff-Tasmota/wiki/Initial-Configuration) 
+Follow the instructions [here](https://github.com/arendst/Tasmota/wiki/Initial-Configuration) 
 
 ## Set correct module type
 

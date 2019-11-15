@@ -44,7 +44,7 @@ Summarizing the process and needed connections based on the above blog, please r
 Connect GND, RX->TX and TX->RX as shown below. 
 
 **If you power the device with the 3.3V power from the RPi it will cause it to reboot when connecting.** You can still enter flash mode if you power up the RPi with the 3.3v connected and pressing the connecting GPIO0 to ground (e.g., pressing the button on the Sonoff Basic) simultaneously. It's recommended to use either an external power supply for this or use the 5V GPIO and a 3.3V Voltage Regulator.  
-([issue #4807](https://github.com/arendst/Sonoff-Tasmota/issues/4807))
+([issue #4807](https://github.com/arendst/Tasmota/issues/4807))
 
 **Do not connect 3.3V yet!**
 
@@ -87,22 +87,22 @@ This is how it looks in real-life 😆
    ➜  ~ 
    ```
 
-2. Flash .bin, which you can download from the [release-section](https://github.com/arendst/Sonoff-Tasmota/releases):
+2. Flash .bin, which you can download from the [release-section](https://github.com/arendst/Tasmota/releases):
 
    Again connect 3.3V while pressing button for 10 seconds. Then release and run:
 
    ```bash
    # if using Raspberry Pi 1/2 use
-   # esptool.py --port /dev/ttyAMA0 write_flash -fm dout 0x0 /path/to/downloaded/sonoff.bin
+   # esptool.py --port /dev/ttyAMA0 write_flash -fm dout 0x0 /path/to/downloaded/tasmota.bin
 
    # if using Raspberry Pi 3 use
-   esptool.py --port /dev/ttyS0 write_flash -fm dout 0x0 /path/to/downloaded/sonoff.bin
+   esptool.py --port /dev/ttyS0 write_flash -fm dout 0x0 /path/to/downloaded/tasmota.bin
    ```
 
    You should see output like this:
 
    ```bash
-   ➜  ~ esptool.py --port /dev/ttyAMA0 write_flash -fm dout 0x0 sonoff.bin
+   ➜  ~ esptool.py --port /dev/ttyAMA0 write_flash -fm dout 0x0 tasmota.bin
    esptool.py v2.5.1
    Serial port /dev/ttyAMA0
    Connecting.....
@@ -147,5 +147,5 @@ This is how it looks in real-life 😆
 # That’s it :smiley:
 
 Sources:  
-[Flashing commands](https://github.com/arendst/Sonoff-Tasmota/wiki/Esptool)  
+[Flashing commands](https://github.com/arendst/Tasmota/wiki/Esptool)  
 https://spellfoundry.com/2016/05/29/configuring-gpio-serial-port-raspbian-jessie-including-pi-3/

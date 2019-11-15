@@ -25,7 +25,7 @@ Nevertheless one user described a method to "crack" it using a rubber hammer and
 Not known.
 
 ## Procedure
-[Here](https://github.com/arendst/Sonoff-Tasmota/issues/3950) is described how to crack the device but also how to flash it OTA.
+[Here](https://github.com/arendst/Tasmota/issues/3950) is described how to crack the device but also how to flash it OTA.
 
 # Miscellaneous
 I use metering capable devices to observe the power consumption and execute rule based behaviour on base of the consumption values.

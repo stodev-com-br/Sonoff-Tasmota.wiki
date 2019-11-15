@@ -11,13 +11,13 @@ Select ``View`` - ``Extensions`` and type PlatformIO in the search box.
 Make sure to select the official PlatformIO.org *PlatformIO IDE* extension and select *Install*. Accept to install dependencies.
 
 ## Download Tasmota
-Download the latest Tasmota release from https://github.com/arendst/Sonoff-Tasmota/releases and unzip to a known folder.
+Download the latest Tasmota version from https://github.com/arendst/Tasmota and unzip to a known folder.
 
 ### Copy files
-Copy all files from the Tasmota release Source code into your VSC working folder.
+Copy all files from the Tasmota Source code into your VSC working folder.
 
 ## Compile Tasmota
-Start VSC and select ``File`` - ``Open Folder...` to point to the working folder.
+Start VSC and select ``File`` - ``Open Folder...`` to point to the working folder.
 
 **Note:** Press `Ctrl` + `Shift` + `P` and type `PlatformIO` to see all options.
 

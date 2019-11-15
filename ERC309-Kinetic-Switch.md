@@ -1,6 +1,6 @@
 ![](https://user-images.githubusercontent.com/25117255/61148426-0e888100-a4df-11e9-92c5-43453afcc6c5.png)
 
-Discussed [here](https://github.com/arendst/Sonoff-Tasmota/issues/6056#issuecomment-510954469)
+Discussed [here](https://github.com/arendst/Tasmota/issues/6056#issuecomment-510954469)
 
 #### Configuration
 
@@ -13,8 +13,6 @@ Configure as a `Tuya Dimmer (54)` (support as a BASE module was introduced in 6.
 - Template: {"NAME":"Kinetic Switch","GPIO":[255,255,255,255,255,255,0,0,255,108,255,107,255],"FLAG":0,"BASE":54}
 - [Module](https://user-images.githubusercontent.com/34905120/47967431-4a537880-e02b-11e8-955b-ee9843bd222d.jpg)
 <BR>
-
-[`SetOption65 0`](Commands#setoption65) - Disable slider control
 
 #### Flashing
 

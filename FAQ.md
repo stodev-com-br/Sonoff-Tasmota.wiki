@@ -13,6 +13,7 @@
  - [Device disconnects from Wi-Fi often](#Device-disconnects-from-Wi-Fi-often)
  - [Wi-Fi stops working](#Wi-Fi-stops-working)
  - [Control device from outside my network](../issues/5352)
+ - [Weaker Wi-Fi signal after upgrade](#Weaker-Wi-Fi-signal-after-upgrade)
 ### MQTT
  - [Cannot connect to my MQTT broker](#Cannot-connect-to-my-MQTT-broker)
  - [Frequent MQTT reconnects](#Frequent-MQTT-reconnects)
@@ -31,12 +32,12 @@
  - [Power monitoring shows wrong values](#Power-monitoring-shows-wrong-values)
  - [Power monitoring resets Energy Today mid-day](../issues/5571)
  - [Sensors don't show values](#Sensors-dont-show-values)
- - [Timers trigger at wrong time](#Timers-trigger-at-wrong-time)
+ - [Timers trigger at the wrong time](#Timers-trigger-at-the-wrong-time)
  - [Auto-discovery in Home Assistant doesn't work](#Auto-discovery-in-Home-Assistant-doesnt-work)
  - [Why is my changed configuration not loaded?](#Why-is-my-changed-configuration-not-loaded)
  - [How do I invert the output of the green LED on the Sonoff Basic so the LED is on when the relay is off?](#How-do-I-invert-the-output-of-the-green-LED-on-the-Sonoff-Basic-so-the-LED-is-on-when-the-relay-is-off)
  - [What is an Arduino core?](#What-is-an-Arduino-core)
- - [Configuration problems](#Configuration-problems)
+ - [Device Operational Recovery](Device-Operational-Recovery)
 ### [**Tips**](Tips)  
 ### [**Tutorials**](Tutorials)  
 
@@ -103,11 +104,7 @@ DD-WRT also has Wi-Fi Multi-Media (WMM) enabled by default.  Disabling WMM can r
 ### I entered the wrong Wi-Fi information
 - If you have a device with a button and the button is configured as a component in the Tasmota settings (e.g., GPIO0 - Button1), you can try pressing the button to force the device into [Wi-Fi configuration mode](Button-usage#4-short-presses) with 4 short presses of the button. 
 
-- If you flashed a light bulb or any device without a built-in button and entered wrong Wi-Fi password you now have a device that won't connect to your Wi-Fi and you have no button to force it into Wi-Fi configuration mode.
-
-  To solve this you can try creating a new Wi-Fi AP with the same SSID and no (none) authentication. Use an old router, a mobile phone or, if you're desperate, change the settings on your main router (but remember to turn authentication back on when you're done). Depending on the router/phone it will ignore the wrong Wi-Fi password since authentication is set to none and let your Tasmota flashed device connect to it.  
-
-  Now simply connect to the same AP and open the web UI, triple check your ssid and password, enter some simple info for `SSID2` which you can create as a hotspot on your phone and save.
+- If that didn't work reset your device using [Fast power cycle device recovery](Fast-power-cycle-device-recovery)
 
 - If you are unsure what SSID you have entered, you can try to find that with special Wi-Fi sniffing tools. For example [Nirsoft WifiChannelMonitor](https://www.nirsoft.net/utils/wifi_channel_monitor.html) can show your mistakenly configured SSID name.  
   **Linux system example:**
@@ -129,6 +126,14 @@ DD-WRT also has Wi-Fi Multi-Media (WMM) enabled by default.  Disabling WMM can r
      - `h` is the hostname given to the device by the Tasmota configuration
   3. After getting the incorrectly entered configuration from this URL, configure an access point with these settings as described above
   4. Access your device and set the correct Wi-Fi credentials
+
+- If you flashed a light bulb or any device without a built-in button and entered wrong Wi-Fi password you now have a device that won't connect to your Wi-Fi and you have no button to force it into Wi-Fi configuration mode.
+
+  **This tip takes advantage of a security risk present in Arduino Cores prior to 2.6.0. It will not work with Tasmota binaries compiled with 2.6.0 or later.**  
+
+  To solve this you can try creating a new Wi-Fi AP with the same SSID and no (none) authentication. Use an old router, a mobile phone or, if you're desperate, change the settings on your main router (but remember to turn authentication back on when you're done). Depending on the router/phone it will ignore the wrong Wi-Fi password since authentication is set to none and let your Tasmota flashed device connect to it.  
+
+  Now simply connect to the same AP and open the web UI, triple check your ssid and password, enter some simple info for `SSID2` which you can create as a hotspot on your phone and save.  
 
 ### Device disconnects from Wi-Fi often
 
@@ -156,6 +161,13 @@ On the hardware side, we've seen reports of bad solder joints on the board that 
 We've also seen reports then when a specific LED light bulb was hooked up near one, the signal quality dropped to unusable.
 
 All you can really do is check the solder joints, move the device closer to your Access Point. If all else fails, replace the device.
+
+### Weaker Wi-Fi signal after upgrade
+On an ESP82xx, Wi-Fi calibration is sensitive to the power supplied. If this changes substantially (e.g., you add a sensor, configure a new Tasmota feature, upgrade the firmware or Arduino Core, etc.), the device's Wi-Fi calibration may not be set properly any longer. The Wi-Fi signal strength (RSSI) can drop significantly and impact Wi-Fi performance. In such a case, the Wi-Fi calibration needs to be deleted to force the device to re-calibrate Wi-Fi after it restarts.  
+1. **Save the device configuration**
+2. Run [`Reset 5`](Commands#reset) in the Console. This command deletes Wi-Fi calibration data, erases all flash memory, and resets parameters to firmware defaults _but keeps your Wi-Fi network credentials_
+3. The device will restart
+4. **Restore your device configuration from the _step 1_ backup**  
 
 ## MQTT
 ### Cannot connect to my MQTT broker
@@ -188,11 +200,7 @@ or your mosquitto broker log shows messages like this -
 ```
 You have more than one device connected with the same %topic% defined. Its important that each device has a unique %topic% instead of the default `sonoff`.
 
-If that is not the issue, erase all flash using esptool.py or esptool.exe and flash again by wire (as explained [here](#esptool-usage)) using [the latest precompiled bins with core v2.3](http://thehackbox.org/tasmota/020300/).
-
-For MQTT disconnections with Arduino core v2.5.2, please try command:
-
-   `Sleep 0`
+If that is not the issue, erase all flash using esptool.py or esptool.exe and flash again by wire (as explained [here](#esptool-usage)) using [the latest precompiled bins with core v2.6](http://thehackbox.org/tasmota/pre-2.6/).
 
 ## Device
 ### Relay clicks and LED flashes at 1 second intervals
@@ -211,7 +219,7 @@ In some cases, adding a switch to a device causes ghost switching. In this case,
 
 This short [10 minute video by TheHookUp](https://www.youtube.com/watch?v=31IyfM1gygo&t=15s) nicely explains what it is and how to prevent it. 
 
-Other cause can be of electrical nature. Ff you have connected an external switch using long wires they can pick up stray signals and cause the voltage on the GPIO to vary. [Solution here](Expanding-Sonoffs#electrical-considerations) 
+Other cause can be of electrical nature. If you have connected an external switch using long wires they can pick up stray signals and cause the voltage on the GPIO to vary. [Solution here](Expanding-Tasmota#electrical-considerations) 
 
 ### Device resets to defaults every minute or so
 Your device may be in a boot loop - a restart caused by any exception or watchdog timer within less than `BOOT_LOOP_TIME` (_default 10 seconds_). The number of boot loops allowed before beginning to reset settings is determined by [`SetOption36`](Commands#setoption36). When Tasmota reaches this situation, it will begin restoring default settings as follows:
@@ -277,13 +285,21 @@ In case you're using a template you created yourself or found in our Templates R
 
 ### Sensors don't show values
 Make sure your sensor is properly wired and the GPIOs assigned. 
-Your vanilla `sonoff.bin` doesn't have complete sensor support. Make sure you've installed sonoff-sensors.bin that support the largest number of sensors. Some sensors require enabling in the code and compiling your own binary. See [Builds](Builds) for a comprehensive list of supported components.
+Your vanilla `tasmota.bin` doesn't have complete sensor support. Make sure you've installed tasmota-sensors.bin that support the largest number of sensors. Some sensors require enabling in the code and compiling your own binary. See [Builds](Builds) for a comprehensive list of supported components.
 
-### Timers trigger at wrong time
-Check if Tasmota is updating its device time over the preconfigured NTP servers and that the time matches your local time. If not, adjust your [`TimeZone`](Commands#timezone) or Daylight Saving Time 
+### Timers trigger at the wrong time
+Check the log in the web UI Console to see if the device's time is set correctly. There are two elements to setting the time: 1. obtaining the UTC time, and, 2. local Daylight Saving Time policies.  
+
+Check the information about your router's features. If the router provides an NTP server, be sure to configure it properly. If the Tasmota device receives its IP address via DHCP from the router, Tasmota will request its time sync from the router's time server. This is managed by the Arduino core, not Tasmota ([\#5283](https://github.com/arendst/Tasmota/issues/5283#issuecomment-466888846)). Therefore, if the NTP server on the router is not configured, or configured improperly, the time on the Tasmota device could be wrong. If the router does not have a time server, this is not the problem.  
+
+If you cannot configure your router's time server to the correct time (e.g., a router provided by your ISP with no access to administration functions), you will need to set a static IP address on the Tasmota device. If the device does not request its address from a DHCP server (i.e., uses a static IP address), the time sync request is forced to `NTPSERVER1`. If can't connect, it tries `NTPSERVER2`. And finally `NTPSERVER3`. Ensure that these parameters are set appropriately and that the device can reach at least one of these time servers. You may want to consider setting up an NTP server locally. As long as the computer is able to set its time at some point from an Internet time server, this computer can serve as an NTP server for your Tasmota device(s). This can be the same computer that hosts your MQTT broker or home automation hub.  
+
+You must also set the [`TimeZone`](Commands#timezone) and Daylight Saving Time policies ([`TimeDST`](Commands#timestd)/[`TimeSTD`](Commands#timedst)).  
+
+If you have timers that use the sunset or sunrise times, you must set your [latitude](Commands#latitude) and [longitude](Commands#longitude) in order for these times to be calculated correctly for your location.
 
 ### Auto-discovery in Home Assistant doesn't work
-The `sonoff-basic.bin` firmware binary (which comes packaged with Tuya-Convert) does not support auto-discovery. Please upgrade to `sonoff.bin` or a similar firmware variant that supports this feature.
+The `tasmota-basic.bin` firmware binary (which comes packaged with Tuya-Convert) does not support auto-discovery. Please upgrade to `tasmota.bin` or a similar firmware variant that supports this feature.
 
 Make sure its enabled in Tasmota it with `SetOption19 1` and you configured the  Home Assistant MQTT integration with Discovery enabled.
 
@@ -330,47 +346,7 @@ Arduino Core (open source) are the core libraries for ESP8266/ESP8285 chips to m
 You can see the Arduino Core Version and the Espressif SDK Version on the Tasmota WebUI under the Information Menu entry.
 Example: Core-/SDK-Version: **2_3_0**/1.5.3(aec24ac9)
 
-* 2.3.0
-  - Not all Tasmota features work
-  - Modem Sleep works to save energy (see [Energy Saving](Energy-Saving))
-  - Web UI is slower
-  - Low RAM Available - Not many features can be enabled at once (sensors, etc)
-  - Has the Krack Vulnerability
-  - Software Serial can produce a restart exception (not enough RAM) if several features are enabled. (So, in this case only hardware serial will work - TX and RX pins)
-  - Most Wi-Fi Repeaters produces conflicts and disconnections
-  - Mesh Networks are not supported
-  - Some Routers of brands (Ubiquiti and Fritzbox) produce conflicts and disconnections
-  - If the Wi-Fi router has auto channel, channel switching is reliably  managed by this core. 
-
-* 2.4.2:
-  - All Tasmota features work
-  - Modem Sleep doesn't work but Tasmota has a CPU dynamic sleep to save energy, so it is not a big issue for this core
-  - Web UI is faster
-  - Serial Software exceptions of 2.3.0 are solved
-  - Krack Vulnerability is solved.
-  - More RAM is available
-  - Firmware is a little bigger in flash size
-  - Most Wi-Fi Repeaters produce conflicts and disconnections
-  - Mesh Networks are not supported
-  - Some Routers of brands (Ubiquiti and Fritzbox) produce conflicts and disconnections
-  - If the Wi-Fi router has auto channel, channel switching is not reliably  managed by this core. Use Fixed Channels in the router instead.
-
-* 2.5.2: 
-  - All Tasmota features work
-  - Extend PWM resolution for low brightness lights ([Details](../pull/5742))
-  - Modem Sleep doesn't work but Tasmota has a CPU dynamic sleep to save energy, so it is not a big issue for this core
-  - Alexa works
-  - Web UI is fast
-  - Serial Software exceptions of 2.3.0 are solved
-  - Krack Vulnerability is solved.
-  - More RAM is available compared to 2.4.2
-  - Firmware is a little bigger in size compared to 2.4.2
-  - Most Wi-Fi Repeaters don't produces conflicts or disconnections
-  - Mesh Networks are supported
-  - Most Routers of brands Ubiquity and Fritzbox don't produces conflicts or disconnections
-  - If the Wi-Fi router has auto channel, channel switching is not reliably  managed by this core. Use Fixed Channels in the router instead.
-
-* pre 2.6.x (recommended version): 
+* pre 2.6.x (**recommended version**): 
   - All Tasmota features work
   - mqtt reconnect and lagging fixed
   - fixed [Esp8266 IP Address not reachable](https://github.com/esp8266/Arduino/issues/2330)
@@ -380,29 +356,40 @@ Example: Core-/SDK-Version: **2_3_0**/1.5.3(aec24ac9)
   - Alexa works
   - Web UI is fast
   - Serial Software exceptions of 2.3.0 are solved
-  - Krack Vulnerability is solved.
-  - Security fix [Beacon Frame Crash](https://github.com/arendst/Sonoff-Tasmota/issues/6348)
-  - More RAM is available compared to 2.4.2
+  - Krack Vulnerability is solved
+  - Security fix [Beacon Frame Crash](https://github.com/arendst/Tasmota/issues/6348)
+  - More RAM is available
   - Firmware is a little bigger in size compared to 2.4.2
   - Most Wi-Fi Repeaters don't produces conflicts or disconnections
   - Mesh Networks are supported
   - Most Routers of brands Ubiquity and Fritzbox don't produces conflicts or disconnections
 
+* 2.3.0 (**this core has many security issues, not supported beginning with 6.7.0.x**)
+  - Not all Tasmota features work
+  - Modem Sleep works to save energy (see [Energy Saving](Energy-Saving))
+  - Web UI is slower
+  - Low RAM Available - Not many features can be enabled at once (sensors, etc.)
+  - **Has the Krack Vulnerability**
+  - Software Serial can produce a restart exception (not enough RAM) if several features are enabled. (So, in this case only hardware serial will work - TX and RX pins)
+  - Most Wi-Fi Repeaters produces conflicts and disconnections
+  - Mesh Networks are not supported
+  - Some Routers of brands (Ubiquiti and Fritzbox) produce conflicts and disconnections
+  - If the Wi-Fi router has auto channel, channel switching is reliably  managed by this core 
 
-### Configuration problems 
+* 2.4.2 (**avoid this core version, has security issues too, not supported beginning with 6.7.0.x**):
+  - All Tasmota features work
+  - Modem Sleep doesn't work but Tasmota has a CPU dynamic sleep to save energy, so it is not a big issue for this core
+  - Web UI is faster
+  - Serial Software exceptions of 2.3.0 are solved
+  - Krack Vulnerability is solved
+  - More RAM is available
+  - Firmware is a little bigger in flash size
+  - Most Wi-Fi Repeaters produce conflicts and disconnections
+  - Mesh Networks are not supported
+  - Some Routers of brands (Ubiquiti and Fritzbox) produce conflicts and disconnections
+  - If the Wi-Fi router has auto channel, channel switching is not reliably  managed by this core. Use Fixed Channels in the router instead
 
-Can cause boot loops, items to not appear, wrong config values, etc
-
-By default, this firmware tries to preserve the existing config (to support automated updates via OTA upgrades), but various things can happen that cause the existing config to be a problem. Its frequent when upgrading from old releases without following the [migration path](Upgrading#migration-path-for-older-releases).
-
-When you change the settings in the code, that doesn't directly change the settings on the running machine when you load it. What happens is that when it boots up, the firmware looks to see if it has a valid config (is it an upgrade to an older Tasmota version), and if the CFG_HOLDER value is in the right place,it assumes that the existing config is valid. If it doesn't find the right value, it assumes that this is not an upgrade and takes the compiled-in config data and writes it out to the config area.
-
-There are multiple ways to force the config to what's set in my_user_config to recover a system.
-
-1. hold button1 down for 40 seconds
-2. issue a reset command (``reset 1`` via the web console, ``/cmnd/sonoff/reset 1`` via mqtt)
-3. change the value of CFG_HOLDER in my_user_config and re-flash the device (CFG_HOLDER is a 0xYYYYDDMM setup. Just change it to today. Any future updates should not be hindered by that).
-
+* 2.5.2 **Not supported beginning with 6.6.0.18**  
 
 ## I cannot find an answer here
-Check the [Troubleshooting](Troubleshooting) section or join [Discord](https://discord.gg/Ks2Kzd4), [Telegram](https://t.me/tasmota) or [Community Forum](https://groups.google.com/d/forum/sonoffusers) for direct help from our community.
+Check the [Troubleshooting](Troubleshooting) section or join [Discord](https://discord.gg/Ks2Kzd4), [Telegram](https://t.me/tasmota), or the [Community Forum](https://groups.google.com/d/forum/sonoffusers) for assistance from other Tasmota users.  

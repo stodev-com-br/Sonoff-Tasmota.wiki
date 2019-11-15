@@ -6,7 +6,7 @@ GND - GND
    
 ### Additional Information
 PowStro are fake Sonoff Basic, but they still work with Tasmota.   
-More Infos can be found here: [#1419](https://github.com/arendst/Sonoff-Tasmota/issues/1419).  
+More Infos can be found here: [#1419](https://github.com/arendst/Tasmota/issues/1419).  
      
 ### Device Images
 ![1](https://raw.githubusercontent.com/reloxx13/reloxx13.github.io/master/media/tasmota/PowStro/1.jpg)  

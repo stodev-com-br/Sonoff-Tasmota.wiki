@@ -10,16 +10,15 @@ Tasmota provides a Rule feature heavily inspired by the _ESPEasy_ implementation
 ## Introduction
 Rules perform actions based on triggers (e.g., switch state change, temperature threshold, events like system boot, a defined timer elapsing, custom defined events, etc.) They are stored in flash and therefore will survive a reboot.
 
->Most pre-compiled binaries ([builds](Builds)) have the Rules feature enabled. The exception being `sonoff-minimal.bin` and `sonoff-classic.bin`. *If you are compiling your own firmware, in order to use rules, include `#define USE_RULES` in `user_config_override.h`.*
+> Most pre-compiled binaries ([builds](Builds)) have the Rules feature enabled. The exception being `tasmota-minimal.bin`. *If you are compiling your own firmware, in order to use rules, include `#define USE_RULES` in `user_config_override.h`.*
 
 ## Rule Syntax
-
 **Nested rules are not supported.**  
 
-["IF/ELSE/ELSEIF" and "AND/OR" support](https://github.com/arendst/Sonoff-Tasmota/wiki/Rules---IF-ELSE-ELSEIF-and-AND-OR-Support) **6.6.0.11**
+- Optional [`IF / ELSE / ELSEIF` and `AND / OR`](Rules---IF-ELSE-ELSEIF-and-AND-OR-Support) support **6.6.0.11**  
+- Optional [use of expressions](Expressions-in-Rules) support **6.4.1.14**  
 
-Every rule needs to follow this syntax:
-
+Rule definition statement:  
 `ON <trigger> DO <command> [ENDON | BREAK]`  
 - **`ON`** - marks the beginning of a rule definition  
 - **`<trigger>`** - what condition needs to occur for the rule to execute  
@@ -39,7 +38,6 @@ Rules inside a rule set `Rule<x>` are concatenated and entered as a single state
 Spaces after `ON`, around `DO`, and before `ENDON` or `BREAK` are mandatory. A rule is **not** case sensitive.  
 
 ### Rule Trigger
-
 A rule trigger can consist of:  
 - `[TriggerName]#[ValueName]`
 - `[TriggerName]#[ValueName][comparison][value]`
@@ -60,7 +58,7 @@ Comparison operators:
 |`<=`| lesser than or equal to|
 |`\|`| used for [modulo operation](https://en.wikipedia.org/wiki/Modulo_operation) with remainder = 0 (exact division)|
 
-Some of available triggers:  
+#### Some of available triggers:  
 
 Trigger|When it occurs 
 :-|:-
@@ -70,6 +68,7 @@ Clock#Timer=3<a id="ClockTimer"></a>|when global `Timer3` is activated
 Dimmer#Boot<a id="DimmerBoot"></a>|occurs after Tasmota starts<a id="ADC0"></a> 
 Dimmer#State<a id="DimmerState"></a>|when the value for Dimmer is changed
 Event#eventName<a id="EventeventName"></a>|when command `Event eventName` is executed. You can define your own event values and trigger them with the [`Event`](commands#event) command.
+FanSpeed#Data=3|when the fan speed is set to `3`
 Mem\<x>#State<a id="MemState"></a>|when the value for Mem\<x> is changed
 Http#Initialized<a id="HttpInitialized"></a>|
 Mqtt#Connected<a id="MqttConnected"></a>|when MQTT is connected
@@ -77,9 +76,9 @@ Mqtt#Disconnected<a id="MqttDisconnected"></a>|when MQTT is disconnected
 Power1#Boot<a id="PowerBoot"></a>|`Relay1` state before Wi-Fi and MQTT are connected and before Time sync but after `PowerOnState` is executed. Power#Boot triggers before System#Boot.<BR>This trigger's value will be the last state of `Relay1` if [`PowerOnState`](Commands#poweronstate) is set to its default value (`3`).
 Power1#State<a id="PowerState"></a>|when a power output is changed<br>use `Power1#state=0` and `Power1#state=1` for comparison, not =off or =on<br>Power2 for Relay2, etc.
 Rules#Timer=1<a id="RulesTimer"></a>|when countdown `RuleTimer1` expires
-Switch1#Boot<a id="SwitchBoot"></a>|occurs after Tasmota starts
+Switch1#Boot<a id="SwitchBoot"></a>|occurs after Tasmota starts before it is initializated.
 Switch1#State<a id="SwitchState"></a>|when a switch changes state:<br>`0` = OFF<BR>`1` = ON<BR>`2` = TOGGLE<BR>`3` = HOLD<BR>(`SwitchTopic 0` must be set for this to trigger)
-System#Boot<a id="SystemBoot"></a>|occurs once after MQTT is initialized. Due to the command execution order it cannot occur earlier than that.
+System#Boot<a id="SystemBoot"></a>|occurs once after Tasmota is intialised (after the INFO1, INFO2 and INFO3 console messages).
 System#Save<a id="SystemSave"></a>|executed just before a planned restart
 Time#Initialized<a id="TimeInitialized"></a>|once when NTP is initialized and time is in sync
 Time#Initialized>120|once, 120 seconds after NTP is initialized and time is in sync
@@ -91,6 +90,11 @@ Var\<x>#State<a id="VarState"></a>|when the value for Var\<x> is changed
 Wifi#Connected<a id="WifiConnected"></a>|when Wi-Fi is connected
 Wifi#Disconnected<a id="WifiDisconnected"></a>|when Wi-Fi is disconnected
 
+Every [command](Commands) with a one level JSON response has the #Data trigger.
+
+Trigger           | When it occurs |
+------------------|----------------|
+|\<command>#Data|A response such as {"Fanspeed":3} has the Fanspeed#Data trigger.<br>A response like {"PulseTime2":{"Set":0,"Remaining":0}} does NOT have the #data trigger as the triggers are PulseTime2#Set and PulseTime2#Remaining. 
 
 Connected sensors can be a trigger in the form as they are represented in the `TelePeriod` and `Status 8` JSON payloads.  
 
@@ -108,10 +112,11 @@ Trigger           | When it occurs |
 ------------------|----------------|
 |Tele-AM2301#Temperature|sensor AM2301 Temperature value when the TelePeriod JSON payload is output|
 
-Hardware and software serial interface, RF, or IR are also supported based on their [JSON](JSON-Status-Responses) status message:  
+Hardware and software serial interface, RF, IR and TuyaMCU are also supported based on their [JSON](JSON-Status-Responses) status message:  
 
 Trigger           | When it occurs |
 ------------------|----------------|
+|TuyaReceived#Data=\<hex_string><a id="TuyaReceivedData"></a>| whenever \<hex_string> is received with [TuyaMCU](tuyamcu) component|
 |SerialReceived#Data=\<string><a id="SerialReceivedData"></a>| whenever \<string> is received via hardware serial|
 |SSerialReceived#Data=\<string>| whenever \<string> is received via software serial|
 |IrReceived#Data=801<a id="IrReceivedData"></a>| whenever an IR signal for a RC5 remote control button 1 is received|
@@ -122,7 +127,6 @@ Trigger           | When it occurs |
 [Back To Top](#top)
 
 ### Rule Command
-
 A rule command can be any command listed in the [Commands list](Commands). The command's `<parameter>` can be replaced with  `%value%` which will use the value of the trigger. 
 
 `ON Switch1#State DO Power %value% ENDON`
@@ -143,9 +147,9 @@ Use the `+` character to append a new rule to the rule set. For example:
 
 ### Rule Variables
 
-There are ten available variables (double precision reals) in Tasmota, `Var1..Var5` and `Mem1..Mem5`. All `Var` will be empty strings when the program starts. The value of all `Mem` persists after a reboot. They provide a means to store the trigger `%value%` to be used in any rule.  
+There are ten available variables (double precision reals) in Tasmota, `Var1..Var5` and `Mem1..Mem5`. All `Var` will be empty strings when the program starts. The value of all `Mem` persists after a reboot. They provide a means to store the trigger `%value%` to be used in any rule.    
 
-The value of a `Var<x>` and `Mem<x>` can be:
+The value of a `Var<x>` and `Mem<x>` can be:  
 - any number
 - any text
 - %var1% to %var5%
@@ -155,6 +159,7 @@ The value of a `Var<x>` and `Mem<x>` can be:
 - %uptime%
 - %sunrise%
 - %sunset%
+- %utctime%
 
 To set the value for `Var<x>` and `Mem<x>` use the command  
 - `Var<x> <value>`
