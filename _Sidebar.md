@@ -1,3 +1,6 @@
+***Wiki has moved to http://tasmota.com***   
+All information applies only to versions prior to Tasmota v7.
+
 **Installation**  
 [**Prerequisites**](Prerequisites)  
 [**Hardware Preparation**](Hardware-Preparation)  

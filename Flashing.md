@@ -35,7 +35,7 @@ Sometimes a "successful" flash will still result in a device that does not funct
 <a id="esptool"></a>
 # esptool.py
 
-Esptool is the official tool for flashing ESP8266 chips and is the most reliable. 
+Esptool is the official tool for flashing ESP8266 chips and is the most reliable. Use version 2.8 or up. 
 
 It requires Python, if you do not have an installed copy of Python 2.x or 3.x download and install it from https://www.python.org.
 
@@ -43,10 +43,6 @@ Download the [esptool Source code](https://github.com/espressif/esptool/releases
 Go to the folder and install Esptool with command 
 ```
 python setup.py install
-```
-Esptool for [Debian](https://packages.debian.org/stretch/esptool) and [Ubuntu](https://packages.ubuntu.com/cosmic/esptool) is installed with 
-```
-sudo apt install esptool
 ```
 
 ### Upload Tasmota
@@ -113,14 +109,16 @@ Unplug your serial programming adapter or your device and plug it back in or con
 
 # Flashing and compiling from source
 Tutorials for setting up development environments if you want to modify the code or default settings and [compile your own binaries](compile-your-build).
-- [**PlatformIO**](PlatformIO) -  setup and configure [PlatformIO](https://platformio.org) for Tasmota compilation and upload
-- [**PlatformIO CLI**](PlatformIO-CLI) - how to flash Tasmota using the PlatformIO command line interface on Linux
+- [**PlatformIO**](PlatformIO) -  setup and configure [PlatformIO](https://platformio.org) for compilation and upload
+- [**PlatformIO CLI**](PlatformIO-CLI) - use the PlatformIO command line interface on Linux for compilation and upload
 - [**PlatformIO-Core**](Create-your-own-Firmware-Build-without-IDE) - automate firmware builds using PlatformIO-Core and flash with esptool
 - [**Visual Studio Code**](Visual-Studio-Code) -  setup and configure [Visual Studio Code](https://code.visualstudio.com) with PlatformIO for Tasmota
 - [**Atom**](Beginner-Guide---Create-your-own-Firmware-Build) - beginner guide building Tasmota firmware using [Atom](https://atom.io/) with PlatformIO plugin
 - [**Arduino IDE**](Arduino-IDE) - setup and configure Arduino IDE for Tasmota compilation and upload
+- [**Docker Tasmota**](https://github.com/tasmota/docker-tasmota) - compile from a Docker container using PlatformIO
 
-If you use PlatformIO, to be sure that you have the latest build of the ESP Core, first delete the following folders in your current `.platformio` folder:
+In PlatformIO, be sure that you always have the latest build of the ESP Core. 
+Delete the following in your `.platformio` folder (`%USERPROFILE%\.platformio` in Windows):
 - Everything in `.platformio/platforms`  
 - All folders that begin with `framework...` in `.platformio/packages`  
 
@@ -131,7 +129,7 @@ _**Can only create a firmware binary.** Use one of the [tools](Prerequisites#fla
 
 # OTA Flashing Tools
 **Tasmota is NOT a developer of these tools. For help and troubleshooting you will need to _get support from those projects_.**
-- [**Tuya OTA**](Tuya-OTA) - easy OTA flash for devices with Tuya chips, no disassembly required
+- [**Tuya Convert**](Tuya-OTA) - easy OTA flash for devices with Tuya chips, no disassembly required
 - [**Sonoff DIY**](Sonoff-DIY) - OTA flash for select Sonoff devices (some disassembly required)
 - [**Node-RED OTA server and firmware manager**](https://flows.nodered.org/flow/888b4cd95250197eb429b2f40d188185) - [Node-RED](https://nodered.org/) flow for managing OTA updates 
 - [**OTA over SCP**](OTA-over-SCP) - setup and configure "OTA over SCP" upload for PlatformIO

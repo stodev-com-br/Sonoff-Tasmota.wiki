@@ -1,7 +1,3 @@
-## Arduino IDE is not recommended to use for compiling Tasmota firmware.
-
-_**Use [Gitpod](https://github.com/arendst/Tasmota/wiki/Compiling-Tasmota-on-Gitpod) or [VSC with PlatformIO](https://github.com/arendst/Tasmota/wiki/Visual-Studio-Code) to compile the firmware. Setup is much easier for these IDEs. The Tasmota project is already configured for them.**_
-
 ## Arduino IDE setup and configuration for Tasmota compilation and upload
 
 ## Download Arduino IDE

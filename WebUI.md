@@ -49,3 +49,12 @@ WebColor {"WebColor":["#000000","#ffffff","#f2f2f2","#000000","#ffffff","#000000
 ```
 WebColor {"WebColor":["#e0e0c0","#000033","#4f4f4f","#000000","#dddddd","#a7f432","#1e1e1e","#ff0000","#008000","#ffffff","#1fa3ec","#0e70a4","#d43535","#931f1f","#47c266","#5aaf6f","#ffffff","#999999","#eedd77"]}
 ```
+
+<br>
+
+#### Purple Rain 
+<img src="https://user-images.githubusercontent.com/5904370/68995595-af24ee00-088f-11ea-8dd4-3588d188823c.png" width="100" align=right>
+
+```
+WebColor {"WebColor":["#eaeaea","#252525","#282531","#eaeaea","#282531","#d7ccff","#1d1b26","#ff5661","#008000","#faffff","#694fa8","#4d3e7f","#b73d5d","#822c43","#1f917c","#156353","#faffff","#716b7f","#eaeaea"]}
+```
