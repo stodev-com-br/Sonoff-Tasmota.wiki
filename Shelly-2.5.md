@@ -49,17 +49,21 @@ Tasmota 6.5.0.8 and higher supports Shelly 2.5
 | 16 | ADE7953 IRQ
 | A0 | Internal Temperature
 
-`{"NAME":"Shelly 2.5","GPIO":[56,255,17,255,21,83,0,0,6,82,5,22,156],"FLAG":2,"BASE":18}`  
+`{"NAME":"Shelly 2.5","GPIO":[56,0,17,0,21,83,0,0,6,82,5,22,156],"FLAG":2,"BASE":18}`  
 
 Energy metering is done by a ADE7953 chip connected via I2C and IRQ on GPIO16.  
 
-If you connect momentary switches and want press/double press/hold functionality, use the following template:  
-`{"NAME":"Shelly 2.5 (buttons)","GPIO":[56,255,17,255,21,127,0,0,6,128,5,22,156],"FLAG":2,"BASE":18}`  
+If you connect momentary switches, use the following template:  
+`{"NAME":"Shelly 2.5 (buttons)","GPIO":[56,0,19,0,21,127,0,0,6,126,5,22,156],"FLAG":2,"BASE":18}`
+`Button1` and `Button2` are assigned to the SW1 and SW2 external inputs. `Button3` is the button on the back of the device next to the pin header and you can optionally assign the behaviour you want using rules.
 
-Run `Backlog SetOption1 1; SetOption11 1; SetOption32 1` to enable all three states. `Button1` is the button on the back of the device next to the pin header. `Button2` and `Button3` are assigned to the SW1 and SW2 external inputs.
+If you want the buttons to respond instantly, go to the console and type `SetOption13 1`.
+But, if you want press/double press/hold functionality, run instead `Backlog SetOption1 1; SetOption11 1; SetOption32 20` to enable all three states and set hold time of 2 seconds. Use [SetOption32](https://tasmota.github.io/docs/#/Commands?id=setoption32) to set another hold time.
+
+If you want to see Voltage and Frequency also when the relays are off, use `SetOption21 1`
 
 ## Flash mode
-To be able to flash the Tasmota firmware you need to get into flash mode. Therefore connect a wire from GPIO0 to ground. For further information have a look at [bringing-the-module-in-flash-mode](https://github.com/arendst/Tasmota/wiki/Hardware-Preparation#bringing-the-module-in-flash-mode).
+To be able to flash the Tasmota firmware you need to get into flash mode. Therefore connect a wire from GPIO0 to ground. For further information have a look at [bringing-the-module-in-flash-mode](installation/Hardware-Preparation#bringing-the-module-in-flash-mode).
 
 ## Calibration
 Tasmota will disable serial logging after a restart as the communication between Tasmota and the Energy Monitoring chip is using the same serial interface. Make sure not to enable `SerialLog` as it will interfere with the Energy Monitoring functionality.
@@ -74,17 +78,27 @@ CurrentSet 250.0
 Pause a few seconds between executing the commands as the communication between Tasmota and the energy monitoring chip is a serial interface which can take over a second to complete.
 
 ## Use rules to control shutter endpoints
-As the Shelly 2.5 contains energy monitoring you can use rules to power off the shutter when too much current is drawn at the end point. This rule will power off both directions when the current becomes greater than 500mA.
+As the Shelly 2.5 contains energy monitoring you can use rules to power off the shutter when too much current is drawn at the end point. This rule will power off both directions when the current becomes greater than 600mA.
+Before you activate the rule, let your shutter move and pay attention to the current value in the WebGUI.
+Note your value and add 0.050 to your value.
+After that, you change the value for the rule.
+
+Eg.: Your Value = 0.520 + 0.050 = 0.570
+
+`energy#current[X]>0.570`
+
 ```
-rule1 on energy#current>0.500 do backlog power1 0; power2 0 endon
+rule1 on energy#current[2]>0.600 do backlog power1 0;power2 0; endon on energy#current[1]>0.600 do backlog power1 0;power2 0 endon
 rule1 1
 rule1 5
 ```
 
-## Ghost switching
-The Shelly 2.5 inputs appear to be notoriously susceptible to interference. Therefore ghost switching can happen.
+## Use Shelly 2.5 device for Blinds and Shutters
+Further Information: [Blinds and Shutters](../Blinds-and-Shutters)
 
-You might want to experiment with the switch debounce delay. It is set to 50 milliseconds by default.
+
+## Ghost switching
+The Shelly 2.5 inputs appear to be notoriously susceptible to interference. Therefore ghost switching can happen if the wires are long (>1m / 3ft). If you experience this issue, you might want to experiment with the switch debounce delay. It is set to 50 milliseconds by default.
 
 Use command `SwitchDebounce 100` to change it to a less sensitive value, which might work better. The value be set up to 1000 milliseconds.
 
